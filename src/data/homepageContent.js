@@ -3,28 +3,28 @@
 // Edit src/content/homepage/homepage-copy.json, then run npm run sync:settings.
 export const homepageContent = {
   "hero": {
-    "kicker": "Featured boutique piece",
-    "primaryCta": "View This Piece",
-    "secondaryCta": "Explore Collections"
+    "kicker": "Certified laboratory-grown diamond jewellery",
+    "primaryCta": "Browse the Catalogue",
+    "secondaryCta": "Ask for Guidance"
   },
   "finalCta": {
-    "kicker": "Ready when you are",
-    "title": "Find the right piece with guidance, not guesswork.",
-    "description": "Browse the collection, compare diamond education notes, or start a private consultation for custom and high-consideration pieces.",
+    "kicker": "Private buying guidance",
+    "title": "Choose a piece with certification, metal clarity, and patient guidance.",
+    "description": "Share the occasion, budget, preferred metal, and timeline. Dazzle will help shortlist certified laboratory-grown diamond pieces or plan a made-to-order design before you commit.",
     "actions": [
       {
-        "label": "Browse Collections",
+        "label": "Browse Catalogue",
         "href": "/collections/",
         "variant": "primary"
       },
       {
-        "label": "Book a Consultation",
+        "label": "WhatsApp Consultation",
         "href": "/contact/",
         "variant": "secondary"
       },
       {
-        "label": "Read Buyer Guide",
-        "href": "/diamond-buyer-guide/",
+        "label": "Read Buying Guide",
+        "href": "/laboratory-grown-diamond-buying-guide/",
         "variant": "secondary"
       }
     ]
