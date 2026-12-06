@@ -9,9 +9,8 @@ import TrustLedger from '../../../components/TrustLedger.astro';
 import { jewelryItems } from '../../../data/jewelry.js';
 import { getCategoryContent } from '../../../data/categoryContent.js';
 
-const categories = Array.from(new Set(jewelryItems.map((item) => item.category)));
-
 export async function getStaticPaths() {
+  const categories = Array.from(new Set(jewelryItems.map((item) => item.category)));
   return categories.map((category) => ({
     params: { category },
     props: {
