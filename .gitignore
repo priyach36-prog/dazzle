@@ -24,3 +24,4 @@ Thumbs.db
 
 # Optional: ignore local cache
 .cache/
+.wrangler/
