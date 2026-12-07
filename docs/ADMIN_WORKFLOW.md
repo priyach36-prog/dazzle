@@ -63,6 +63,8 @@ Product images in `/admin/` → **Products** now connect directly to the product
 public/images/products
 ```
 
+New images uploaded through the CMS are optimised to WebP at quality 84 with embedded metadata stripped, reducing storefront payloads. Existing files are not rewritten automatically.
+
 The public URL path will be:
 
 ```txt
