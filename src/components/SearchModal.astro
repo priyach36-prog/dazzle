@@ -1,0 +1,358 @@
+---
+// src/components/SearchModal.astro
+// Instant client-side catalogue search across all Dazzle designs (zero backend latency).
+---
+
+<div id="dazzleSearchModal" class="dz-search-backdrop" role="dialog" aria-modal="true" aria-labelledby="dzSearchTitle" hidden>
+  <div class="dz-search-panel">
+    <div class="dz-search-header">
+      <div class="dz-search-input-wrap">
+        <svg class="dz-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label for="dzSearchInput" id="dzSearchTitle" class="sr-only">Search Dazzle diamond jewellery</label>
+        <input
+          id="dzSearchInput"
+          type="search"
+          placeholder="Search rings, oval cut, rose gold, studs, under 50k…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+      <button type="button" id="dzSearchClose" class="dz-search-close" aria-label="Close search">✕</button>
+    </div>
+
+    <div class="dz-search-chips" aria-label="Popular searches">
+      <button type="button" class="dz-chip" data-search-query="solitaire">Solitaire</button>
+      <button type="button" class="dz-chip" data-search-query="oval">Oval Cut</button>
+      <button type="button" class="dz-chip" data-search-query="emerald">Emerald Cut</button>
+      <button type="button" class="dz-chip" data-search-query="rose gold">Rose Gold</button>
+      <button type="button" class="dz-chip" data-search-query="stud">Stud Earrings</button>
+      <button type="button" class="dz-chip" data-search-query="tennis">Tennis Bracelets</button>
+      <button type="button" class="dz-chip" data-search-query="under 50k">Under ₹50k</button>
+    </div>
+
+    <div id="dzSearchMeta" class="dz-search-meta">Type to search all 53 certified designs · Press Esc to close</div>
+    <div id="dzSearchResults" class="dz-search-results" role="listbox" aria-label="Search results"></div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    let catalogPromise = null;
+    let catalogCache = null;
+
+    const modal = document.getElementById('dazzleSearchModal');
+    const input = document.getElementById('dzSearchInput');
+    const closeBtn = document.getElementById('dzSearchClose');
+    const resultsEl = document.getElementById('dzSearchResults');
+    const metaEl = document.getElementById('dzSearchMeta');
+
+    if (!modal || !input || !resultsEl || !metaEl) return;
+
+    const loadCatalog = async () => {
+      if (catalogCache) return catalogCache;
+      if (!catalogPromise) {
+        catalogPromise = fetch('/search-index.json')
+          .then((res) => (res.ok ? res.json() : []))
+          .then((data) => {
+            catalogCache = Array.isArray(data) ? data : [];
+            return catalogCache;
+          })
+          .catch(() => []);
+      }
+      return catalogPromise;
+    };
+
+    const escapeHtml = (str) =>
+      String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const matchesQuery = (item, rawQuery) => {
+      const q = rawQuery.trim().toLowerCase();
+      if (!q) return true;
+
+      // Support natural INR budget queries like "under 50k", "under 1l", "under 100000"
+      const underMatch = q.match(/under\s*₹?\s*(\d+(?:\.\d+)?)\s*(k|l|lakh)?/i);
+      let maxPrice = null;
+      let textQuery = q;
+      if (underMatch) {
+        const num = Number.parseFloat(underMatch[1]);
+        const unit = (underMatch[2] || '').toLowerCase();
+        maxPrice = unit === 'k' ? num * 1000 : unit.startsWith('l') ? num * 100000 : num;
+        textQuery = q.replace(underMatch[0], '').trim();
+      }
+
+      if (maxPrice !== null) {
+        if (!item.priceValue || item.priceValue <= 0 || item.priceValue > maxPrice) return false;
+      }
+
+      if (!textQuery) return true;
+      const haystack = [
+        item.name,
+        item.category,
+        item.material,
+        item.metal,
+        item.mainStone,
+        item.style,
+        ...(item.tags || []),
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return textQuery.split(/\s+/).every((token) => haystack.includes(token));
+    };
+
+    const renderResults = (items, query) => {
+      const matches = items.filter((item) => matchesQuery(item, query));
+      const shown = matches.slice(0, 12);
+
+      if (!query.trim()) {
+        metaEl.textContent = `Showing featured pieces from ${items.length} certified designs`;
+      } else if (matches.length === 0) {
+        metaEl.textContent = `No exact matches for “${query}”`;
+      } else {
+        metaEl.textContent = `${matches.length} design${matches.length === 1 ? '' : 's'} found${matches.length > shown.length ? ` (showing top ${shown.length})` : ''}`;
+      }
+
+      if (shown.length === 0) {
+        resultsEl.innerHTML = `
+          <div class="dz-search-empty">
+            <p>Looking for a specific cut, carat weight, or custom setting?</p>
+            <a class="dz-search-empty-cta" href="/contact/?subject=${encodeURIComponent(`Custom Search: ${query}`)}">Ask our gemological desk →</a>
+          </div>
+        `;
+        return;
+      }
+
+      resultsEl.innerHTML = shown
+        .map(
+          (item) => `
+          <a class="dz-search-row" href="${escapeHtml(item.url)}">
+            <img src="${escapeHtml(item.mainImage)}" alt="${escapeHtml(item.name)}" width="56" height="56" loading="lazy" />
+            <div class="dz-search-row-body">
+              <strong>${escapeHtml(item.name)}</strong>
+              <span>${escapeHtml(item.metal)} · ${escapeHtml(item.style || item.category)}</span>
+            </div>
+            <div class="dz-search-row-price">${escapeHtml(item.price)}</div>
+          </a>
+        `
+        )
+        .join('');
+    };
+
+    const openSearch = async (initialQuery = '') => {
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (initialQuery) input.value = initialQuery;
+      input.focus();
+      input.select();
+      const items = await loadCatalog();
+      renderResults(items, input.value);
+    };
+
+    const closeSearch = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    window.DazzleSearch = { open: openSearch, close: closeSearch };
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', () => openSearch());
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeSearch();
+    });
+
+    input.addEventListener('input', async () => {
+      const items = await loadCatalog();
+      renderResults(items, input.value);
+    });
+
+    modal.querySelectorAll('[data-search-query]').forEach((chip) => {
+      chip.addEventListener('click', async () => {
+        input.value = chip.getAttribute('data-search-query') || '';
+        input.focus();
+        const items = await loadCatalog();
+        renderResults(items, input.value);
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !modal.hidden) {
+        closeSearch();
+        return;
+      }
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (modal.hidden) openSearch();
+        else closeSearch();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .dz-search-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(20, 16, 14, 0.72);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(1rem, 6vh, 4rem) 1rem 1rem;
+  }
+  .dz-search-backdrop[hidden] { display: none; }
+
+  .dz-search-panel {
+    width: 100%;
+    max-width: 680px;
+    max-height: 84vh;
+    display: flex;
+    flex-direction: column;
+    background: #fffaf4;
+    border: 1px solid rgba(140, 115, 86, 0.3);
+    border-radius: 18px;
+    box-shadow: 0 28px 70px rgba(15, 11, 9, 0.35);
+    overflow: hidden;
+  }
+
+  .dz-search-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid #eadfd2;
+    background: #fff;
+  }
+
+  .dz-search-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 1;
+    color: #8c7356;
+  }
+
+  .dz-search-input-wrap input {
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 1rem;
+    color: #2b2624;
+  }
+
+  .dz-search-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #dfd3c4;
+    background: #faf6f0;
+    color: #4a3f37;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .dz-search-close:hover { background: #2b2624; color: #fffaf4; }
+
+  .dz-search-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.75rem 1rem 0.5rem;
+  }
+
+  .dz-chip {
+    padding: 0.32rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid #dfd3c4;
+    background: #fff;
+    color: #5b4834;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .dz-chip:hover { background: #2b2624; color: #fffaf4; border-color: #2b2624; }
+
+  .dz-search-meta {
+    padding: 0.35rem 1rem 0.55rem;
+    font-size: 0.78rem;
+    color: #7b7169;
+    border-bottom: 1px solid #f0e7dc;
+  }
+
+  .dz-search-results {
+    overflow-y: auto;
+    padding: 0.5rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  :global(.dz-search-row) {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #2b2624;
+    transition: background 0.15s ease;
+  }
+  :global(.dz-search-row:hover) {
+    background: #f3eae0;
+    text-decoration: none;
+  }
+  :global(.dz-search-row img) {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #ece3d7;
+    flex-shrink: 0;
+  }
+  :global(.dz-search-row-body) {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  :global(.dz-search-row-body strong) {
+    font-size: 0.94rem;
+    color: #2b2624;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :global(.dz-search-row-body span) {
+    font-size: 0.79rem;
+    color: #7b7169;
+  }
+  :global(.dz-search-row-price) {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #5b4834;
+    white-space: nowrap;
+  }
+  :global(.dz-search-empty) {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: #5f564f;
+  }
+  :global(.dz-search-empty-cta) {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-weight: 700;
+    color: #8c7356;
+  }
+</style>

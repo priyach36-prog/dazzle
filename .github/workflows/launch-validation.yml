@@ -41,6 +41,15 @@ jobs:
       - name: Check product media
         run: npm run check:product-media
 
+      - name: Check merchant readiness
+        run: npm run check:merchant
+
+      - name: Check laboratory-grown diamond copy compliance
+        run: npm run check:copy
+
+      - name: Check route inventory
+        run: npm run check:routes
+
       - name: Check generated content drift
         run: npm run check:generated-content
 

@@ -3,7 +3,7 @@ title: "Choosing the Right Diamond for Astrological Beliefs in India"
 description: "A thoughtful Indian guide to diamonds and Shukra (Venus) in Vedic astrology—covering ratti-to-carat conversion, clarity doshas, metal settings, wearing rituals, and balancing tradition with modern gemology."
 pubDate: 2024-07-28T11:00:00Z
 author: "Dazzle Gemological Desk"
-image: "/images/blog/astrology-diamond-hero.png"
+image: "/images/blog/astrology-diamond-hero.webp"
 tags: ["astrology", "diamonds", "gemstones", "indian-astrology", "planetary-influence", "clarity"]
 ---
 <p>In India, fine jewellery has rarely been about decoration alone. Across generations, gemstones have lived at the intersection of artistry, family heritage, and <strong>Jyotish Shastra</strong> (Vedic astrology). From consulting a family pandit before fixing a wedding date to carefully selecting a stone for a child's milestone birthday, many Indian households approach gemstones with quiet reverence. Among the nine classical planetary gems—the <em>Navaratna</em>—the diamond, known in Sanskrit as <em>Vajra</em> and in Hindi as <em>Heera</em>, holds a distinct place of honour.</p>

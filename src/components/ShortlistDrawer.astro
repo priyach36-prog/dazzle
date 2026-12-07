@@ -1,0 +1,349 @@
+---
+// src/components/ShortlistDrawer.astro
+// Persistent client-side Shortlist / Compare tray with one-tap WhatsApp & Consultation handoff.
+import { businessContact } from '../data/businessContact.js';
+
+const whatsappNumber = businessContact.directMessageNumber || '919471499233';
+---
+
+<div id="dazzleShortlistDrawer" class="dz-sl-backdrop" role="dialog" aria-modal="true" aria-labelledby="dzShortlistTitle" hidden>
+  <aside class="dz-sl-panel">
+    <header class="dz-sl-header">
+      <div>
+        <p class="dz-sl-kicker">Private Shortlist</p>
+        <h2 id="dzShortlistTitle">Saved Designs</h2>
+      </div>
+      <button type="button" id="dzSlClose" class="dz-sl-close" aria-label="Close shortlist">✕</button>
+    </header>
+
+    <div id="dzSlBody" class="dz-sl-body"></div>
+
+    <footer id="dzSlFooter" class="dz-sl-footer" hidden>
+      <a id="dzSlWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="btn dz-sl-wa">
+        Send Shortlist on WhatsApp
+      </a>
+      <a id="dzSlConsult" href="/contact/" class="dz-sl-consult">
+        Book Consultation for This Shortlist →
+      </a>
+      <button type="button" id="dzSlClear" class="dz-sl-clear">Clear shortlist</button>
+    </footer>
+  </aside>
+</div>
+
+<script is:inline define:vars={{ whatsappNumber }}>
+  (() => {
+    const STORAGE_KEY = 'dazzle_shortlist_v1';
+    const drawer = document.getElementById('dazzleShortlistDrawer');
+    const bodyEl = document.getElementById('dzSlBody');
+    const footerEl = document.getElementById('dzSlFooter');
+    const closeBtn = document.getElementById('dzSlClose');
+    const clearBtn = document.getElementById('dzSlClear');
+    const waLink = document.getElementById('dzSlWhatsApp');
+    const consultLink = document.getElementById('dzSlConsult');
+
+    if (!drawer || !bodyEl || !footerEl) return;
+
+    const escapeHtml = (str) =>
+      String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const readList = () => {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const writeList = (items) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 12)));
+      } catch {
+        // Ignore private browsing quota errors.
+      }
+    };
+
+    const updateBadgesAndButtons = (items) => {
+      const idSet = new Set(items.map((item) => item.id));
+      document.querySelectorAll('[data-shortlist-count]').forEach((badge) => {
+        badge.textContent = String(items.length);
+        badge.hidden = items.length === 0;
+      });
+      document.querySelectorAll('[data-shortlist-toggle]').forEach((btn) => {
+        const id = btn.getAttribute('data-product-id') || '';
+        const saved = idSet.has(id);
+        btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+        btn.classList.toggle('is-saved', saved);
+        const labelEl = btn.querySelector('[data-shortlist-label]');
+        if (labelEl) {
+          labelEl.textContent = saved ? 'Saved in Shortlist' : 'Save to Shortlist';
+        }
+      });
+    };
+
+    const render = () => {
+      const items = readList();
+      updateBadgesAndButtons(items);
+
+      if (items.length === 0) {
+        footerEl.hidden = true;
+        bodyEl.innerHTML = `
+          <div class="dz-sl-empty">
+            <p>Your private shortlist is empty.</p>
+            <p class="dz-sl-empty-sub">Tap <strong>Save to Shortlist</strong> on any ring, pendant, earring, or bracelet to compare designs side by side or share them with family and our gemological desk.</p>
+            <a class="btn" href="/collections/">Browse All Designs</a>
+          </div>
+        `;
+        return;
+      }
+
+      footerEl.hidden = false;
+      bodyEl.innerHTML = items
+        .map(
+          (item) => `
+          <article class="dz-sl-card">
+            <a href="${escapeHtml(item.url)}" class="dz-sl-thumb-link">
+              <img src="${escapeHtml(item.mainImage)}" alt="${escapeHtml(item.name)}" width="72" height="72" />
+            </a>
+            <div class="dz-sl-info">
+              <a href="${escapeHtml(item.url)}" class="dz-sl-name">${escapeHtml(item.name)}</a>
+              <p class="dz-sl-price">${escapeHtml(item.price)}</p>
+              <p class="dz-sl-spec">${escapeHtml(item.metal || item.material || '')}${item.mainStone ? ` · ${escapeHtml(item.mainStone)}` : ''}</p>
+            </div>
+            <button type="button" class="dz-sl-remove" data-remove-id="${escapeHtml(item.id)}" aria-label="Remove ${escapeHtml(item.name)}">✕</button>
+          </article>
+        `
+        )
+        .join('');
+
+      bodyEl.querySelectorAll('[data-remove-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const removeId = btn.getAttribute('data-remove-id');
+          writeList(readList().filter((item) => item.id !== removeId));
+          render();
+        });
+      });
+
+      const waLines = [
+        'Hello Dazzle desk, here is my shortlisted jewellery selection from mydazzle.in:',
+        '',
+        ...items.map(
+          (item, i) =>
+            `${i + 1}. ${item.name} (${item.price} · ${item.metal || item.material || ''})\n   https://mydazzle.in${item.url}`
+        ),
+        '',
+        'Please share IGI certification details, comparison guidance, and delivery timeline to my city.',
+      ];
+
+      if (waLink) {
+        waLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waLines.join('\n'))}`;
+      }
+      if (consultLink) {
+        const names = items.map((item) => item.name).join(', ').slice(0, 140);
+        consultLink.href = `/contact/?subject=${encodeURIComponent(`Shortlist Comparison (${items.length} pieces): ${names}`)}`;
+      }
+    };
+
+    const openDrawer = () => {
+      render();
+      drawer.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeDrawer = () => {
+      drawer.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    const toggleItem = (product) => {
+      if (!product || !product.id) return false;
+      const items = readList();
+      const exists = items.some((item) => item.id === product.id);
+      const next = exists ? items.filter((item) => item.id !== product.id) : [product, ...items];
+      writeList(next);
+      render();
+      return !exists;
+    };
+
+    window.DazzleShortlist = {
+      open: openDrawer,
+      close: closeDrawer,
+      toggle: toggleItem,
+      getAll: readList,
+      has: (id) => readList().some((item) => item.id === id),
+    };
+
+    document.querySelectorAll('[data-open-shortlist]').forEach((btn) => {
+      btn.addEventListener('click', openDrawer);
+    });
+
+    closeBtn?.addEventListener('click', closeDrawer);
+    clearBtn?.addEventListener('click', () => {
+      writeList([]);
+      render();
+    });
+    drawer.addEventListener('click', (event) => {
+      if (event.target === drawer) closeDrawer();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !drawer.hidden) closeDrawer();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+    render();
+  })();
+</script>
+
+<style>
+  .dz-sl-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 125;
+    background: rgba(20, 16, 14, 0.65);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: flex-end;
+  }
+  .dz-sl-backdrop[hidden] { display: none; }
+
+  .dz-sl-panel {
+    width: 100%;
+    max-width: 420px;
+    height: 100%;
+    background: #fffaf4;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -20px 0 60px rgba(15, 11, 9, 0.3);
+  }
+
+  .dz-sl-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.25rem;
+    border-bottom: 1px solid #eadfd2;
+    background: #fff;
+  }
+  .dz-sl-kicker {
+    margin: 0 0 0.2rem;
+    color: #8c7356;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .dz-sl-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #2b2624;
+  }
+  .dz-sl-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #dfd3c4;
+    background: #faf6f0;
+    color: #4a3f37;
+    cursor: pointer;
+  }
+  .dz-sl-close:hover { background: #2b2624; color: #fffaf4; }
+
+  .dz-sl-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  :global(.dz-sl-card) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.75rem;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #eadfd2;
+  }
+  :global(.dz-sl-thumb-link img) {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #ece3d7;
+    display: block;
+  }
+  :global(.dz-sl-info) { flex: 1; min-width: 0; }
+  :global(.dz-sl-name) {
+    display: block;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #2b2624;
+    text-decoration: none;
+    line-height: 1.35;
+  }
+  :global(.dz-sl-name:hover) { color: #8c7356; }
+  :global(.dz-sl-price) { margin: 0.25rem 0 0.15rem; font-weight: 700; font-size: 0.88rem; color: #5b4834; }
+  :global(.dz-sl-spec) { margin: 0; font-size: 0.76rem; color: #7b7169; line-height: 1.4; }
+  :global(.dz-sl-remove) {
+    border: 0;
+    background: transparent;
+    color: #9b8e84;
+    cursor: pointer;
+    padding: 0.2rem 0.35rem;
+    font-size: 0.88rem;
+  }
+  :global(.dz-sl-remove:hover) { color: #2b2624; }
+
+  :global(.dz-sl-empty) {
+    margin: auto 0;
+    text-align: center;
+    padding: 2rem 0.75rem;
+    color: #4a3f37;
+  }
+  :global(.dz-sl-empty-sub) {
+    font-size: 0.88rem;
+    color: #75685d;
+    line-height: 1.6;
+    margin: 0.5rem 0 1.25rem;
+  }
+
+  .dz-sl-footer {
+    padding: 1rem 1.25rem 1.25rem;
+    border-top: 1px solid #eadfd2;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    text-align: center;
+  }
+  .dz-sl-wa {
+    width: 100%;
+    background: #1f8f56;
+    color: #fff;
+    text-align: center;
+  }
+  .dz-sl-wa:hover { background: #177547; color: #fff; }
+  .dz-sl-consult {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #5b4834;
+    text-decoration: none;
+  }
+  .dz-sl-consult:hover { text-decoration: underline; }
+  .dz-sl-clear {
+    border: 0;
+    background: transparent;
+    color: #8b8177;
+    font-size: 0.78rem;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+</style>

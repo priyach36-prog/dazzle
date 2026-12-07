@@ -20,9 +20,12 @@
     "photos:generate": "node scripts/generate-product-photos.mjs",
     "photos:import": "node scripts/generate-product-photos.mjs --import",
     "test:worker": "node scripts/test-worker.mjs",
+    "check:merchant": "node scripts/check-dazzle-merchant-readiness.mjs",
+    "check:copy": "node scripts/check-laboratory-diamond-copy.mjs",
+    "check:routes": "node scripts/check-route-inventory.mjs",
     "check:release": "node scripts/check-release.mjs",
     "check:seo": "npm run sync:content && astro check",
-    "check:all": "npm run check:generated-content && npm run test:worker && npm run check:launch && npm run check:product-media && npm run build"
+    "check:all": "npm run check:generated-content && npm run test:worker && npm run check:launch && npm run check:product-media && npm run check:merchant && npm run check:copy && npm run check:routes && npm run build"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.4.2",

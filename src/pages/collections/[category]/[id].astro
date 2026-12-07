@@ -7,6 +7,7 @@ import ProductContactActions from '../../../components/ProductContactActions.ast
 import ProductFaq from '../../../components/ProductFaq.astro';
 import ProductStructuredData from '../../../components/ProductStructuredData.astro';
 import ProductTrustPanel from '../../../components/ProductTrustPanel.astro';
+import RingSizeCaratGuide from '../../../components/RingSizeCaratGuide.astro';
 import TagChips from '../../../components/TagChips.astro';
 import TrustLedger from '../../../components/TrustLedger.astro';
 import { jewelryItems } from '../../../data/jewelry.js';
@@ -20,8 +21,22 @@ export async function getStaticPaths() {
 
 const { item } = Astro.props;
 const isCustomProduct = item.category === 'custom';
+const isRingProduct = item.category === 'rings';
 const allImages = [item.mainImage, ...(item.additionalImages || [])].filter(Boolean);
 const formatLabel = (value) => value.replace(/-/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
+
+const cutSource = `${item.name} ${item.details?.mainStone || ''} ${(item.tags || []).join(' ')}`.toLowerCase();
+const inferredCut = cutSource.includes('oval')
+  ? 'oval'
+  : cutSource.includes('emerald')
+    ? 'emerald'
+    : cutSource.includes('pear')
+      ? 'pear'
+      : cutSource.includes('cushion')
+        ? 'cushion'
+        : cutSource.includes('marquise')
+          ? 'marquise'
+          : 'round';
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
@@ -31,6 +46,18 @@ const breadcrumbs = [
 ];
 
 const detailRows = Object.entries(item.details || {});
+
+const shortlistPayload = {
+  id: item.id,
+  name: item.name,
+  category: item.category,
+  price: item.price,
+  material: item.material || '',
+  metal: item.details?.metal || item.material || '',
+  mainStone: item.details?.mainStone || '',
+  mainImage: item.mainImage,
+  url: `/collections/${item.category}/${item.id}/`,
+};
 ---
 
 <BaseLayout
@@ -48,18 +75,23 @@ const detailRows = Object.entries(item.details || {});
     <section class="product-layout">
       <div class="product-images">
         {allImages.length > 0 && (
-          <Image
-            id="mainProductImage"
-            src={allImages[0]}
-            alt={item.imageAlt || item.name}
-            width={900}
-            height={900}
-            format="webp"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="main-product-image"
-          />
+          <div class="main-image-stage">
+            <Image
+              id="mainProductImage"
+              src={allImages[0]}
+              alt={item.imageAlt || item.name}
+              width={900}
+              height={900}
+              format="webp"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="main-product-image"
+            />
+            <button type="button" id="openLightboxBtn" class="zoom-pill" aria-label="Zoom product photograph">
+              🔍 Inspect Close-Up
+            </button>
+          </div>
         )}
 
         {allImages.length > 1 && (
@@ -74,6 +106,7 @@ const detailRows = Object.entries(item.details || {});
                 decoding="async"
                 class={`thumbnail ${index === 0 ? 'active' : ''}`}
                 data-full-src={img}
+                data-index={index}
               />
             ))}
           </div>
@@ -83,7 +116,20 @@ const detailRows = Object.entries(item.details || {});
       <div class="product-info">
         <p class="product-kicker">{isCustomProduct ? 'Dazzle Custom Design' : 'Dazzle India · Certified Diamond Jewellery'}</p>
         <h1>{item.name}</h1>
-        <p class="product-price">{item.price}</p>
+
+        <div class="price-shortlist-row">
+          <p class="product-price">{item.price}</p>
+          <button
+            type="button"
+            class="shortlist-toggle-btn"
+            data-shortlist-toggle
+            data-product-id={item.id}
+            aria-pressed="false"
+          >
+            <span class="shortlist-heart" aria-hidden="true">♡</span>
+            <span data-shortlist-label>Save to Shortlist</span>
+          </button>
+        </div>
 
         <div class="product-reassurance" aria-label="Purchase reassurance">
           <span>{item.diamondOrigin || 'Laboratory-grown diamond'}</span>
@@ -99,6 +145,8 @@ const detailRows = Object.entries(item.details || {});
           <h2>About This Piece</h2>
           <p>{item.description}</p>
         </section>
+
+        {isRingProduct && <RingSizeCaratGuide defaultCut={inferredCut} />}
 
         {detailRows.length > 0 && (
           <section class="product-section">
@@ -153,22 +201,95 @@ const detailRows = Object.entries(item.details || {});
 
     <TrustLedger compact={true} />
   </div>
+
+  <div id="productLightbox" class="dz-lightbox" role="dialog" aria-modal="true" aria-label={`${item.name} close-up gallery`} hidden>
+    <button type="button" id="lbClose" class="dz-lb-btn dz-lb-close" aria-label="Close close-up viewer">✕</button>
+    {allImages.length > 1 && (
+      <button type="button" id="lbPrev" class="dz-lb-btn dz-lb-nav dz-lb-prev" aria-label="Previous image">‹</button>
+    )}
+    <figure class="dz-lb-figure">
+      <img id="lbImage" src={allImages[0]} alt={item.imageAlt || item.name} />
+      <figcaption id="lbCaption">{item.name} · Tap image to toggle 2× macro zoom</figcaption>
+    </figure>
+    {allImages.length > 1 && (
+      <button type="button" id="lbNext" class="dz-lb-btn dz-lb-nav dz-lb-next" aria-label="Next image">›</button>
+    )}
+  </div>
 </BaseLayout>
 
-<script is:inline>
+<script is:inline define:vars={{ allImages, shortlistPayload, productName: item.name }}>
   document.addEventListener('DOMContentLoaded', () => {
     const mainImage = document.getElementById('mainProductImage');
-    const thumbnails = document.querySelectorAll('.thumbnail-gallery .thumbnail');
+    const thumbnails = Array.from(document.querySelectorAll('.thumbnail-gallery .thumbnail'));
+    const openBtn = document.getElementById('openLightboxBtn');
+    const lightbox = document.getElementById('productLightbox');
+    const lbImg = document.getElementById('lbImage');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbClose = document.getElementById('lbClose');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
 
-    if (mainImage && thumbnails.length > 0) {
-      thumbnails.forEach((thumbnail) => {
-        thumbnail.addEventListener('click', () => {
-          thumbnails.forEach((candidate) => candidate.classList.remove('active'));
-          thumbnail.classList.add('active');
-          mainImage.src = thumbnail.dataset.fullSrc;
-        });
-      });
-    }
+    let currentIndex = 0;
+
+    const setActiveImage = (index) => {
+      if (!allImages.length) return;
+      currentIndex = (index + allImages.length) % allImages.length;
+      const src = allImages[currentIndex];
+      if (mainImage) mainImage.src = src;
+      if (lbImg) {
+        lbImg.src = src;
+        lbImg.classList.remove('is-zoomed');
+      }
+      if (lbCaption) {
+        lbCaption.textContent = `${productName} (${currentIndex + 1}/${allImages.length}) · Tap image to toggle 2× macro zoom`;
+      }
+      thumbnails.forEach((thumb, idx) => thumb.classList.toggle('active', idx === currentIndex));
+    };
+
+    thumbnails.forEach((thumbnail, idx) => {
+      thumbnail.addEventListener('click', () => setActiveImage(idx));
+    });
+
+    const openLightbox = () => {
+      if (!lightbox) return;
+      setActiveImage(currentIndex);
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeLightbox = () => {
+      if (!lightbox) return;
+      lightbox.hidden = true;
+      if (lbImg) lbImg.classList.remove('is-zoomed');
+      document.body.style.overflow = '';
+    };
+
+    mainImage?.addEventListener('click', openLightbox);
+    openBtn?.addEventListener('click', openLightbox);
+    lbClose?.addEventListener('click', closeLightbox);
+    lbPrev?.addEventListener('click', () => setActiveImage(currentIndex - 1));
+    lbNext?.addEventListener('click', () => setActiveImage(currentIndex + 1));
+    lbImg?.addEventListener('click', () => lbImg.classList.toggle('is-zoomed'));
+    lightbox?.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!lightbox || lightbox.hidden) return;
+      if (event.key === 'Escape') closeLightbox();
+      else if (event.key === 'ArrowLeft') setActiveImage(currentIndex - 1);
+      else if (event.key === 'ArrowRight') setActiveImage(currentIndex + 1);
+    });
+
+    const shortlistBtn = document.querySelector('[data-shortlist-toggle]');
+    shortlistBtn?.addEventListener('click', () => {
+      if (window.DazzleShortlist) {
+        const added = window.DazzleShortlist.toggle(shortlistPayload);
+        if (added) {
+          window.DazzleShortlist.open();
+        }
+      }
+    });
   });
 </script>
 
@@ -208,6 +329,10 @@ const detailRows = Object.entries(item.details || {});
     gap: 1rem;
   }
 
+  .main-image-stage {
+    position: relative;
+  }
+
   .main-product-image {
     width: 100%;
     border: 1px solid rgba(176, 160, 140, 0.22);
@@ -215,6 +340,27 @@ const detailRows = Object.entries(item.details || {});
     background: #fff;
     object-fit: cover;
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.08);
+    cursor: zoom-in;
+    display: block;
+  }
+
+  .zoom-pill {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(91, 73, 54, 0.2);
+    background: rgba(255, 250, 244, 0.92);
+    color: #2b2624;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+  .zoom-pill:hover {
+    background: #2b2624;
+    color: #fffaf4;
   }
 
   .thumbnail-gallery {
@@ -262,11 +408,44 @@ const detailRows = Object.entries(item.details || {});
     line-height: 1;
   }
 
-  .product-price {
+  .price-shortlist-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     margin: 0 0 1rem;
+  }
+
+  .product-price {
+    margin: 0;
     color: #B0A08C;
     font-size: 1.6rem;
     font-weight: 800;
+  }
+
+  .shortlist-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid #cbb99f;
+    background: #fffaf4;
+    color: #4a3b2e;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+  }
+  .shortlist-toggle-btn:hover,
+  .shortlist-toggle-btn.is-saved {
+    background: #2b2624;
+    color: #fffaf4;
+    border-color: #2b2624;
+  }
+  .shortlist-toggle-btn.is-saved .shortlist-heart {
+    color: #e4c9a4;
   }
 
   .product-reassurance {
@@ -334,6 +513,66 @@ const detailRows = Object.entries(item.details || {});
     margin: 0;
     padding-left: 1.2rem;
   }
+
+  .dz-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 140;
+    background: rgba(15, 12, 10, 0.92);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  .dz-lightbox[hidden] { display: none; }
+
+  .dz-lb-figure {
+    margin: 0;
+    max-width: min(92vw, 900px);
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    overflow: auto;
+  }
+  .dz-lb-figure img {
+    max-width: 100%;
+    max-height: 76vh;
+    border-radius: 16px;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.25s ease;
+  }
+  .dz-lb-figure img.is-zoomed {
+    transform: scale(1.85);
+    cursor: zoom-out;
+  }
+  .dz-lb-figure figcaption {
+    color: rgba(255, 250, 244, 0.78);
+    font-size: 0.84rem;
+    text-align: center;
+  }
+
+  .dz-lb-btn {
+    position: fixed;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 250, 244, 0.25);
+    background: rgba(30, 24, 20, 0.85);
+    color: #fffaf4;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .dz-lb-btn:hover { background: #8c7356; border-color: #8c7356; }
+  .dz-lb-close { top: 1.25rem; right: 1.25rem; font-size: 1rem; }
+  .dz-lb-nav { top: 50%; transform: translateY(-50%); }
+  .dz-lb-prev { left: 1rem; }
+  .dz-lb-next { right: 1rem; }
 
   @media (min-width: 900px) {
     .product-layout {

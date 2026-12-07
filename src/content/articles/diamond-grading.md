@@ -3,7 +3,7 @@ title: "Understanding Diamond Grading & Brilliance"
 description: "Explore how diamonds generate brilliance, fire, and scintillation through total internal reflection, how a 10x jeweller's loupe and IGI/GIA dossiers work, and how cut geometry governs real-world sparkle."
 pubDate: 2024-07-24T12:00:00Z
 author: "Dazzle Gemological Desk"
-image: "/images/blog/diamond-grading-hero.png"
+image: "/images/blog/diamond-grading-hero.webp"
 tags: ["diamond-grading", "brilliance", "loupe", "4Cs", "education"]
 ---
 <p>Place two 1.00-carat, F-colour, VS1-clarity round diamonds side by side on a velvet tray, and a surprising thing often happens: one stone immediately catches the room's light and looks crisp, energetic, and visibly larger, while the other looks flat, glassy, or faintly dark in the middle. On a basic price tag, both stones carry the exact same headline numbers. Yet to your eyes, they do not look remotely alike.</p>

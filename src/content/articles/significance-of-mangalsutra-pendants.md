@@ -3,7 +3,7 @@ title: "The Significance of Mangalsutra Pendants in Indian Weddings"
 description: "Explore the sacred meaning of Indian mangalsutra pendants across regional traditions, how contemporary diamond designs fit daily wear, and how to choose length, gold karat, and INR budgets."
 pubDate: 2024-07-26T09:00:00Z
 author: "Dazzle Gemological Desk"
-image: "/images/blog/mangalsutra-hero.png"
+image: "/images/blog/mangalsutra-hero.webp"
 tags: ["mangalsutra", "indian-weddings", "gold", "pendants", "bridal"]
 ---
 
