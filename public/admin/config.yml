@@ -37,7 +37,7 @@ collections:
       - label: "Category"
         name: "category"
         widget: "select"
-        options: ["rings", "necklaces", "bracelets", "earrings", "custom"]
+        options: ["rings", "necklaces", "pendants", "bracelets", "earrings", "custom"]
       - label: "Main Image"
         name: "mainImage"
         widget: "image"
@@ -62,6 +62,16 @@ collections:
       - { label: "Unique Features", name: "uniqueFeatures", widget: "text" }
       - { label: "Date Added", name: "dateAdded", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss[Z]" }
       - { label: "Popularity Score", name: "popularityScore", widget: "number", value_type: "int", min: 0, max: 10 }
+      - { label: "Product Type", name: "productType", widget: "string", required: false }
+      - { label: "Subcategory", name: "subcategory", widget: "string", required: false }
+      - { label: "Product Family", name: "family", widget: "string", required: false }
+      - { label: "Made to Order", name: "madeToOrder", widget: "boolean", default: false, required: false }
+      - { label: "Lead Time", name: "leadTime", widget: "string", required: false }
+      - { label: "Diamond Origin", name: "diamondOrigin", widget: "string", required: false }
+      - { label: "Certification Lab / Policy", name: "certificationLab", widget: "string", required: false }
+      - { label: "Metal Purity", name: "metalPurity", widget: "string", required: false }
+      - { label: "Metal Hallmark", name: "metalHallmark", widget: "string", required: false }
+      - { label: "Search Tags", name: "tags", widget: "list", required: false, field: { label: "Tag", name: "tag", widget: "string" } }
       - label: "Diamond / Product Details"
         name: "details"
         widget: "object"
@@ -72,6 +82,8 @@ collections:
           - { label: "Color", name: "color", widget: "string" }
           - { label: "Clarity", name: "clarity", widget: "string" }
           - { label: "Certification", name: "certification", widget: "string" }
+          - { label: "Growth Method", name: "growthMethod", widget: "string", required: false }
+          - { label: "Certificate Number", name: "certificateNumber", widget: "string", required: false }
 
   - name: "articles"
     label: "Blog Articles"
