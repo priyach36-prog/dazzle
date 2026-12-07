@@ -9,6 +9,15 @@ publish_mode: editorial_workflow
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
 
+# Optimise new uploads before committing them to the repository.
+media_processing:
+  enabled: true
+  format:
+    enabled: true
+    default: webp
+  quality: 84
+  strip_metadata: true
+
 site_url: "https://mydazzle.in"
 display_url: "https://mydazzle.in"
 logo_url: "/images/logo-diamond.png"
