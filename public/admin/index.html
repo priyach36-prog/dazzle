@@ -69,6 +69,19 @@
               );
             }
 
+            if (
+              mainImagePath.startsWith('/images/products/') &&
+              !Object.prototype.hasOwnProperty.call(LEGACY_OWNERS, mainImagePath) &&
+              id &&
+              !mainImagePath.split('/').pop().toLowerCase().startsWith(id.toLowerCase() + '-main.')
+            ) {
+              alerts.push(
+                'Primary photo filename is not product-specific. Use /images/products/' +
+                  id +
+                  '-main.jpg (or .webp) so this design cannot accidentally inherit another product photo.'
+              );
+            }
+
             if (galleryPaths.length === 0) {
               alerts.push('No supporting gallery photos yet (add profile, detail, or on-model scale shots for this piece).');
             }
