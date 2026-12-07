@@ -99,6 +99,9 @@ GEMINI_API_KEY=... npm run photos:generate -- --generate --all --apply
 # Generate a hero plus a reference-guided multi-angle portfolio for one product
 OPENAI_API_KEY=... npm run photos:generate -- --generate --id oval-solitaire-laboratory-grown-diamond-ring --portfolio --apply
 
+# Shortcut (same options can be appended after --)
+OPENAI_API_KEY=... npm run photos:generate:portfolio -- --id oval-solitaire-laboratory-grown-diamond-ring --apply
+
 # Generate multi-angle portfolios for a category (review API usage before batch runs)
 OPENAI_API_KEY=... npm run photos:generate -- --generate --category rings --portfolio --apply
 # (or target one category: --category rings | necklaces | earrings | bracelets | custom)
