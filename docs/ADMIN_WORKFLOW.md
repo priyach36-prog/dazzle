@@ -10,20 +10,34 @@ After deployment, open:
 /admin/
 ```
 
-The admin panel uses Decap CMS. It writes content back into this repository through Git/Netlify integration. The admin page loads the Netlify Identity widget; Netlify Identity and Git Gateway must still be enabled in the Netlify site settings.
+The admin panel uses Decap CMS backed directly by GitHub (`priyach36-prog/dazzle`) through the Cloudflare Worker OAuth endpoints (`/api/auth` and `/api/auth/callback` in `worker/index.js`). No Netlify Identity or Git Gateway account is required.
 
-## Netlify setup required
+## Cloudflare Workers setup required
 
-Before non-technical admins can log in:
+### 1. Admin Login (`/admin/` GitHub OAuth)
 
-1. Connect the GitHub repository to a Netlify site and deploy the production branch.
-2. Enable Netlify Identity for the site.
-3. Enable Git Gateway.
-4. Invite the admin user by email.
-5. Confirm that `/admin/` opens and prompts for login.
-6. Confirm the Git Gateway branch matches the branch configured in `public/admin/config.yml` (currently `main` for production).
+1. In GitHub → **Settings → Developer settings → OAuth Apps → New OAuth App**:
+   - **Homepage URL:** `https://mydazzle.in`
+   - **Authorization callback URL:** `https://mydazzle.in/api/auth/callback`
+2. In Cloudflare Dashboard → **Workers & Pages → `dazzle` → Settings → Variables and Secrets**, add:
+   - `GITHUB_CLIENT_ID` (secret/plain)
+   - `GITHUB_CLIENT_SECRET` (secret)
+3. Redeploy or trigger a Worker build, then open `https://mydazzle.in/admin/` and sign in with GitHub.
 
-Local editing can use Decap's local backend if needed, but production admin login requires Netlify Identity + Git Gateway.
+### 2. Consultation & Custom Inquiry Delivery (`/api/inquiry`)
+
+Both `/contact/` and the custom product inquiry forms submit to `POST /api/inquiry` on the same Cloudflare Worker (`worker/index.js`). Add one or both delivery channels in Cloudflare Worker Secrets:
+
+- **Email via Resend (recommended):**
+  - `RESEND_API_KEY` — Resend API key
+  - `INQUIRY_TO_EMAIL` — Destination inbox (defaults to `hello@mydazzle.in`)
+  - `INQUIRY_FROM_EMAIL` — Verified sender (defaults to `Dazzle Concierge <concierge@mydazzle.in>`)
+- **Webhook (optional — Slack, Discord, Zapier, Make, n8n, Google Sheets):**
+  - `INQUIRY_WEBHOOK_URL` — HTTPS webhook URL receiving the structured JSON brief
+
+Every submission is also written to structured Cloudflare Worker logs and hands off to `/thank-you/` with a reference ID and a prefilled WhatsApp continuation button.
+
+Local editing can use Decap's local backend (`npx decap-server`) if needed.
 
 ## Product editing model
 

@@ -1,8 +1,11 @@
 {
   "name": "dazzle",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-05",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash"
   },
   "previews": {}
 }

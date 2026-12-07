@@ -7,11 +7,6 @@ import { businessContact } from '../data/businessContact.js';
 import { jewelryItems } from '../data/jewelry.js';
 import { getBusinessContactReadiness, getUsableSocials } from '../utils/businessContactReadiness.js';
 
-const urlParams = Astro.url.searchParams;
-const inquiredItemId = urlParams.get('item') || '';
-const requestedSubject = urlParams.get('subject') || '';
-const inquiredItem = jewelryItems.find((item) => item.id === inquiredItemId);
-const productPath = inquiredItem ? `/collections/${inquiredItem.category}/${inquiredItem.id}/` : '';
 const contactReadiness = getBusinessContactReadiness(businessContact);
 const usableSocials = getUsableSocials(businessContact.socials);
 const hasAnyPublicContactDetail =
@@ -19,20 +14,6 @@ const hasAnyPublicContactDetail =
   contactReadiness.hasEmail ||
   contactReadiness.hasLocationCopy ||
   usableSocials.length > 0;
-
-const inquirySubject = inquiredItem
-  ? `Consultation Request: ${inquiredItem.name}`
-  : inquiredItemId
-    ? `Consultation Request: ${inquiredItemId}`
-    : requestedSubject;
-
-const inquiryMessage = inquiredItem
-  ? `Hello Dazzle desk,\n\nI would like to discuss ${inquiredItem.name}.\nIndicative price: ${inquiredItem.price}\nCatalogue link: ${productPath}\n\nPlease share available IGI certificate details, metal purity options, and insured delivery timeline to my city.`
-  : inquiredItemId
-    ? `Hello Dazzle desk, I would like details and consultation options for "${inquiredItemId}".`
-    : requestedSubject
-      ? 'Hello Dazzle desk, I would like to schedule a private consultation and review certified laboratory-grown diamond options.'
-      : '';
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
@@ -42,6 +23,21 @@ const breadcrumbs = [
 const directWhatsAppHref = `https://wa.me/${businessContact.directMessageNumber}?text=${encodeURIComponent(
   'Hello Dazzle, I would like to book a private consultation for certified laboratory-grown diamond jewellery.'
 )}`;
+
+const productCatalogIndex = Object.fromEntries(
+  jewelryItems.map((item) => [
+    item.id,
+    {
+      id: item.id,
+      name: item.name,
+      category: item.category,
+      price: item.price,
+      material: item.material,
+      mainImage: item.mainImage,
+      path: `/collections/${item.category}/${item.id}/`,
+    },
+  ])
+);
 ---
 <BaseLayout
   title="Contact & Private Diamond Consultation"
@@ -80,7 +76,13 @@ const directWhatsAppHref = `https://wa.me/${businessContact.directMessageNumber}
             <p><strong>Appointments:</strong> {businessContact.businessHours}</p>
 
             <div class="concierge-cta-box">
-              <a href={directWhatsAppHref} target="_blank" rel="noopener noreferrer" class="btn w-full">
+              <a
+                id="contactWhatsAppCta"
+                href={directWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn w-full"
+              >
                 Message on WhatsApp ({businessContact.displayPhone})
               </a>
             </div>
@@ -109,35 +111,29 @@ const directWhatsAppHref = `https://wa.me/${businessContact.directMessageNumber}
 
       <div class="contact-form-section">
         <h2>Send a Written Consultation Brief</h2>
-        {inquiredItem && (
-          <aside class="inquiry-context" aria-label="Selected product inquiry">
-            <p class="inquiry-kicker">Shortlisted Catalogue Piece</p>
-            <h3>{inquiredItem.name}</h3>
-            <p>{inquiredItem.price} · {inquiredItem.material}</p>
-            <a href={productPath}>Return to product specifications →</a>
-          </aside>
-        )}
-        {!inquiredItem && requestedSubject && (
-          <aside class="inquiry-context" aria-label="Selected consultation topic">
-            <p class="inquiry-kicker">Selected Consultation Topic</p>
-            <h3>{requestedSubject}</h3>
-            <p>Our gemological desk will prepare relevant stone and setting options based on this brief.</p>
-          </aside>
-        )}
-        <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thank-you/">
+
+        <aside id="inquiryProductCard" class="inquiry-context" aria-label="Selected product inquiry" hidden>
+          <div class="inquiry-context-row">
+            <img id="inquiryProductImage" src="" alt="" width="72" height="72" class="inquiry-thumb" hidden />
+            <div>
+              <p class="inquiry-kicker" id="inquiryCardKicker">Shortlisted Catalogue Piece</p>
+              <h3 id="inquiryCardTitle"></h3>
+              <p id="inquiryCardMeta"></p>
+              <a id="inquiryCardLink" href="/collections/" hidden>Return to product specifications →</a>
+            </div>
+          </div>
+        </aside>
+
+        <form id="contactInquiryForm" name="contact" method="POST" action="/api/inquiry">
           <input type="hidden" name="form-name" value="contact" />
-          {inquiredItem && (
-            <>
-              <input type="hidden" name="productId" value={inquiredItem.id} />
-              <input type="hidden" name="productName" value={inquiredItem.name} />
-              <input type="hidden" name="productPath" value={productPath} />
-            </>
-          )}
-          {!inquiredItem && requestedSubject && (
-            <input type="hidden" name="consultationTopic" value={requestedSubject} />
-          )}
-          <p class="hidden">
-            <label>Leave this field blank: <input name="bot-field" /></label>
+          <input type="hidden" id="productId" name="productId" value="" />
+          <input type="hidden" id="productName" name="productName" value="" />
+          <input type="hidden" id="productPath" name="productPath" value="" />
+          <input type="hidden" id="sourcePage" name="sourcePage" value="" />
+          <input type="hidden" id="consultationTopic" name="consultationTopic" value="" />
+
+          <p class="hidden" aria-hidden="true">
+            <label>Leave this field blank: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
           </p>
 
           <div class="form-group">
@@ -157,15 +153,17 @@ const directWhatsAppHref = `https://wa.me/${businessContact.directMessageNumber}
 
           <div class="form-group">
             <label for="subject">Consultation Subject</label>
-            <input type="text" id="subject" name="subject" value={inquirySubject} required />
+            <input type="text" id="subject" name="subject" required />
           </div>
 
           <div class="form-group">
             <label for="message">Specifications, Budget (INR), Metal Preference &amp; City</label>
-            <textarea id="message" name="message" rows="5" required>{inquiryMessage}</textarea>
+            <textarea id="message" name="message" rows="5" required></textarea>
           </div>
 
-          <button type="submit" class="btn">Submit Consultation Request</button>
+          <div id="contactFormStatus" class="form-status" role="status" aria-live="polite" hidden></div>
+
+          <button id="contactSubmitBtn" type="submit" class="btn">Submit Consultation Request</button>
           <p class="form-privacy-note">
             Your details are used strictly to prepare your consultation and quotation in accordance with our <a href="/privacy-policy/">Privacy Policy</a>.
           </p>
@@ -174,6 +172,208 @@ const directWhatsAppHref = `https://wa.me/${businessContact.directMessageNumber}
     </section>
   </div>
 </BaseLayout>
+
+<script
+  id="dazzleProductCatalog"
+  type="application/json"
+  set:html={JSON.stringify(productCatalogIndex)}
+></script>
+
+<script
+  is:inline
+  define:vars={{
+    whatsappNumber: businessContact.directMessageNumber || '919471499233',
+    fallbackEmail: businessContact.email || 'hello@mydazzle.in',
+  }}
+>
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const itemParam = (params.get('item') || '').trim();
+    const subjectParam = (params.get('subject') || '').trim();
+    const sourceParam = (params.get('source') || '').trim();
+
+    let catalog = {};
+    const catalogEl = document.getElementById('dazzleProductCatalog');
+    if (catalogEl?.textContent) {
+      try {
+        catalog = JSON.parse(catalogEl.textContent);
+      } catch {
+        catalog = {};
+      }
+    }
+
+    const card = document.getElementById('inquiryProductCard');
+    const cardImg = document.getElementById('inquiryProductImage');
+    const cardKicker = document.getElementById('inquiryCardKicker');
+    const cardTitle = document.getElementById('inquiryCardTitle');
+    const cardMeta = document.getElementById('inquiryCardMeta');
+    const cardLink = document.getElementById('inquiryCardLink');
+
+    const productIdInput = document.getElementById('productId');
+    const productNameInput = document.getElementById('productName');
+    const productPathInput = document.getElementById('productPath');
+    const sourcePageInput = document.getElementById('sourcePage');
+    const topicInput = document.getElementById('consultationTopic');
+    const subjectInput = document.getElementById('subject');
+    const messageInput = document.getElementById('message');
+    const whatsappCta = document.getElementById('contactWhatsAppCta');
+
+    if (sourcePageInput && sourceParam) {
+      sourcePageInput.value = sourceParam;
+    }
+
+    const matchedProduct = itemParam ? catalog[itemParam] : null;
+    if (matchedProduct) {
+      if (card) card.hidden = false;
+      if (cardImg && matchedProduct.mainImage) {
+        cardImg.src = matchedProduct.mainImage;
+        cardImg.alt = matchedProduct.name;
+        cardImg.hidden = false;
+      }
+      if (cardKicker) cardKicker.textContent = 'Shortlisted Catalogue Piece';
+      if (cardTitle) cardTitle.textContent = matchedProduct.name;
+      if (cardMeta) cardMeta.textContent = `${matchedProduct.price} · ${matchedProduct.material}`;
+      if (cardLink) {
+        cardLink.href = matchedProduct.path;
+        cardLink.hidden = false;
+      }
+
+      if (productIdInput) productIdInput.value = matchedProduct.id;
+      if (productNameInput) productNameInput.value = matchedProduct.name;
+      if (productPathInput) productPathInput.value = matchedProduct.path;
+
+      if (subjectInput && !subjectInput.value) {
+        subjectInput.value = `Consultation Request: ${matchedProduct.name}`;
+      }
+      if (messageInput && !messageInput.value) {
+        messageInput.value = `Hello Dazzle desk,\n\nI would like to discuss ${matchedProduct.name}.\nIndicative price: ${matchedProduct.price}\nCatalogue link: https://mydazzle.in${matchedProduct.path}\n\nPlease share available IGI certificate details, metal purity options, and insured delivery timeline to my city.`;
+      }
+      if (whatsappCta) {
+        const waText = `Hello Dazzle desk, I would like to discuss ${matchedProduct.name} (${matchedProduct.price}). Catalogue link: https://mydazzle.in${matchedProduct.path}`;
+        whatsappCta.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waText)}`;
+      }
+    } else if (itemParam) {
+      if (card) card.hidden = false;
+      if (cardKicker) cardKicker.textContent = 'Selected Reference';
+      if (cardTitle) cardTitle.textContent = itemParam;
+      if (cardMeta) cardMeta.textContent = 'Our gemological desk will prepare options matching this reference.';
+      if (productIdInput) productIdInput.value = itemParam;
+      if (subjectInput && !subjectInput.value) subjectInput.value = `Consultation Request: ${itemParam}`;
+      if (messageInput && !messageInput.value) {
+        messageInput.value = `Hello Dazzle desk, I would like details and consultation options for "${itemParam}".`;
+      }
+    } else if (subjectParam) {
+      if (card) card.hidden = false;
+      if (cardKicker) cardKicker.textContent = 'Selected Consultation Topic';
+      if (cardTitle) cardTitle.textContent = subjectParam;
+      if (cardMeta) cardMeta.textContent = 'Our gemological desk will prepare relevant stone and setting options based on this brief.';
+      if (topicInput) topicInput.value = subjectParam;
+      if (subjectInput && !subjectInput.value) subjectInput.value = subjectParam;
+      if (messageInput && !messageInput.value) {
+        messageInput.value = `Hello Dazzle desk, I would like to schedule a private consultation regarding ${subjectParam}.`;
+      }
+    }
+
+    const form = document.getElementById('contactInquiryForm');
+    const submitBtn = document.getElementById('contactSubmitBtn');
+    const statusBox = document.getElementById('contactFormStatus');
+
+    if (!form) return;
+
+    const showStatus = (message, kind, extraLink) => {
+      if (!statusBox) return;
+      statusBox.hidden = false;
+      statusBox.className = `form-status form-status--${kind}`;
+      statusBox.textContent = message;
+      if (extraLink) {
+        const link = document.createElement('a');
+        link.href = extraLink.href;
+        link.textContent = extraLink.label;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'form-status-link';
+        statusBox.appendChild(document.createTextNode(' '));
+        statusBox.appendChild(link);
+      }
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Consultation Brief…';
+      }
+      if (statusBox) statusBox.hidden = true;
+
+      const buildFallbackWaUrl = () => {
+        const lines = [
+          'Hello Dazzle desk, here is my consultation brief:',
+          `Name: ${payload.name || ''}`,
+          payload.phone ? `Phone: ${payload.phone}` : '',
+          payload.email ? `Email: ${payload.email}` : '',
+          payload.subject ? `Subject: ${payload.subject}` : '',
+          '',
+          payload.message || '',
+        ].filter(Boolean);
+        return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+      };
+
+      try {
+        const response = await fetch('/api/inquiry', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await response.json().catch(() => null);
+        if (!response.ok || !data?.ok) {
+          if (response.status >= 400 && response.status < 500 && data?.error) {
+            showStatus(data.error, 'error');
+            return;
+          }
+          throw new Error(data?.error || `HTTP ${response.status}`);
+        }
+
+        try {
+          sessionStorage.setItem(
+            'dazzle_last_inquiry',
+            JSON.stringify({
+              referenceId: data.referenceId,
+              delivered: Boolean(data.delivered),
+              name: payload.name,
+              subject: payload.subject,
+              productName: payload.productName || '',
+              whatsappUrl: data.whatsappUrl || buildFallbackWaUrl(),
+            })
+          );
+        } catch {
+          // Ignore storage quota / privacy mode errors.
+        }
+
+        const nextUrl = new URL('/thank-you/', window.location.origin);
+        if (data.referenceId) nextUrl.searchParams.set('ref', data.referenceId);
+        window.location.href = nextUrl.toString();
+      } catch {
+        showStatus(
+          `We could not reach the submission service right now. You can send this exact brief instantly on WhatsApp or email ${fallbackEmail}:`,
+          'error',
+          { href: buildFallbackWaUrl(), label: 'Send Brief on WhatsApp →' }
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Consultation Request';
+        }
+      }
+    });
+  });
+</script>
 
 <style>
   .contact-wrapper { padding-bottom: 3rem; }
@@ -209,73 +409,106 @@ const directWhatsAppHref = `https://wa.me/${businessContact.directMessageNumber}
     border: 1px solid rgba(176, 160, 140, 0.22);
     box-shadow: 0 8px 24px rgba(0,0,0,0.05);
   }
-  .contact-info h2, .contact-form-section h2 { color: #3b332e; margin-bottom: 1.25rem; }
-  .contact-info p { margin-bottom: 0.75rem; font-size: 1rem; color: #554c45; line-height: 1.65; }
-  .contact-info a { font-weight: 700; color: #7c664c; }
+  @media (min-width: 768px) {
+    .contact-details { grid-template-columns: 0.95fr 1.15fr; }
+  }
+  .contact-info h2, .contact-form-section h2 {
+    margin-bottom: 1.25rem;
+    color: #2b2624;
+    border-bottom: 1px solid #ece3d7;
+    padding-bottom: 0.65rem;
+  }
+  .contact-info p { margin-bottom: 0.8rem; color: #544b44; line-height: 1.65; }
   .concierge-cta-box { margin: 1.25rem 0; }
-  .concierge-cta-box .btn { color: #fff; }
+  .w-full { width: 100%; text-align: center; }
+
   .consultation-expect {
     margin-top: 1.25rem;
-    padding: 1.15rem;
+    padding: 1.1rem 1.2rem;
     border-radius: 14px;
-    background: #fffaf4;
-    border: 1px solid rgba(176, 160, 140, 0.26);
+    background: #faf6f0;
+    border: 1px solid rgba(176, 160, 140, 0.24);
   }
-  .consultation-expect h3 { margin: 0 0 0.65rem; font-size: 1.05rem; color: #3b332e; }
-  .consultation-expect ul { margin: 0; padding-left: 1.2rem; color: #5e534a; font-size: 0.94rem; line-height: 1.65; }
-  .consultation-expect li { margin-bottom: 0.4rem; }
-  .social-links { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+  .consultation-expect h3 { margin: 0 0 0.65rem; font-size: 1rem; color: #3b332e; }
+  .consultation-expect ul { margin: 0; padding-left: 1.15rem; color: #5f564f; line-height: 1.65; }
+
+  .social-links { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
   .social-links a {
-    border: 1px solid rgba(176, 160, 140, 0.4);
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
     border-radius: 999px;
-    padding: 0.3rem 0.75rem;
-    font-size: 0.88rem;
+    background: #f5efe7;
+    color: #5b4834;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
   }
+  .social-links a:hover { background: #2b2624; color: #fffaf4; }
 
   .inquiry-context {
     margin-bottom: 1.5rem;
     padding: 1rem 1.15rem;
-    border: 1px solid rgba(176, 160, 140, 0.35);
     border-radius: 12px;
-    background: #fffaf4;
+    background: #faf6f0;
+    border: 1px solid rgba(176, 160, 140, 0.35);
+  }
+  .inquiry-context-row { display: flex; align-items: center; gap: 1rem; }
+  .inquiry-thumb {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(176, 160, 140, 0.35);
+    flex-shrink: 0;
   }
   .inquiry-kicker {
-    margin: 0 0 0.3rem;
+    margin: 0 0 0.25rem;
     color: #8c7356;
     font-size: 0.76rem;
     font-weight: 800;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
-  .inquiry-context h3 { margin: 0 0 0.35rem; color: #3b332e; font-size: 1.18rem; }
-  .inquiry-context p { margin: 0 0 0.5rem; color: #5e534a; }
+  .inquiry-context h3 { margin: 0 0 0.35rem; color: #2b2624; font-size: 1.1rem; }
+  .inquiry-context p { margin: 0 0 0.45rem; color: #5f564f; }
   .inquiry-context a { color: #7c664c; font-weight: 700; }
 
-  .form-group { margin-bottom: 1.25rem; }
-  .form-group label { display: block; margin-bottom: 0.45rem; font-weight: 700; color: #3b332e; font-size: 0.95rem; }
-  .form-group input[type="text"],
-  .form-group input[type="email"],
-  .form-group input[type="tel"],
-  .form-group textarea {
+  .form-group { margin-bottom: 1.15rem; }
+  .form-group label { display: block; margin-bottom: 0.4rem; font-weight: 700; color: #473f39; }
+  .form-group input, .form-group textarea {
     width: 100%;
-    padding: 0.8rem 0.9rem;
-    border: 1px solid #d5cabd;
+    padding: 0.82rem 0.9rem;
+    border: 1px solid #d7ccc0;
     border-radius: 8px;
+    font-family: inherit;
     font-size: 1rem;
-    font-family: Georgia, serif;
     color: #2b2624;
+    background: #fff;
   }
-  .form-group textarea { resize: vertical; min-height: 120px; }
-  .form-group input:focus,
-  .form-group textarea:focus {
+  .form-group input:focus, .form-group textarea:focus {
     outline: none;
     border-color: #8c7356;
-    box-shadow: 0 0 0 2px rgba(140, 115, 86, 0.2);
+    box-shadow: 0 0 0 3px rgba(140, 115, 86, 0.14);
   }
-  .form-privacy-note { margin-top: 0.9rem; font-size: 0.86rem; color: #6e635a; }
+  .form-status {
+    margin: 0 0 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .form-status--error {
+    background: #fff4e5;
+    border: 1px solid #d99b52;
+    color: #5c3a12;
+  }
+  .form-status-link {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-weight: 800;
+    color: #177547;
+    text-decoration: underline;
+  }
+  .form-privacy-note { margin: 0.85rem 0 0; font-size: 0.86rem; color: #6e655e; line-height: 1.6; }
   .hidden { display: none; }
-
-  @media (min-width: 820px) {
-    .contact-details { grid-template-columns: 1fr 1.6fr; }
-  }
 </style>
