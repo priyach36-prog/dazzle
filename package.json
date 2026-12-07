@@ -21,7 +21,8 @@
     "photos:import": "node scripts/generate-product-photos.mjs --import",
     "check:release": "node scripts/check-release.mjs",
     "check:seo": "npm run sync:content && astro check",
-    "check:all": "npm run check:generated-content && npm run check:launch && npm run check:product-media && npm run build"
+    "check:all": "npm run check:generated-content && npm run check:budget-filters && npm run check:launch && npm run check:product-media && npm run build",
+    "check:budget-filters": "node scripts/check-budget-filters.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.4.2",
