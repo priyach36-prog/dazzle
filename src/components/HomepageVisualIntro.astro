@@ -1,5 +1,6 @@
 ---
 import { jewelryItems } from '../data/jewelry.js';
+import { PRODUCT_BUDGET_RANGES, getProductBudgetBucket } from '../utils/productBudget.js';
 const categories = [
   { key:'rings', name:'Rings', eyebrow:'The forever pieces', image:'/images/collection-rings.png', href:'/collections/rings/' },
   { key:'necklaces', name:'Necklaces', eyebrow:'Made to be close', image:'/images/collection-necklaces.png', href:'/collections/necklaces/' },
@@ -7,24 +8,9 @@ const categories = [
   { key:'bracelets', name:'Bracelets', eyebrow:'Everyday elegance', image:'/images/collection-bracelets.png', href:'/collections/bracelets/' },
   { key:'custom', name:'Custom', eyebrow:'Made around you', image:'/images/collection-custom.webp', href:'/collections/custom/' },
 ];
-const budgetDefinitions = [
-  { value:'under-50k', label:'Under ₹50,000', note:'Easy everyday pieces' },
-  { value:'50k-100k', label:'₹50,000 – ₹1,00,000', note:'Solitaire & occasion styles' },
-  { value:'100k-200k', label:'₹1,00,000 – ₹2,00,000', note:'Statement jewellery' },
-  { value:'above-200k', label:'Above ₹2,00,000', note:'Exceptional centre stones' },
-  { value:'custom-quote', label:'Custom quote', note:'Made-to-order commissions' },
-];
-const getBudgetBucket = (item) => {
-  const value = Number(item.priceValue);
-  if (!Number.isFinite(value) || value <= 0) return 'custom-quote';
-  if (value < 50000) return 'under-50k';
-  if (value <= 100000) return '50k-100k';
-  if (value <= 200000) return '100k-200k';
-  return 'above-200k';
-};
-const budgetRanges = budgetDefinitions.map((range) => ({
+const budgetRanges = PRODUCT_BUDGET_RANGES.map((range) => ({
   ...range,
-  count: jewelryItems.filter((item) => getBudgetBucket(item) === range.value).length,
+  count: jewelryItems.filter((item) => getProductBudgetBucket(item) === range.value).length,
 })).filter((range) => range.count > 0);
 const trustItems = [
   { symbol:'✧', title:'IGI & GIA certified', detail:'For diamonds above 1 carat' },
