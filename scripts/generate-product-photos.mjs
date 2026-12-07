@@ -404,6 +404,8 @@ function getPortfolioViewLabel(suffix) {
     wrist: 'On-wrist scale',
     model: 'On-model view',
     stones: 'Stone comparison',
+    top: 'Top-down three-quarter view',
+    lifestyle: 'Editorial lifestyle view',
   };
   return labels[suffix] || `Additional view ${suffix}`;
 }
