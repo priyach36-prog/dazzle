@@ -417,9 +417,9 @@ async function runGenerateMode(args, records) {
     const wanted = new Set(args.ids);
     targets = targets.filter((p) => wanted.has(p.id));
   } else if (args.category) {
-    targets = targets.filter((p) => p.category === args.category && (args.overwrite || p.status === 'needs-unique-photo'));
+    targets = targets.filter((p) => p.category === args.category && (args.overwrite || args.portfolio || p.status === 'needs-unique-photo'));
   } else if (args.all) {
-    targets = targets.filter((p) => args.overwrite || p.status === 'needs-unique-photo');
+    targets = targets.filter((p) => args.overwrite || args.portfolio || p.status === 'needs-unique-photo');
   } else {
     throw new Error('Specify --id <product-id>, --category <category>, or --all when using --generate.');
   }
@@ -444,17 +444,20 @@ async function runGenerateMode(args, records) {
     const defaultDiskPath = path.join(repoRoot, 'public', targetPublicPath.replace(/^\\//, ''));
     const mainAlreadyExists = fs.existsSync(defaultDiskPath);
     const shouldGenerateMain = args.overwrite || !mainAlreadyExists;
+    const existingPortfolio = Array.isArray(record?.data.imagePortfolio) ? record.data.imagePortfolio : [];
+    const supportingPlan = target.supportingShotPlan || [];
+    const shouldGeneratePortfolio = args.portfolio && (args.overwrite || existingPortfolio.length < supportingPlan.length);
 
-    if (!shouldGenerateMain && !args.portfolio) {
-      console.log(`Skipping ${target.id}: ${targetPublicPath} already exists (use --overwrite or --portfolio).`);
+    if (!shouldGenerateMain && !shouldGeneratePortfolio) {
+      console.log(`Skipping ${target.id}: hero and labelled portfolio are already present (use --overwrite to regenerate).`);
       continue;
     }
 
     if (args.dryRun) {
       console.log(`\\n[dry-run] ${target.id} (${target.category})`);
       console.log(`  Hero: ${shouldGenerateMain ? targetPublicPath : 'reuse existing ' + targetPublicPath}`);
-      if (args.portfolio) {
-        for (const shot of target.supportingShotPlan || []) console.log(`  Portfolio: ${shot.path} — ${shot.shot}`);
+      if (shouldGeneratePortfolio) {
+        for (const shot of supportingPlan) console.log(`  Portfolio: ${shot.path} — ${shot.shot}`);
       }
       continue;
     }
@@ -475,8 +478,8 @@ async function runGenerateMode(args, records) {
     }
 
     const generatedPortfolio = [];
-    if (args.portfolio) {
-      for (const shot of target.supportingShotPlan || []) {
+    if (shouldGeneratePortfolio) {
+      for (const shot of supportingPlan) {
         const label = getPortfolioViewLabel(path.basename(shot.path, path.extname(shot.path)).slice(target.id.length + 1));
         const supportingPrompt = [
           target.studioPrompt,
