@@ -1,0 +1,53 @@
+name: Generate Solitaire Product Portfolio
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/generate-solitaire-portfolio.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate reference-guided solitaire portfolio
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::error::Add OPENAI_API_KEY in repository Actions secrets to generate the solitaire portfolio."
+            exit 1
+          fi
+          npm run photos:generate:portfolio -- --id oval-solitaire-laboratory-grown-diamond-ring --apply --provider openai
+
+      - name: Commit generated product portfolio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/products/oval-solitaire-laboratory-grown-diamond-ring.json public/images/products/
+          if git diff --cached --quiet; then
+            echo "No new portfolio assets to commit."
+            exit 0
+          fi
+          git commit -m "Add complete oval solitaire product photo portfolio"
+          git push origin main
