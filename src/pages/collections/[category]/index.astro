@@ -28,6 +28,8 @@ const content = getCategoryContent(category);
 const formatLabel = (value) => value.replace(/-/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
 const formatInr = (value) => `₹${Number(value).toLocaleString('en-IN')}`;
 const categoryTags = Array.from(new Set(products.flatMap((p) => p.tags || []))).slice(0, 14);
+const materialOptions = Array.from(new Set(products.map((p) => p.material).filter(Boolean))).sort();
+const styleOptions = Array.from(new Set(products.map((p) => p.style).filter(Boolean))).sort();
 
 const pricedValues = products.map((p) => Number(p.priceValue)).filter((v) => Number.isFinite(v) && v > 0);
 const minPrice = pricedValues.length ? Math.min(...pricedValues) : null;
@@ -49,10 +51,10 @@ const getBudgetBucket = (item) => {
 };
 
 const quickBudgetFilters = [
-  { value: 'under-50k', label: 'Under ₹50,000' },
-  { value: '50k-100k', label: '₹50,000 – ₹1,00,000' },
-  { value: '100k-200k', label: '₹1,00,000 – ₹2,00,000' },
-  { value: 'above-200k', label: 'Above ₹2,00,000' },
+  { value: 'under-50k', label: 'Under ₹50k' },
+  { value: '50k-100k', label: '₹50k–₹1L' },
+  { value: '100k-200k', label: '₹1L–₹2L' },
+  { value: 'above-200k', label: '₹2L+' },
 ]
   .map((f) => ({
     ...f,
@@ -75,11 +77,95 @@ const categoryFaqs = content.faqs || [];
   {categoryFaqs.length > 0 && <FaqStructuredData items={categoryFaqs} />}
 
   <div class="container category-page">
-    <Breadcrumbs items={breadcrumbs} />
+    <div class="compact-crumbs">
+      <Breadcrumbs items={breadcrumbs} />
+    </div>
 
-    <section class="category-hero">
+    <header class="category-topbar">
+      <div class="topbar-title-row">
+        <h1>{content.h1}</h1>
+        <span class="topbar-meta" id="categoryResultMeta">{products.length} designs · {priceRangeLabel}</span>
+      </div>
+
+      <div class="topbar-filter-row" role="region" aria-label={`Filter ${formatLabel(category)}`}>
+        {quickBudgetFilters.length > 1 && (
+          <div class="filter-pills-inline" role="group" aria-label="Filter by INR price">
+            <button type="button" class="filter-pill is-active" data-cat-budget="all" aria-pressed="true">
+              All ({products.length})
+            </button>
+            {quickBudgetFilters.map((filter) => (
+              <button type="button" class="filter-pill" data-cat-budget={filter.value} aria-pressed="false">
+                {filter.label} ({filter.count})
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div class="filter-selects-inline">
+          {materialOptions.length > 1 && (
+            <label class="sr-select">
+              <span class="sr-only">Filter by metal</span>
+              <select id="catMaterialSelect" aria-label="Filter by metal">
+                <option value="all">All Metals</option>
+                {materialOptions.map((m) => <option value={m}>{m}</option>)}
+              </select>
+            </label>
+          )}
+          {styleOptions.length > 1 && (
+            <label class="sr-select">
+              <span class="sr-only">Filter by style</span>
+              <select id="catStyleSelect" aria-label="Filter by style">
+                <option value="all">All Styles</option>
+                {styleOptions.map((s) => <option value={s}>{s}</option>)}
+              </select>
+            </label>
+          )}
+          <button type="button" id="catResetBtn" class="filter-reset-btn" hidden>Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="category-products" class="category-products" aria-label={`Explore ${formatLabel(category)}`}>
+      <div class="product-grid" id="categoryProductGrid">
+        {products.map((item, idx) => (
+          <article
+            class="product-card"
+            data-cat-card
+            data-budget={getBudgetBucket(item)}
+            data-material={item.material || ''}
+            data-style={item.style || ''}
+          >
+            <a href={`/collections/${item.category}/${item.id}/`}>
+              <Image
+                src={item.mainImage}
+                alt={item.name}
+                width={760}
+                height={600}
+                format="webp"
+                loading={idx < 4 ? 'eager' : 'lazy'}
+                fetchpriority={idx === 0 ? 'high' : 'auto'}
+                decoding="async"
+                class="product-card-image"
+              />
+              <div class="product-card-copy">
+                <p>{item.material} · {item.style}</p>
+                <h3>{item.name}</h3>
+                <span>{item.price}</span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <div id="catEmptyState" class="cat-empty-state" hidden>
+        <p>No {formatLabel(category).toLowerCase()} match that exact filter combination.</p>
+        <button type="button" id="catEmptyResetBtn" class="btn small-btn">Show All {products.length} Designs</button>
+      </div>
+    </section>
+
+    <section class="category-story" aria-labelledby="about-collection-title">
       <p class="category-kicker">Dazzle India Collection · {products.length} Designs · {priceRangeLabel}</p>
-      <h1>{content.h1}</h1>
+      <h2 id="about-collection-title">About Dazzle {content.h1}</h2>
       <p>{content.intro}</p>
       <div class="category-trust-pills" aria-label="Collection buyer assurances">
         <a href="/certification-policy/">IGI &amp; GIA Certified (1 ct+)</a>
@@ -88,56 +174,12 @@ const categoryFaqs = content.faqs || [];
         <a href="/return-exchange-policy/">7-Day Returns</a>
       </div>
       <div class="category-actions">
-        <a href="#category-products" class="btn">View {products.length} Designs</a>
-        <a href="/laboratory-grown-diamond-consultation/" class="btn btn-outline">Start Private Consultation</a>
+        <a href="/laboratory-grown-diamond-consultation/" class="btn">Start Private Consultation</a>
+        <a href="/collections/" class="btn btn-outline">View Full Catalogue</a>
       </div>
     </section>
 
     <TagChips tags={categoryTags} heading={`Browse ${formatLabel(category)} by Tag`} />
-
-    <section id="category-products" class="category-products" aria-labelledby="category-products-title">
-      <div class="section-heading">
-        <p class="category-kicker">{products.length} Certified Designs · {priceRangeLabel}</p>
-        <h2 id="category-products-title">Explore {formatLabel(category)}</h2>
-      </div>
-
-      {quickBudgetFilters.length > 1 && (
-        <div class="category-budget-bar" role="group" aria-label="Filter by INR price range">
-          <button type="button" class="budget-filter-btn is-active" data-cat-budget="all" aria-pressed="true">
-            All ({products.length})
-          </button>
-          {quickBudgetFilters.map((filter) => (
-            <button type="button" class="budget-filter-btn" data-cat-budget={filter.value} aria-pressed="false">
-              {filter.label} ({filter.count})
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div class="product-grid" id="categoryProductGrid">
-        {products.map((item) => (
-          <article class="product-card" data-cat-card data-budget={getBudgetBucket(item)}>
-            <a href={`/collections/${item.category}/${item.id}/`}>
-              <Image
-                src={item.mainImage}
-                alt={item.name}
-                width={760}
-                height={600}
-                format="webp"
-                loading="lazy"
-                decoding="async"
-                class="product-card-image"
-              />
-              <div class="product-card-copy">
-                <p>{item.diamondOrigin || item.stoneType || 'Laboratory-grown diamond'} · {item.material}</p>
-                <h3>{item.name}</h3>
-                <span>{item.price}</span>
-              </div>
-            </a>
-          </article>
-        ))}
-      </div>
-    </section>
 
     <ShoppingBenefitsBar compact={true} />
 
@@ -175,7 +217,7 @@ const categoryFaqs = content.faqs || [];
         <div>
           <p class="category-kicker">Private Shortlisting</p>
           <h2>Request a Curated {formatLabel(category)} Shortlist</h2>
-          <p>Share your INR budget range, Indian delivery city, metal preference, and target date. Our desk prepares IGI-verified options and a written specification sheet before commitment.</p>
+          <p>Share your INR budget range, Indian delivery city, metal preference, and target date. Our desk prepares IGI/GIA-verified options and a written specification sheet before commitment.</p>
         </div>
         <ProductContactActions product={featuredProduct} sourcePage={`/collections/${category}/`} />
       </section>
@@ -189,41 +231,298 @@ const categoryFaqs = content.faqs || [];
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
     const buttons = Array.from(document.querySelectorAll('[data-cat-budget]'));
+    const materialSelect = document.getElementById('catMaterialSelect');
+    const styleSelect = document.getElementById('catStyleSelect');
+    const resetBtn = document.getElementById('catResetBtn');
+    const emptyResetBtn = document.getElementById('catEmptyResetBtn');
+    const emptyState = document.getElementById('catEmptyState');
+    const resultMeta = document.getElementById('categoryResultMeta');
     const cards = Array.from(document.querySelectorAll('[data-cat-card]'));
-    if (!buttons.length || !cards.length) return;
+    if (!cards.length) return;
+
+    const initialMetaText = resultMeta?.textContent || '';
+    let selectedBudget = 'all';
+
+    const applyFilters = () => {
+      const selectedMaterial = materialSelect ? materialSelect.value : 'all';
+      const selectedStyle = styleSelect ? styleSelect.value : 'all';
+      const hasActiveFilter =
+        selectedBudget !== 'all' || selectedMaterial !== 'all' || selectedStyle !== 'all';
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const okBudget = selectedBudget === 'all' || card.dataset.budget === selectedBudget;
+        const okMaterial = selectedMaterial === 'all' || card.dataset.material === selectedMaterial;
+        const okStyle = selectedStyle === 'all' || card.dataset.style === selectedStyle;
+        const show = okBudget && okMaterial && okStyle;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (resetBtn) resetBtn.hidden = !hasActiveFilter;
+      if (emptyState) emptyState.hidden = visible > 0;
+      if (resultMeta) {
+        resultMeta.textContent = hasActiveFilter
+          ? `Showing ${visible} of ${cards.length} designs`
+          : initialMetaText;
+      }
+    };
+
+    const resetAll = () => {
+      selectedBudget = 'all';
+      buttons.forEach((btn) => {
+        const isAll = btn.dataset.catBudget === 'all';
+        btn.classList.toggle('is-active', isAll);
+        btn.setAttribute('aria-pressed', String(isAll));
+      });
+      if (materialSelect) materialSelect.value = 'all';
+      if (styleSelect) styleSelect.value = 'all';
+      applyFilters();
+    };
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const selected = btn.dataset.catBudget;
+        selectedBudget = btn.dataset.catBudget || 'all';
         buttons.forEach((other) => {
           const active = other === btn;
           other.classList.toggle('is-active', active);
           other.setAttribute('aria-pressed', String(active));
         });
-        cards.forEach((card) => {
-          card.hidden = selected !== 'all' && card.dataset.budget !== selected;
-        });
+        applyFilters();
       });
     });
+
+    materialSelect?.addEventListener('change', applyFilters);
+    styleSelect?.addEventListener('change', applyFilters);
+    resetBtn?.addEventListener('click', resetAll);
+    emptyResetBtn?.addEventListener('click', resetAll);
   });
 </script>
 
 <style>
   .category-page {
+    padding-top: 0.25rem;
     padding-bottom: 4rem;
   }
 
-  .category-hero {
-    padding: clamp(2rem, 6vw, 4rem);
-    border-radius: 28px;
+  .compact-crumbs :global(.site-breadcrumbs) {
+    margin: 0.45rem 0 0.65rem;
+    font-size: 0.84rem;
+  }
+
+  .category-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem 1rem;
+    padding: 0.7rem 0.95rem;
+    margin-bottom: 1.15rem;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid rgba(176, 160, 140, 0.28);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  }
+
+  .topbar-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .category-topbar h1 {
+    margin: 0;
+    color: #2b2624;
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    line-height: 1.2;
+  }
+
+  .topbar-meta {
+    color: #8c7356;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .topbar-filter-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.45rem;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+
+  .topbar-filter-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pills-inline {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .filter-pill {
+    border: 1px solid rgba(140, 115, 86, 0.35);
+    border-radius: 999px;
+    background: #fffaf4;
+    color: #3b332e;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.32rem 0.68rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .filter-pill:hover,
+  .filter-pill.is-active {
+    background: #2b2624;
+    border-color: #2b2624;
+    color: #f4dfbd;
+  }
+
+  .filter-selects-inline {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .sr-select select {
+    border: 1px solid rgba(140, 115, 86, 0.35);
+    border-radius: 999px;
+    background: #fff;
+    color: #3b332e;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.32rem 0.68rem;
+    cursor: pointer;
+  }
+
+  .filter-reset-btn {
+    border: 0;
+    background: transparent;
+    color: #8c7356;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0.2rem 0.35rem;
+    white-space: nowrap;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .category-products {
+    padding: 0 0 2rem;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.15rem;
+  }
+
+  .product-card {
+    overflow: hidden;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid rgba(176, 160, 140, 0.18);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+  }
+
+  .product-card a {
+    display: grid;
+    min-height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .product-card-image {
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+  }
+
+  .product-card-copy {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.9rem 1rem 1rem;
+  }
+
+  .product-card-copy p {
+    margin: 0;
+    color: #8c7356;
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .product-card-copy h3 {
+    margin: 0;
+    color: #3b332e;
+    font-size: 1.04rem;
+    line-height: 1.32;
+  }
+
+  .product-card-copy span {
+    color: #7c664c;
+    font-weight: 800;
+    font-size: 0.98rem;
+  }
+
+  .cat-empty-state {
+    margin: 1.5rem 0;
+    padding: 1.75rem;
+    border-radius: 16px;
+    background: #fffaf4;
+    border: 1px solid rgba(176, 160, 140, 0.32);
+    text-align: center;
+    color: #5e534a;
+  }
+
+  .cat-empty-state p {
+    margin: 0 0 1rem;
+  }
+
+  .category-story {
+    margin: 1rem 0 2rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: 22px;
     background:
-      radial-gradient(circle at 18% 18%, rgba(244, 223, 189, 0.24), transparent 35%),
+      radial-gradient(circle at 18% 18%, rgba(244, 223, 189, 0.2), transparent 35%),
       linear-gradient(135deg, #2b2624, #4b4038);
     color: #fffaf4;
   }
 
   .category-kicker {
-    margin: 0 0 0.45rem;
+    margin: 0 0 0.4rem;
     color: #8c7356;
     font-size: 0.78rem;
     font-weight: 800;
@@ -231,23 +530,23 @@ const categoryFaqs = content.faqs || [];
     text-transform: uppercase;
   }
 
-  .category-hero .category-kicker {
+  .category-story .category-kicker {
     color: #f4dfbd;
   }
 
-  .category-hero h1 {
-    max-width: 880px;
-    margin: 0 0 1rem;
+  .category-story h2 {
+    margin: 0 0 0.75rem;
     color: #fffaf4;
-    font-size: clamp(2.2rem, 5.5vw, 4.2rem);
-    line-height: 1.04;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    line-height: 1.15;
   }
 
-  .category-hero p:not(.category-kicker) {
-    max-width: 780px;
+  .category-story p:not(.category-kicker) {
+    max-width: 820px;
     color: rgba(255, 250, 244, 0.88);
-    font-size: 1.06rem;
+    font-size: 1.02rem;
     line-height: 1.75;
+    margin: 0;
   }
 
   .category-trust-pills {
@@ -279,7 +578,7 @@ const categoryFaqs = content.faqs || [];
     display: flex;
     flex-wrap: wrap;
     gap: 0.8rem;
-    margin-top: 1.4rem;
+    margin-top: 1.25rem;
   }
 
   .category-actions .btn-outline {
@@ -290,34 +589,6 @@ const categoryFaqs = content.faqs || [];
   .category-actions .btn-outline:hover {
     background: #f4dfbd;
     color: #2b2624;
-  }
-
-  .category-budget-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.55rem;
-    margin: 0 0 1.5rem;
-  }
-
-  .budget-filter-btn {
-    border: 1px solid rgba(140, 115, 86, 0.36);
-    border-radius: 999px;
-    background: #fffaf4;
-    color: #3b332e;
-    font: inherit;
-    font-size: 0.86rem;
-    font-weight: 700;
-    padding: 0.48rem 0.95rem;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .budget-filter-btn:hover,
-  .budget-filter-btn.is-active {
-    background: #2b2624;
-    border-color: #2b2624;
-    color: #f4dfbd;
   }
 
   .category-guidance,
@@ -360,75 +631,6 @@ const categoryFaqs = content.faqs || [];
     padding: 0.55rem 0.9rem;
     background: #fff;
     color: #7d6d5b;
-    font-weight: 800;
-  }
-
-  .section-heading {
-    margin: 0 0 1.25rem;
-    text-align: center;
-  }
-
-  .section-heading h2 {
-    margin: 0;
-    color: #3b332e;
-  }
-
-  .product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 1.25rem;
-  }
-
-  .product-card {
-    overflow: hidden;
-    border-radius: 18px;
-    background: #fff;
-    border: 1px solid rgba(176, 160, 140, 0.18);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
-    transition: transform 0.2s ease;
-  }
-
-  .product-card:hover {
-    transform: translateY(-3px);
-  }
-
-  .product-card a {
-    display: grid;
-    min-height: 100%;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .product-card-image {
-    width: 100%;
-    height: 240px;
-    object-fit: cover;
-  }
-
-  .product-card-copy {
-    display: grid;
-    gap: 0.35rem;
-    padding: 1rem;
-  }
-
-  .product-card-copy p {
-    margin: 0;
-    color: #8c7356;
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .product-card-copy h3 {
-    margin: 0;
-    color: #3b332e;
-    font-size: 1.08rem;
-    line-height: 1.35;
-  }
-
-  .product-card-copy span {
-    color: #7c664c;
     font-weight: 800;
   }
 
