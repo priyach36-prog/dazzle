@@ -56,11 +56,8 @@ export const jewelryItems = [
     id: "cushion-halo-laboratory-grown-diamond-ring",
     name: "Cushion Halo Laboratory-Grown Diamond Ring",
     category: "rings",
-    mainImage: "/images/products/cocktail-ring-1.png",
-    additionalImages: [
-      "/images/products/cocktail-ring-2.png",
-      "/images/products/cocktail-ring-3.png"
-    ],
+    mainImage: "/images/products/cushion-halo-laboratory-grown-diamond-ring-main.jpg",
+    additionalImages: [],
     description: "Handcrafted in 18K Rose Gold, the Cushion Halo Laboratory-Grown Diamond Ring features 1.25 Carat Cushion Laboratory-Grown Diamond set in a pillow-soft cushion shape that pairs vintage warmth with lively sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Rose Gold",
@@ -107,11 +104,8 @@ export const jewelryItems = [
     id: "cushion-pave-laboratory-grown-diamond-ring",
     name: "Cushion Pavé Laboratory-Grown Diamond Ring",
     category: "rings",
-    mainImage: "/images/products/solitaire-round-1.png",
-    additionalImages: [
-      "/images/products/solitaire-round-2.png",
-      "/images/products/solitaire-round-3.png"
-    ],
+    mainImage: "/images/products/cushion-pave-laboratory-grown-diamond-ring-main.jpg",
+    additionalImages: [],
     description: "Handcrafted in 18K White Gold, the Cushion Pavé Laboratory-Grown Diamond Ring features 1.10 Carat Cushion Laboratory-Grown Diamond set in a pillow-soft cushion shape that pairs vintage warmth with lively sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
@@ -157,7 +151,7 @@ export const jewelryItems = [
     id: "daily-wear-laboratory-grown-diamond-ring",
     name: "Daily Wear Laboratory-Grown Diamond Ring",
     category: "rings",
-    mainImage: "/images/products/cocktail-ring-2.png",
+    mainImage: "/images/products/daily-wear-laboratory-grown-diamond-ring-main.jpg",
     additionalImages: [],
     description: "Handcrafted in 14K Yellow Gold, the Daily Wear Laboratory-Grown Diamond Ring features 0.20 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, Certificate guidance on request guidance, and a written INR quote before you pay.",
     details: {
@@ -202,10 +196,8 @@ export const jewelryItems = [
     id: "east-west-marquise-laboratory-grown-diamond-ring",
     name: "East West Marquise Laboratory-Grown Diamond Ring",
     category: "rings",
-    mainImage: "/images/products/cocktail-ring-2.png",
-    additionalImages: [
-      "/images/products/cocktail-ring-1.png"
-    ],
+    mainImage: "/images/products/east-west-marquise-laboratory-grown-diamond-ring-main.jpg",
+    additionalImages: [],
     description: "Handcrafted in 18K Yellow Gold, the East West Marquise Laboratory-Grown Diamond Ring features 1.00 Carat Marquise Laboratory-Grown Diamond set in a sleek east-west marquise shape that sits low, feels modern, and stands out effortlessly. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
@@ -250,11 +242,8 @@ export const jewelryItems = [
     id: "emerald-cut-halo-laboratory-grown-diamond-ring",
     name: "Emerald Cut Halo Laboratory-Grown Diamond Ring",
     category: "rings",
-    mainImage: "/images/products/solitaire-round-1.png",
-    additionalImages: [
-      "/images/products/solitaire-round-2.png",
-      "/images/products/solitaire-round-3.png"
-    ],
+    mainImage: "/images/products/emerald-cut-halo-laboratory-grown-diamond-ring-main.jpg",
+    additionalImages: [],
     description: "Handcrafted in 18K White Gold, the Emerald Cut Halo Laboratory-Grown Diamond Ring features 1.50 Carat Emerald Cut Laboratory-Grown Diamond set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
@@ -302,10 +291,8 @@ export const jewelryItems = [
     id: "emerald-solitaire-laboratory-grown-diamond-ring",
     name: "Emerald Solitaire Laboratory-Grown Diamond Ring",
     category: "rings",
-    mainImage: "/images/products/emerald-pendant-1.png",
-    additionalImages: [
-      "/images/products/emerald-pendant-2.png"
-    ],
+    mainImage: "/images/products/emerald-solitaire-laboratory-grown-diamond-ring-main.jpg",
+    additionalImages: [],
     description: "Handcrafted in Pt 950 Platinum, the Emerald Solitaire Laboratory-Grown Diamond Ring features 1.20 Carat Emerald-Cut Laboratory-Grown Diamond set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "Platinum",
@@ -951,7 +938,7 @@ export const jewelryItems = [
     id: "bezel-set-laboratory-grown-diamond-pendant",
     name: "Bezel Set Laboratory-Grown Diamond Pendant",
     category: "necklaces",
-    mainImage: "/images/products/emerald-pendant-2.png",
+    mainImage: "/images/products/bezel-set-laboratory-grown-diamond-pendant-main.jpg",
     additionalImages: [],
     description: "Handcrafted in 18K Yellow Gold, the Bezel Set Laboratory-Grown Diamond Pendant features 0.50 Carat Round Laboratory-Grown Diamond set in a smooth full-rim bezel setting that wraps around the diamond edge so it never snags on clothes. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
@@ -1000,10 +987,8 @@ export const jewelryItems = [
     id: "classic-solitaire-laboratory-grown-diamond-pendant",
     name: "Classic Solitaire Laboratory-Grown Diamond Pendant",
     category: "necklaces",
-    mainImage: "/images/products/emerald-pendant-1.png",
-    additionalImages: [
-      "/images/products/emerald-pendant-2.png"
-    ],
+    mainImage: "/images/products/classic-solitaire-laboratory-grown-diamond-pendant-main.jpg",
+    additionalImages: [],
     description: "Handcrafted in 18K White Gold, the Classic Solitaire Laboratory-Grown Diamond Pendant features 0.75 Carat Round Laboratory-Grown Diamond set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
@@ -1050,7 +1035,7 @@ export const jewelryItems = [
     id: "emerald-bar-laboratory-grown-diamond-necklace",
     name: "Emerald Bar Laboratory-Grown Diamond Necklace",
     category: "necklaces",
-    mainImage: "/images/products/emerald-pendant-1.png",
+    mainImage: "/images/products/emerald-bar-laboratory-grown-diamond-necklace-main.jpg",
     additionalImages: [],
     description: "Handcrafted in 18K White Gold, the Emerald Bar Laboratory-Grown Diamond Necklace features 0.65 Carat Total Emerald-Cut Laboratory-Grown Diamonds set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
@@ -1097,10 +1082,8 @@ export const jewelryItems = [
     id: "emerald-cut-laboratory-grown-diamond-pendant",
     name: "Emerald Cut Laboratory-Grown Diamond Pendant",
     category: "necklaces",
-    mainImage: "/images/products/emerald-pendant-1.png",
-    additionalImages: [
-      "/images/products/emerald-pendant-2.png"
-    ],
+    mainImage: "/images/products/emerald-cut-laboratory-grown-diamond-pendant-main.jpg",
+    additionalImages: [],
     description: "Handcrafted in 18K White Gold, the Emerald Cut Laboratory-Grown Diamond Pendant features 0.75 Carat Emerald Cut Laboratory-Grown Diamond set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
@@ -1197,10 +1180,8 @@ export const jewelryItems = [
     id: "halo-laboratory-grown-diamond-pendant",
     name: "Halo Laboratory-Grown Diamond Pendant",
     category: "necklaces",
-    mainImage: "/images/products/emerald-pendant-1.png",
-    additionalImages: [
-      "/images/products/emerald-pendant-2.png"
-    ],
+    mainImage: "/images/products/halo-laboratory-grown-diamond-pendant-main.jpg",
+    additionalImages: [],
     description: "Handcrafted in 18K White Gold, the Halo Laboratory-Grown Diamond Pendant features 0.65 Carat Centre Laboratory-Grown Diamond with Halo set in a sparkling frame of accent diamonds that makes the centre stone look noticeably larger. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
@@ -1446,7 +1427,7 @@ export const jewelryItems = [
     id: "bracelet-large-diamonds",
     name: "Laboratory-Grown Diamond Chain Bracelet",
     category: "bracelets",
-    mainImage: "/images/products/bracelet1.png",
+    mainImage: "/images/products/bracelet-large-diamonds-main.jpg",
     additionalImages: [],
     description: "Handcrafted in 18K White Gold, the Laboratory-Grown Diamond Chain Bracelet features 0.75 Carat Total Weight Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified where applicable guidance, and a written INR quote before you pay.",
     details: {
@@ -1544,7 +1525,7 @@ export const jewelryItems = [
     id: "graduated-laboratory-grown-diamond-tennis-bracelet",
     name: "Graduated Laboratory-Grown Diamond Tennis Bracelet",
     category: "bracelets",
-    mainImage: "/images/products/bracelet1.png",
+    mainImage: "/images/products/graduated-laboratory-grown-diamond-tennis-bracelet-main.jpg",
     additionalImages: [],
     description: "Handcrafted in 18K White Gold, the Graduated Laboratory-Grown Diamond Tennis Bracelet features 3.00 Carat Total Laboratory-Grown Diamonds set in a continuous, smoothly linked diamond line designed to stay flat on the wrist without flipping. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
@@ -1734,10 +1715,8 @@ export const jewelryItems = [
     id: "classic-laboratory-grown-diamond-stud-earrings",
     name: "Classic 1.00 Carat Laboratory-Grown Diamond Stud Earrings",
     category: "earrings",
-    mainImage: "/images/products/solitaire-round-1.png",
-    additionalImages: [
-      "/images/products/solitaire-round-2.png"
-    ],
+    mainImage: "/images/products/classic-laboratory-grown-diamond-stud-earrings-main.jpg",
+    additionalImages: [],
     description: "Handcrafted in 18K White Gold, the Classic Laboratory-Grown Diamond Stud Earrings features 1.00 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
@@ -1784,11 +1763,8 @@ export const jewelryItems = [
     id: "diamond-stud-earrings",
     name: "Petite 0.50 Carat Yellow Gold Laboratory-Grown Diamond Stud Earrings",
     category: "earrings",
-    mainImage: "/images/products/solitaire-round-1.png",
-    additionalImages: [
-      "/images/products/solitaire-round-2.png",
-      "/images/products/solitaire-round-3.png"
-    ],
+    mainImage: "/images/products/diamond-stud-earrings-main.jpg",
+    additionalImages: [],
     description: "Handcrafted in 14K Yellow Gold, the Classic Laboratory-Grown Diamond Stud Earrings features 0.50 Carat Total Weight Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified where applicable guidance, and a written INR quote before you pay.",
     details: {
       metal: "14K Yellow Gold",
@@ -1836,10 +1812,8 @@ export const jewelryItems = [
     id: "drop-laboratory-grown-diamond-earrings",
     name: "Drop Laboratory-Grown Diamond Earrings",
     category: "earrings",
-    mainImage: "/images/products/emerald-pendant-1.png",
-    additionalImages: [
-      "/images/products/emerald-pendant-2.png"
-    ],
+    mainImage: "/images/products/drop-laboratory-grown-diamond-earrings-main.jpg",
+    additionalImages: [],
     description: "Handcrafted in 18K White Gold, the Drop Laboratory-Grown Diamond Earrings features 1.10 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
@@ -2184,10 +2158,8 @@ export const jewelryItems = [
     id: "custom-anniversary-laboratory-grown-diamond-ring",
     name: "Custom Anniversary Laboratory-Grown Diamond Ring",
     category: "custom",
-    mainImage: "/images/products/solitaire-round-1.png",
-    additionalImages: [
-      "/images/products/solitaire-round-2.png"
-    ],
+    mainImage: "/images/products/custom-anniversary-laboratory-grown-diamond-ring-main.jpg",
+    additionalImages: [],
     description: "Design your own Custom Anniversary Laboratory-Grown Diamond Ring with Dazzle India. Set with Client-selected Laboratory-Grown Diamonds in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Customizable: Platinum or 18K Gold",
@@ -2234,7 +2206,7 @@ export const jewelryItems = [
     id: "custom-anniversary-pendant-consultation",
     name: "Custom Anniversary Pendant Consultation",
     category: "custom",
-    mainImage: "/images/products/emerald-pendant-1.png",
+    mainImage: "/images/products/custom-anniversary-pendant-consultation-main.jpg",
     additionalImages: [],
     description: "Design your own Custom Anniversary Pendant Consultation with Dazzle India. Set with Client-selected Laboratory-Grown Diamond in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Client-selected 14K / 18K Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
@@ -2278,7 +2250,7 @@ export const jewelryItems = [
     id: "custom-earring-suite-consultation",
     name: "Custom Earring Suite Consultation",
     category: "custom",
-    mainImage: "/images/products/solitaire-round-2.png",
+    mainImage: "/images/products/custom-earring-suite-consultation-main.jpg",
     additionalImages: [],
     description: "Design your own Custom Earring Suite Consultation with Dazzle India. Set with Client-selected Laboratory-Grown Diamonds in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Client-selected 14K / 18K Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
@@ -2321,10 +2293,8 @@ export const jewelryItems = [
     id: "custom-engagement-ring",
     name: "Bespoke Laboratory-Grown Diamond Engagement Ring",
     category: "custom",
-    mainImage: "/images/products/solitaire-round-1.png",
-    additionalImages: [
-      "/images/products/solitaire-round-2.png"
-    ],
+    mainImage: "/images/products/custom-engagement-ring-main.jpg",
+    additionalImages: [],
     description: "Design your own Bespoke Laboratory-Grown Diamond Engagement Ring with Dazzle India. Set with Client-selected Laboratory-Grown Diamond in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Customizable: Platinum or 18K Gold",
@@ -2372,10 +2342,8 @@ export const jewelryItems = [
     id: "custom-laboratory-grown-diamond-bridal-set",
     name: "Custom Laboratory-Grown Diamond Bridal Set",
     category: "custom",
-    mainImage: "/images/products/solitaire-round-1.png",
-    additionalImages: [
-      "/images/products/solitaire-round-2.png"
-    ],
+    mainImage: "/images/products/custom-laboratory-grown-diamond-bridal-set-main.jpg",
+    additionalImages: [],
     description: "Design your own Custom Laboratory-Grown Diamond Bridal Set with Dazzle India. Set with Client-selected Laboratory-Grown Diamonds in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Customizable: 18K Gold or Platinum",
@@ -2421,10 +2389,8 @@ export const jewelryItems = [
     id: "custom-laboratory-grown-diamond-engagement-ring",
     name: "Custom Laboratory-Grown Diamond Engagement Ring",
     category: "custom",
-    mainImage: "/images/products/solitaire-round-1.png",
-    additionalImages: [
-      "/images/products/solitaire-round-2.png"
-    ],
+    mainImage: "/images/products/custom-laboratory-grown-diamond-engagement-ring-main.jpg",
+    additionalImages: [],
     description: "Design your own Custom Laboratory-Grown Diamond Engagement Ring with Dazzle India. Set with Client-selected Laboratory-Grown Diamond in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Customizable: Platinum or 18K Gold",
@@ -2472,10 +2438,8 @@ export const jewelryItems = [
     id: "custom-laboratory-grown-diamond-pendant",
     name: "Custom Laboratory-Grown Diamond Pendant",
     category: "custom",
-    mainImage: "/images/products/solitaire-round-1.png",
-    additionalImages: [
-      "/images/products/solitaire-round-2.png"
-    ],
+    mainImage: "/images/products/custom-laboratory-grown-diamond-pendant-main.jpg",
+    additionalImages: [],
     description: "Design your own Custom Laboratory-Grown Diamond Pendant with Dazzle India. Set with Client-selected Laboratory-Grown Diamond in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Client-selected 14K / 18K Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Customizable: 14K or 18K Gold",
@@ -2522,10 +2486,8 @@ export const jewelryItems = [
     id: "custom-oval-engagement-ring-consultation",
     name: "Custom Oval Engagement Ring Consultation",
     category: "custom",
-    mainImage: "/images/products/solitaire-round-1.png",
-    additionalImages: [
-      "/images/products/solitaire-round-4.png"
-    ],
+    mainImage: "/images/products/custom-oval-engagement-ring-consultation-main.jpg",
+    additionalImages: [],
     description: "Design your own Custom Oval Engagement Ring Consultation with Dazzle India. Set with Client-selected Oval Laboratory-Grown Diamond in a soft, elongated oval shape that looks generous on the hand and catches light smoothly, this custom piece is handcrafted in Client-selected 14K / 18K Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Custom 14K or 18K Gold",
@@ -2569,7 +2531,7 @@ export const jewelryItems = [
     id: "custom-tennis-bracelet-consultation",
     name: "Custom Tennis Bracelet Consultation",
     category: "custom",
-    mainImage: "/images/products/bracelet1.png",
+    mainImage: "/images/products/custom-tennis-bracelet-consultation-main.jpg",
     additionalImages: [],
     description: "Design your own Custom Tennis Bracelet Consultation with Dazzle India. Set with Client-selected Laboratory-Grown Diamonds in a continuous, smoothly linked diamond line designed to stay flat on the wrist without flipping, this custom piece is handcrafted in Client-selected 14K / 18K Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {

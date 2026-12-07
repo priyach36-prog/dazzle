@@ -10,14 +10,14 @@
   },
   "summary": {
     "totalProducts": 53,
-    "distinctPrimaryImages": 9,
-    "verifiedUniqueCount": 0,
+    "distinctPrimaryImages": 33,
+    "verifiedUniqueCount": 25,
     "authenticOwnerSharedCount": 4,
-    "needsUniquePhotoCount": 49,
-    "categoryMismatchCount": 10,
-    "metalMismatchCount": 23,
-    "cutMismatchCount": 19,
-    "mismatchedGalleryProductCount": 35
+    "needsUniquePhotoCount": 24,
+    "categoryMismatchCount": 6,
+    "metalMismatchCount": 19,
+    "cutMismatchCount": 13,
+    "mismatchedGalleryProductCount": 18
   },
   "products": [
     {
@@ -28,17 +28,12 @@
       "metal": "18K Yellow Gold",
       "mainStone": "0.50 Carat Round Laboratory-Grown Diamond",
       "cut": "Excellent",
-      "currentMainImage": "/images/products/emerald-pendant-2.png",
+      "currentMainImage": "/images/products/bezel-set-laboratory-grown-diamond-pendant-main.jpg",
       "currentAdditionalImages": [],
       "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/bezel-set-laboratory-grown-diamond-pendant-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-2-products",
-        "uses-asset-owned-by-emerald-cut-pendant",
-        "metal-mismatch:image-is-white-metal-but-product-is-yellow",
-        "cut-mismatch:image-is-emerald-cut-but-product-is-round"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K yellow gold solitaire pendant featuring a 0.50 carat round brilliant laboratory-grown diamond enclosed in a smooth polished full yellow gold bezel with a delicate tapered bail suspended on a fine 18K yellow gold cable chain. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -63,15 +58,12 @@
       "metal": "18K White Gold",
       "mainStone": "0.75 Carat Total Weight Laboratory-Grown Diamonds",
       "cut": "Very Good to Excellent (verified on IGI report before billing)",
-      "currentMainImage": "/images/products/bracelet1.png",
+      "currentMainImage": "/images/products/bracelet-large-diamonds-main.jpg",
       "currentAdditionalImages": [],
       "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/bracelet-large-diamonds-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-7-products",
-        "uses-asset-owned-by-classic-laboratory-grown-diamond-tennis-bracelet"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K white gold fine diamond chain bracelet featuring 0.75 carat total weight of spaced round brilliant laboratory-grown diamonds in gleaming white gold bezel-and-prong links along a delicate polished 18K white gold cable chain. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -96,20 +88,12 @@
       "metal": "18K White Gold",
       "mainStone": "1.00 Carat Total Laboratory-Grown Diamonds",
       "cut": "Excellent",
-      "currentMainImage": "/images/products/solitaire-round-1.png",
-      "currentAdditionalImages": [
-        "/images/products/solitaire-round-2.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/solitaire-round-2.png"
-      ],
+      "currentMainImage": "/images/products/classic-laboratory-grown-diamond-stud-earrings-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/classic-laboratory-grown-diamond-stud-earrings-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-22-products",
-        "uses-asset-owned-by-solitaire-round-ring",
-        "category-mismatch:image-is-rings-but-product-is-earrings"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing matched pair of 18K white gold classic diamond stud earrings totaling 1.00 carat (0.50 carat each), crisp round brilliant laboratory-grown diamonds set in four-prong martini basket white gold settings arranged cleanly side by side. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -140,7 +124,7 @@
       "targetMainImage": "/images/products/bracelet1.png",
       "status": "authentic-owner-shared",
       "mismatchReasons": [
-        "reused-primary-across-7-products"
+        "reused-primary-across-4-products"
       ],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K White Gold Classic Laboratory-Grown Diamond Tennis Bracelet (Tennis) featuring 3.00 Carat Total Weight Laboratory-Grown Diamonds. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
@@ -166,20 +150,12 @@
       "metal": "18K White Gold",
       "mainStone": "0.75 Carat Round Laboratory-Grown Diamond",
       "cut": "Excellent",
-      "currentMainImage": "/images/products/emerald-pendant-1.png",
-      "currentAdditionalImages": [
-        "/images/products/emerald-pendant-2.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/emerald-pendant-2.png"
-      ],
+      "currentMainImage": "/images/products/classic-solitaire-laboratory-grown-diamond-pendant-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/classic-solitaire-laboratory-grown-diamond-pendant-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-11-products",
-        "uses-asset-owned-by-emerald-cut-pendant",
-        "cut-mismatch:image-is-emerald-cut-but-product-is-round"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K white gold classic solitaire pendant featuring a 0.75 carat round brilliant laboratory-grown diamond held in four delicate claw prongs with a polished V-shaped rabbit-ear bail suspended on a fine 18K white gold cable chain. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -213,7 +189,7 @@
       "targetMainImage": "/images/products/cocktail-ring-1.png",
       "status": "authentic-owner-shared",
       "mismatchReasons": [
-        "reused-primary-across-3-products"
+        "reused-primary-across-2-products"
       ],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K Rose Gold Floral Laboratory-Grown Diamond Cocktail Ring (Cocktail) featuring 2.00 Carat Total Weight Laboratory-Grown Diamonds. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
@@ -247,22 +223,12 @@
       "metal": "18K Rose Gold",
       "mainStone": "1.25 Carat Cushion Laboratory-Grown Diamond",
       "cut": "Excellent",
-      "currentMainImage": "/images/products/cocktail-ring-1.png",
-      "currentAdditionalImages": [
-        "/images/products/cocktail-ring-2.png",
-        "/images/products/cocktail-ring-3.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/cocktail-ring-2.png",
-        "/images/products/cocktail-ring-3.png"
-      ],
+      "currentMainImage": "/images/products/cushion-halo-laboratory-grown-diamond-ring-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/cushion-halo-laboratory-grown-diamond-ring-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-3-products",
-        "uses-asset-owned-by-cocktail-ring-floral",
-        "cut-mismatch:image-is-pear-cut-but-product-is-cushion"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K rose gold engagement ring featuring a 1.25 carat cushion-cut laboratory-grown diamond surrounded by a delicate sparkling micro-pave diamond halo on a slender polished 18K rose gold band. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -295,22 +261,12 @@
       "metal": "18K White Gold",
       "mainStone": "1.10 Carat Cushion Laboratory-Grown Diamond",
       "cut": "Excellent",
-      "currentMainImage": "/images/products/solitaire-round-1.png",
-      "currentAdditionalImages": [
-        "/images/products/solitaire-round-2.png",
-        "/images/products/solitaire-round-3.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/solitaire-round-2.png",
-        "/images/products/solitaire-round-3.png"
-      ],
+      "currentMainImage": "/images/products/cushion-pave-laboratory-grown-diamond-ring-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/cushion-pave-laboratory-grown-diamond-ring-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-22-products",
-        "uses-asset-owned-by-solitaire-round-ring",
-        "cut-mismatch:image-is-round-cut-but-product-is-cushion"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K white gold engagement ring featuring a 1.10 carat cushion-cut laboratory-grown diamond held in four crisp claw prongs without a halo, set on a slim 18K white gold band lined with fine micro-pave diamonds along the shoulders. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -343,19 +299,12 @@
       "metal": "Customizable: Platinum or 18K Gold",
       "mainStone": "Client-selected Laboratory-Grown Diamonds",
       "cut": "Client Choice",
-      "currentMainImage": "/images/products/solitaire-round-1.png",
-      "currentAdditionalImages": [
-        "/images/products/solitaire-round-2.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/solitaire-round-2.png"
-      ],
+      "currentMainImage": "/images/products/custom-anniversary-laboratory-grown-diamond-ring-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/custom-anniversary-laboratory-grown-diamond-ring-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-22-products",
-        "uses-asset-owned-by-solitaire-round-ring"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing bespoke fine jewellery atelier studio composition featuring a custom platinum five-stone laboratory-grown diamond anniversary ring resting beside two loose graded diamonds and refined brass jeweller callipers. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -376,15 +325,12 @@
       "metal": "Custom 14K or 18K Gold",
       "mainStone": "Client-selected Laboratory-Grown Diamond",
       "cut": "Client selected",
-      "currentMainImage": "/images/products/emerald-pendant-1.png",
+      "currentMainImage": "/images/products/custom-anniversary-pendant-consultation-main.jpg",
       "currentAdditionalImages": [],
       "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/custom-anniversary-pendant-consultation-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-11-products",
-        "uses-asset-owned-by-emerald-cut-pendant"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing bespoke fine jewellery atelier studio composition featuring a custom 18K yellow gold diamond solitaire pendant arranged beside two loose faceted laboratory-grown diamonds and minimalist archival sketch paper. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -405,15 +351,12 @@
       "metal": "Custom 14K or 18K Gold",
       "mainStone": "Client-selected Laboratory-Grown Diamonds",
       "cut": "Client selected",
-      "currentMainImage": "/images/products/solitaire-round-2.png",
+      "currentMainImage": "/images/products/custom-earring-suite-consultation-main.jpg",
       "currentAdditionalImages": [],
       "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/custom-earring-suite-consultation-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-3-products",
-        "uses-asset-owned-by-solitaire-round-ring"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing bespoke fine jewellery atelier studio composition featuring a coordinated 18K gold laboratory-grown diamond earring suite (classic studs and detachable pear drop jackets) alongside matched loose diamond pairs. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -434,19 +377,12 @@
       "metal": "Customizable: Platinum or 18K Gold",
       "mainStone": "Client-selected Laboratory-Grown Diamond",
       "cut": "Very Good to Excellent (verified on IGI report before billing)",
-      "currentMainImage": "/images/products/solitaire-round-1.png",
-      "currentAdditionalImages": [
-        "/images/products/solitaire-round-2.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/solitaire-round-2.png"
-      ],
+      "currentMainImage": "/images/products/custom-engagement-ring-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/custom-engagement-ring-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-22-products",
-        "uses-asset-owned-by-solitaire-round-ring"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing bespoke fine jewellery atelier studio composition featuring a sculptural platinum solitaire engagement ring resting beside loose oval and round laboratory-grown diamonds and polished silver diamond tweezers. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -467,19 +403,12 @@
       "metal": "Customizable: 18K Gold or Platinum",
       "mainStone": "Client-selected Laboratory-Grown Diamonds",
       "cut": "Client Choice",
-      "currentMainImage": "/images/products/solitaire-round-1.png",
-      "currentAdditionalImages": [
-        "/images/products/solitaire-round-2.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/solitaire-round-2.png"
-      ],
+      "currentMainImage": "/images/products/custom-laboratory-grown-diamond-bridal-set-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/custom-laboratory-grown-diamond-bridal-set-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-22-products",
-        "uses-asset-owned-by-solitaire-round-ring"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing bespoke fine jewellery atelier studio composition featuring a matched bridal ring set — a solitaire laboratory-grown diamond engagement ring nested flush with a curved micro-pave diamond wedding band in polished 18K white gold. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -500,19 +429,12 @@
       "metal": "Customizable: Platinum or 18K Gold",
       "mainStone": "Client-selected Laboratory-Grown Diamond",
       "cut": "Client Choice",
-      "currentMainImage": "/images/products/solitaire-round-1.png",
-      "currentAdditionalImages": [
-        "/images/products/solitaire-round-2.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/solitaire-round-2.png"
-      ],
+      "currentMainImage": "/images/products/custom-laboratory-grown-diamond-engagement-ring-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/custom-laboratory-grown-diamond-engagement-ring-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-22-products",
-        "uses-asset-owned-by-solitaire-round-ring"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing bespoke fine jewellery atelier studio composition featuring a custom 18K yellow gold cathedral solitaire engagement ring resting beside a clean fine-line pencil ring profile sketch and a loose emerald-cut diamond. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -533,19 +455,12 @@
       "metal": "Customizable: 14K or 18K Gold",
       "mainStone": "Client-selected Laboratory-Grown Diamond",
       "cut": "Client Choice",
-      "currentMainImage": "/images/products/solitaire-round-1.png",
-      "currentAdditionalImages": [
-        "/images/products/solitaire-round-2.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/solitaire-round-2.png"
-      ],
+      "currentMainImage": "/images/products/custom-laboratory-grown-diamond-pendant-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/custom-laboratory-grown-diamond-pendant-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-22-products",
-        "uses-asset-owned-by-solitaire-round-ring"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing bespoke fine jewellery atelier studio composition featuring a custom 18K white gold halo laboratory-grown diamond pendant arranged neatly beside a loose round diamond and a minimalist jeweller loupe. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -566,19 +481,12 @@
       "metal": "Custom 14K or 18K Gold",
       "mainStone": "Client-selected Oval Laboratory-Grown Diamond",
       "cut": "Client selected",
-      "currentMainImage": "/images/products/solitaire-round-1.png",
-      "currentAdditionalImages": [
-        "/images/products/solitaire-round-4.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/solitaire-round-4.png"
-      ],
+      "currentMainImage": "/images/products/custom-oval-engagement-ring-consultation-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/custom-oval-engagement-ring-consultation-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-22-products",
-        "uses-asset-owned-by-solitaire-round-ring"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing bespoke fine jewellery atelier studio composition featuring a custom 18K yellow gold oval solitaire engagement ring resting beside two loose oval-cut laboratory-grown diamonds comparing carat proportions. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -599,15 +507,12 @@
       "metal": "Custom 14K or 18K Gold",
       "mainStone": "Client-selected Laboratory-Grown Diamonds",
       "cut": "Client selected",
-      "currentMainImage": "/images/products/bracelet1.png",
+      "currentMainImage": "/images/products/custom-tennis-bracelet-consultation-main.jpg",
       "currentAdditionalImages": [],
       "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/custom-tennis-bracelet-consultation-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-7-products",
-        "uses-asset-owned-by-classic-laboratory-grown-diamond-tennis-bracelet"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing bespoke fine jewellery atelier studio composition featuring a custom 18K yellow gold laboratory-grown diamond tennis bracelet curved gracefully beside a neat row of calibrated loose round diamonds. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -628,16 +533,12 @@
       "metal": "14K Yellow Gold",
       "mainStone": "0.20 Carat Total Laboratory-Grown Diamonds",
       "cut": "Very Good",
-      "currentMainImage": "/images/products/cocktail-ring-2.png",
+      "currentMainImage": "/images/products/daily-wear-laboratory-grown-diamond-ring-main.jpg",
       "currentAdditionalImages": [],
       "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/daily-wear-laboratory-grown-diamond-ring-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-2-products",
-        "uses-asset-owned-by-cocktail-ring-floral",
-        "metal-mismatch:image-is-rose-metal-but-product-is-yellow"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 14K yellow gold dainty low-profile daily-wear diamond ring featuring 0.20 carat total weight of petite flush-set sparkling round laboratory-grown diamonds across a slim smooth polished 14K yellow gold band. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -670,23 +571,12 @@
       "metal": "14K Yellow Gold",
       "mainStone": "0.50 Carat Total Weight Laboratory-Grown Diamonds",
       "cut": "Very Good to Excellent (verified on IGI report before billing)",
-      "currentMainImage": "/images/products/solitaire-round-1.png",
-      "currentAdditionalImages": [
-        "/images/products/solitaire-round-2.png",
-        "/images/products/solitaire-round-3.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/solitaire-round-2.png",
-        "/images/products/solitaire-round-3.png"
-      ],
+      "currentMainImage": "/images/products/diamond-stud-earrings-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/diamond-stud-earrings-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-22-products",
-        "uses-asset-owned-by-solitaire-round-ring",
-        "category-mismatch:image-is-rings-but-product-is-earrings",
-        "metal-mismatch:image-is-white-metal-but-product-is-yellow"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing matched pair of warm 14K yellow gold petite everyday diamond stud earrings totaling 0.50 carat (0.25 carat each), sparkling round brilliant laboratory-grown diamonds in refined four-prong 14K yellow gold basket settings arranged cleanly side by side. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -711,20 +601,12 @@
       "metal": "18K White Gold",
       "mainStone": "1.10 Carat Total Laboratory-Grown Diamonds",
       "cut": "Very Good",
-      "currentMainImage": "/images/products/emerald-pendant-1.png",
-      "currentAdditionalImages": [
-        "/images/products/emerald-pendant-2.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/emerald-pendant-2.png"
-      ],
+      "currentMainImage": "/images/products/drop-laboratory-grown-diamond-earrings-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/drop-laboratory-grown-diamond-earrings-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-11-products",
-        "uses-asset-owned-by-emerald-cut-pendant",
-        "category-mismatch:image-is-necklaces-but-product-is-earrings"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing matched pair of 18K white gold linear diamond drop earrings totaling 1.10 carat, featuring slender articulated vertical drops of sparkling round brilliant laboratory-grown diamonds in bright 18K white gold settings. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -749,21 +631,12 @@
       "metal": "18K Yellow Gold",
       "mainStone": "1.00 Carat Marquise Laboratory-Grown Diamond",
       "cut": "Very Good",
-      "currentMainImage": "/images/products/cocktail-ring-2.png",
-      "currentAdditionalImages": [
-        "/images/products/cocktail-ring-1.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/cocktail-ring-1.png"
-      ],
+      "currentMainImage": "/images/products/east-west-marquise-laboratory-grown-diamond-ring-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/east-west-marquise-laboratory-grown-diamond-ring-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-2-products",
-        "uses-asset-owned-by-cocktail-ring-floral",
-        "metal-mismatch:image-is-rose-metal-but-product-is-yellow",
-        "cut-mismatch:image-is-pear-cut-but-product-is-marquise"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K yellow gold modern solitaire ring featuring a 1.00 carat marquise-cut laboratory-grown diamond set horizontally east-west in refined V-tip prongs on a sleek plain polished 18K yellow gold band. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -796,15 +669,12 @@
       "metal": "18K White Gold",
       "mainStone": "0.65 Carat Total Emerald-Cut Laboratory-Grown Diamonds",
       "cut": "Very Good",
-      "currentMainImage": "/images/products/emerald-pendant-1.png",
+      "currentMainImage": "/images/products/emerald-bar-laboratory-grown-diamond-necklace-main.jpg",
       "currentAdditionalImages": [],
       "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/emerald-bar-laboratory-grown-diamond-necklace-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-11-products",
-        "uses-asset-owned-by-emerald-cut-pendant"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K white gold horizontal bar necklace featuring a sleek linear row of 0.65 carat total weight step-cut emerald-cut laboratory-grown diamonds set seamlessly in a fine polished white gold bar suspended between both ends of a delicate 18K white gold chain. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -829,22 +699,12 @@
       "metal": "18K White Gold",
       "mainStone": "1.50 Carat Emerald Cut Laboratory-Grown Diamond",
       "cut": "Very Good",
-      "currentMainImage": "/images/products/solitaire-round-1.png",
-      "currentAdditionalImages": [
-        "/images/products/solitaire-round-2.png",
-        "/images/products/solitaire-round-3.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/solitaire-round-2.png",
-        "/images/products/solitaire-round-3.png"
-      ],
+      "currentMainImage": "/images/products/emerald-cut-halo-laboratory-grown-diamond-ring-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/emerald-cut-halo-laboratory-grown-diamond-ring-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-22-products",
-        "uses-asset-owned-by-solitaire-round-ring",
-        "cut-mismatch:image-is-round-cut-but-product-is-emerald"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K white gold engagement ring featuring a 1.50 carat rectangular step-cut emerald-cut laboratory-grown diamond framed by a crisp octagonal micro-pave diamond halo on a slender polished 18K white gold band. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -877,19 +737,12 @@
       "metal": "18K White Gold",
       "mainStone": "0.75 Carat Emerald Cut Laboratory-Grown Diamond",
       "cut": "Very Good",
-      "currentMainImage": "/images/products/emerald-pendant-1.png",
-      "currentAdditionalImages": [
-        "/images/products/emerald-pendant-2.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/emerald-pendant-2.png"
-      ],
+      "currentMainImage": "/images/products/emerald-cut-laboratory-grown-diamond-pendant-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/emerald-cut-laboratory-grown-diamond-pendant-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-11-products",
-        "uses-asset-owned-by-emerald-cut-pendant"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K white gold modern solitaire pendant featuring a 0.75 carat rectangular step-cut emerald-cut laboratory-grown diamond held in four sleek corner prongs with a minimalist hidden sliding bail on a delicate 18K white gold box chain. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -922,7 +775,7 @@
       "targetMainImage": "/images/products/emerald-pendant-1.png",
       "status": "authentic-owner-shared",
       "mismatchReasons": [
-        "reused-primary-across-11-products"
+        "reused-primary-across-4-products"
       ],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K White Gold Emerald Cut Laboratory-Grown Diamond Pendant Necklace (Pendant) featuring 0.75 Carat Emerald Cut Laboratory-Grown Diamond. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
@@ -948,20 +801,12 @@
       "metal": "Platinum",
       "mainStone": "1.20 Carat Emerald-Cut Laboratory-Grown Diamond",
       "cut": "Very Good",
-      "currentMainImage": "/images/products/emerald-pendant-1.png",
-      "currentAdditionalImages": [
-        "/images/products/emerald-pendant-2.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/emerald-pendant-2.png"
-      ],
+      "currentMainImage": "/images/products/emerald-solitaire-laboratory-grown-diamond-ring-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/emerald-solitaire-laboratory-grown-diamond-ring-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-11-products",
-        "uses-asset-owned-by-emerald-cut-pendant",
-        "category-mismatch:image-is-necklaces-but-product-is-rings"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing Pt 950 platinum solitaire engagement ring featuring a 1.20 carat rectangular step-cut emerald-cut laboratory-grown diamond held in four polished claw prongs on a clean plain platinum band with no halo. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -994,15 +839,12 @@
       "metal": "18K White Gold",
       "mainStone": "3.00 Carat Total Laboratory-Grown Diamonds",
       "cut": "Excellent",
-      "currentMainImage": "/images/products/bracelet1.png",
+      "currentMainImage": "/images/products/graduated-laboratory-grown-diamond-tennis-bracelet-main.jpg",
       "currentAdditionalImages": [],
       "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/graduated-laboratory-grown-diamond-tennis-bracelet-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-7-products",
-        "uses-asset-owned-by-classic-laboratory-grown-diamond-tennis-bracelet"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K white gold 3.00 carat total weight graduated diamond tennis bracelet where round brilliant laboratory-grown diamonds smoothly taper larger toward the center stone in low-profile four-prong 18K white gold baskets. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -1027,19 +869,12 @@
       "metal": "18K White Gold",
       "mainStone": "0.65 Carat Centre Laboratory-Grown Diamond with Halo",
       "cut": "Very Good",
-      "currentMainImage": "/images/products/emerald-pendant-1.png",
-      "currentAdditionalImages": [
-        "/images/products/emerald-pendant-2.png"
-      ],
-      "mismatchedGalleryImages": [
-        "/images/products/emerald-pendant-2.png"
-      ],
+      "currentMainImage": "/images/products/halo-laboratory-grown-diamond-pendant-main.jpg",
+      "currentAdditionalImages": [],
+      "mismatchedGalleryImages": [],
       "targetMainImage": "/images/products/halo-laboratory-grown-diamond-pendant-main.jpg",
-      "status": "needs-unique-photo",
-      "mismatchReasons": [
-        "reused-primary-across-11-products",
-        "uses-asset-owned-by-emerald-cut-pendant"
-      ],
+      "status": "verified-unique",
+      "mismatchReasons": [],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K white gold halo pendant featuring a 0.65 carat round brilliant centre laboratory-grown diamond encircled by a sparkling micro-pave diamond halo suspended from a fine 18K white gold cable chain. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
         {
@@ -1074,7 +909,7 @@
       "targetMainImage": "/images/products/halo-laboratory-grown-diamond-stud-earrings-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-22-products",
+        "reused-primary-across-12-products",
         "uses-asset-owned-by-solitaire-round-ring",
         "category-mismatch:image-is-rings-but-product-is-earrings",
         "metal-mismatch:image-is-white-metal-but-product-is-yellow"
@@ -1113,7 +948,6 @@
       "targetMainImage": "/images/products/halo-pear-laboratory-grown-diamond-pendant-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-2-products",
         "uses-asset-owned-by-emerald-cut-pendant",
         "metal-mismatch:image-is-white-metal-but-product-is-yellow",
         "cut-mismatch:image-is-emerald-cut-but-product-is-pear"
@@ -1148,7 +982,7 @@
       "targetMainImage": "/images/products/huggie-laboratory-grown-diamond-earrings-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-3-products",
+        "reused-primary-across-2-products",
         "uses-asset-owned-by-cocktail-ring-floral",
         "category-mismatch:image-is-rings-but-product-is-earrings",
         "metal-mismatch:image-is-rose-metal-but-product-is-yellow"
@@ -1187,7 +1021,7 @@
       "targetMainImage": "/images/products/huggie-laboratory-grown-diamond-hoop-earrings-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-22-products",
+        "reused-primary-across-12-products",
         "uses-asset-owned-by-solitaire-round-ring",
         "category-mismatch:image-is-rings-but-product-is-earrings",
         "metal-mismatch:image-is-white-metal-but-product-is-yellow"
@@ -1228,7 +1062,7 @@
       "targetMainImage": "/images/products/marquise-east-west-laboratory-grown-diamond-ring-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-22-products",
+        "reused-primary-across-12-products",
         "uses-asset-owned-by-solitaire-round-ring",
         "metal-mismatch:image-is-white-metal-but-product-is-rose",
         "cut-mismatch:image-is-round-cut-but-product-is-marquise"
@@ -1306,7 +1140,7 @@
       "targetMainImage": "/images/products/openable-laboratory-grown-diamond-bangle-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-7-products",
+        "reused-primary-across-4-products",
         "uses-asset-owned-by-classic-laboratory-grown-diamond-tennis-bracelet",
         "metal-mismatch:image-is-white-metal-but-product-is-rose"
       ],
@@ -1346,7 +1180,7 @@
       "targetMainImage": "/images/products/oval-hidden-halo-laboratory-grown-diamond-ring-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-22-products",
+        "reused-primary-across-12-products",
         "uses-asset-owned-by-solitaire-round-ring",
         "metal-mismatch:image-is-white-metal-but-product-is-yellow",
         "cut-mismatch:image-is-round-cut-but-product-is-oval"
@@ -1393,7 +1227,7 @@
       "targetMainImage": "/images/products/oval-laboratory-grown-diamond-stud-earrings-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-3-products",
+        "reused-primary-across-2-products",
         "uses-asset-owned-by-solitaire-round-ring",
         "category-mismatch:image-is-rings-but-product-is-earrings",
         "metal-mismatch:image-is-white-metal-but-product-is-yellow",
@@ -1435,7 +1269,7 @@
       "targetMainImage": "/images/products/oval-solitaire-laboratory-grown-diamond-ring-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-22-products",
+        "reused-primary-across-12-products",
         "uses-asset-owned-by-solitaire-round-ring",
         "metal-mismatch:image-is-white-metal-but-product-is-yellow",
         "cut-mismatch:image-is-round-cut-but-product-is-oval"
@@ -1482,7 +1316,7 @@
       "targetMainImage": "/images/products/pear-drop-laboratory-grown-diamond-earrings-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-22-products",
+        "reused-primary-across-12-products",
         "uses-asset-owned-by-solitaire-round-ring",
         "category-mismatch:image-is-rings-but-product-is-earrings",
         "metal-mismatch:image-is-white-metal-but-product-is-rose",
@@ -1522,7 +1356,7 @@
       "targetMainImage": "/images/products/pear-drop-laboratory-grown-diamond-pendant-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-11-products",
+        "reused-primary-across-4-products",
         "uses-asset-owned-by-emerald-cut-pendant",
         "metal-mismatch:image-is-white-metal-but-product-is-rose",
         "cut-mismatch:image-is-emerald-cut-but-product-is-pear"
@@ -1563,7 +1397,7 @@
       "targetMainImage": "/images/products/pear-three-stone-laboratory-grown-diamond-ring-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-22-products",
+        "reused-primary-across-12-products",
         "uses-asset-owned-by-solitaire-round-ring",
         "metal-mismatch:image-is-white-metal-but-product-is-rose",
         "cut-mismatch:image-is-round-cut-but-product-is-pear"
@@ -1610,7 +1444,7 @@
       "targetMainImage": "/images/products/petite-six-prong-laboratory-grown-diamond-ring-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-3-products",
+        "reused-primary-across-2-products",
         "uses-asset-owned-by-solitaire-round-ring"
       ],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 14K white gold petite classic solitaire ring featuring a 0.90 carat round brilliant laboratory-grown diamond elevated in a refined six-prong crown setting on an ultra-slim polished 14K white gold band. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
@@ -1657,7 +1491,7 @@
       "targetMainImage": "/images/products/princess-channel-laboratory-grown-diamond-ring-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-22-products",
+        "reused-primary-across-12-products",
         "uses-asset-owned-by-solitaire-round-ring",
         "metal-mismatch:image-is-white-metal-but-product-is-yellow",
         "cut-mismatch:image-is-round-cut-but-product-is-princess"
@@ -1706,7 +1540,7 @@
       "targetMainImage": "/images/products/radiant-cathedral-laboratory-grown-diamond-ring-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-22-products",
+        "reused-primary-across-12-products",
         "uses-asset-owned-by-solitaire-round-ring",
         "cut-mismatch:image-is-round-cut-but-product-is-radiant"
       ],
@@ -1748,7 +1582,7 @@
       "targetMainImage": "/images/products/rose-gold-laboratory-grown-diamond-bracelet-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-7-products",
+        "reused-primary-across-4-products",
         "uses-asset-owned-by-classic-laboratory-grown-diamond-tennis-bracelet",
         "metal-mismatch:image-is-white-metal-but-product-is-rose"
       ],
@@ -1786,7 +1620,7 @@
       "targetMainImage": "/images/products/round-bezel-laboratory-grown-diamond-pendant-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-11-products",
+        "reused-primary-across-4-products",
         "uses-asset-owned-by-emerald-cut-pendant",
         "metal-mismatch:image-is-white-metal-but-product-is-yellow",
         "cut-mismatch:image-is-emerald-cut-but-product-is-round"
@@ -1873,7 +1707,7 @@
       "targetMainImage": "/images/products/round-solitaire-laboratory-grown-diamond-ring-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-22-products",
+        "reused-primary-across-12-products",
         "uses-asset-owned-by-solitaire-round-ring"
       ],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing Pt 950 platinum solitaire engagement ring photographed at a refined sculptural three-quarter profile angle showcasing a 1.00 carat round brilliant laboratory-grown diamond in a tapered tulip-gallery four-prong knife-edge platinum setting. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
@@ -1914,7 +1748,7 @@
       "targetMainImage": "/images/products/simple-silver-necklace-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-11-products",
+        "reused-primary-across-4-products",
         "uses-asset-owned-by-emerald-cut-pendant",
         "cut-mismatch:image-is-emerald-cut-but-product-is-round"
       ],
@@ -1952,7 +1786,7 @@
       "targetMainImage": "/images/products/solitaire-round-1.png",
       "status": "authentic-owner-shared",
       "mismatchReasons": [
-        "reused-primary-across-22-products"
+        "reused-primary-across-12-products"
       ],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing Platinum Classic Round Laboratory-Grown Diamond Solitaire Ring (Solitaire) featuring 1.00 Carat Round Laboratory-Grown Diamond. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
       "supportingShotPlan": [
@@ -1992,7 +1826,7 @@
       "targetMainImage": "/images/products/station-laboratory-grown-diamond-bracelet-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-7-products",
+        "reused-primary-across-4-products",
         "uses-asset-owned-by-classic-laboratory-grown-diamond-tennis-bracelet",
         "metal-mismatch:image-is-white-metal-but-product-is-yellow"
       ],
@@ -2030,7 +1864,7 @@
       "targetMainImage": "/images/products/three-stone-laboratory-grown-diamond-ring-main.jpg",
       "status": "needs-unique-photo",
       "mismatchReasons": [
-        "reused-primary-across-22-products",
+        "reused-primary-across-12-products",
         "uses-asset-owned-by-solitaire-round-ring"
       ],
       "studioPrompt": "Macro luxury fine jewellery studio photograph showcasing 18K white gold 1.75 carat total weight trilogy engagement ring featuring a prominent round brilliant centre laboratory-grown diamond flanked closely by two matched smaller round side diamonds in polished 18K white gold. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.",
