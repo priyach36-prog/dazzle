@@ -47,6 +47,7 @@ function parseArgs(argv) {
   const args = {
     manifest: false,
     generate: false,
+    portfolio: false,
     importMode: false,
     all: false,
     apply: false,
@@ -64,6 +65,7 @@ function parseArgs(argv) {
     const token = argv[i];
     if (token === '--manifest') args.manifest = true;
     else if (token === '--generate') args.generate = true;
+    else if (token === '--portfolio') args.portfolio = true;
     else if (token === '--import') args.importMode = true;
     else if (token === '--all') args.all = true;
     else if (token === '--apply') args.apply = true;
@@ -98,13 +100,14 @@ Usage:
   npm run photos:manifest
   node scripts/generate-product-photos.mjs --manifest
   node scripts/generate-product-photos.mjs --generate --category rings --apply
-  node scripts/generate-product-photos.mjs --generate --id oval-solitaire-laboratory-grown-diamond-ring --apply
+  node scripts/generate-product-photos.mjs --generate --id oval-solitaire-laboratory-grown-diamond-ring --portfolio --apply
   node scripts/generate-product-photos.mjs --generate --all --provider gemini --apply
   node scripts/generate-product-photos.mjs --import --dir ./incoming-photos --apply
 
 Options:
   --manifest            Rebuild docs/product-photography-manifest.json and .md from product JSONs
-  --generate            Generate studio images from each product's exact specifications
+  --generate            Generate a product-specific hero studio image
+  --portfolio           Also generate labelled supporting views (profile, detail, and on-model/scale)
   --import              Import real studio photos from --dir (<product-id>-main.<ext>, etc.)
   --id <product-id>     Target a specific product ID (repeatable)
   --category <cat>      Target one category: rings, necklaces, bracelets, earrings, custom
@@ -351,6 +354,20 @@ async function generateWithOpenAI(prompt, modelName) {
   return { buffer: Buffer.from(b64, 'base64'), ext: '.jpg' };
 }
 
+function getPortfolioViewLabel(suffix) {
+  const labels = {
+    detail: 'Diamond & setting detail',
+    profile: 'Side profile',
+    chain: 'Chain & pendant detail',
+    clasp: 'Clasp & hallmark detail',
+    hand: 'On-hand scale',
+    wrist: 'On-wrist scale',
+    model: 'On-model view',
+    stones: 'Stone comparison',
+  };
+  return labels[suffix] || `Additional view ${suffix}`;
+}
+
 async function runGenerateMode(args, records) {
   const manifest = buildCatalogPhotographyManifest(records.map((r) => r.data));
   const recordById = new Map(records.map((r) => [r.data.id, r]));
@@ -367,10 +384,7 @@ async function runGenerateMode(args, records) {
     throw new Error('Specify --id <product-id>, --category <category>, or --all when using --generate.');
   }
 
-  if (Number.isFinite(args.limit)) {
-    targets = targets.slice(0, args.limit);
-  }
-
+  if (Number.isFinite(args.limit)) targets = targets.slice(0, args.limit);
   if (targets.length === 0) {
     console.log('No matching products need image generation.');
     return;
@@ -380,49 +394,89 @@ async function runGenerateMode(args, records) {
     args.provider ||
     (process.env.GEMINI_API_KEY ? 'gemini' : process.env.OPENAI_API_KEY ? 'openai' : 'gemini');
 
-  console.log(`Preparing to generate ${targets.length} product photograph(s) via provider '${provider}'...`);
+  console.log(`Preparing ${targets.length} product portfolio(s) via provider '${provider}'...`);
   fs.mkdirSync(publicProductsDir, { recursive: true });
-
   let updatedAnyJson = false;
 
   for (const target of targets) {
+    const record = recordById.get(target.id);
     const targetPublicPath = target.targetMainImage;
-    const defaultDiskPath = path.join(repoRoot, 'public', targetPublicPath.replace(/^\//, ''));
+    const defaultDiskPath = path.join(repoRoot, 'public', targetPublicPath.replace(/^\\//, ''));
+    const mainAlreadyExists = fs.existsSync(defaultDiskPath);
+    const shouldGenerateMain = args.overwrite || !mainAlreadyExists;
 
-    if (!args.overwrite && fs.existsSync(defaultDiskPath)) {
-      console.log(`Skipping ${target.id}: ${targetPublicPath} already exists (use --overwrite to regenerate).`);
+    if (!shouldGenerateMain && !args.portfolio) {
+      console.log(`Skipping ${target.id}: ${targetPublicPath} already exists (use --overwrite or --portfolio).`);
       continue;
     }
 
     if (args.dryRun) {
-      console.log(`\n[dry-run] ${target.id} (${target.category})`);
-      console.log(`  Target: ${targetPublicPath}`);
-      console.log(`  Prompt: ${target.studioPrompt}`);
+      console.log(`\\n[dry-run] ${target.id} (${target.category})`);
+      console.log(`  Hero: ${shouldGenerateMain ? targetPublicPath : 'reuse existing ' + targetPublicPath}`);
+      if (args.portfolio) {
+        for (const shot of target.supportingShotPlan || []) console.log(`  Portfolio: ${shot.path} — ${shot.shot}`);
+      }
       continue;
     }
 
-    console.log(`Generating ${target.id}...`);
-    const generated =
-      provider === 'openai'
-        ? await generateWithOpenAI(target.studioPrompt, args.model)
-        : await generateWithGemini(target.studioPrompt, args.model);
+    let finalMainPath = targetPublicPath;
+    if (shouldGenerateMain) {
+      console.log(`Generating hero image for ${target.id}...`);
+      const generated =
+        provider === 'openai'
+          ? await generateWithOpenAI(target.studioPrompt, args.model)
+          : await generateWithGemini(target.studioPrompt, args.model);
+      const finalFilename = `${target.id}-main${generated.ext}`;
+      finalMainPath = `/images/products/${finalFilename}`;
+      fs.writeFileSync(path.join(publicProductsDir, finalFilename), generated.buffer);
+      console.log(`  Saved public/images/products/${finalFilename} (${Math.round(generated.buffer.length / 1024)} KB)`);
+    } else {
+      console.log(`Reusing existing hero image for ${target.id}; generating supporting portfolio views.`);
+    }
 
-    const finalFilename = `${target.id}-main${generated.ext}`;
-    const finalPublicPath = `/images/products/${finalFilename}`;
-    const finalDiskPath = path.join(publicProductsDir, finalFilename);
-
-    fs.writeFileSync(finalDiskPath, generated.buffer);
-    console.log(`  Saved public/images/products/${finalFilename} (${Math.round(generated.buffer.length / 1024)} KB)`);
-
-    if (args.apply) {
-      const record = recordById.get(target.id);
-      if (record) {
-        record.data.mainImage = finalPublicPath;
-        record.data.additionalImages = cleanMismatchedGalleryImages(target.id, record.data.additionalImages);
-        fs.writeFileSync(record.fullPath, `${JSON.stringify(record.data, null, 2)}\n`, 'utf8');
-        updatedAnyJson = true;
-        console.log(`  Updated ${path.relative(repoRoot, record.fullPath)}`);
+    const generatedPortfolio = [];
+    if (args.portfolio) {
+      for (const shot of target.supportingShotPlan || []) {
+        const label = getPortfolioViewLabel(path.basename(shot.path, path.extname(shot.path)).slice(target.id.length + 1));
+        const supportingPrompt = [
+          target.studioPrompt,
+          `Create a supporting portfolio photograph labelled "${label}": ${shot.shot}.`,
+          'This must depict the exact same physical jewellery piece as the hero image. Keep identical metal colour, diamond shape and count, stone proportions, prong/basket construction, setting, chain or band geometry, and all design details. Change only the camera angle, crop, or styling required for this view.',
+          'Photorealistic premium jewellery e-commerce photography, no text, no watermark, no extra stones, no altered design, no duplicated jewellery.',
+        ].join(' ');
+        console.log(`  Generating ${label.toLowerCase()}...`);
+        const generated =
+          provider === 'openai'
+            ? await generateWithOpenAI(supportingPrompt, args.model)
+            : await generateWithGemini(supportingPrompt, args.model);
+        const suffix = path.basename(shot.path, path.extname(shot.path)).slice(target.id.length + 1);
+        const filename = `${target.id}-${suffix}${generated.ext}`;
+        const publicPath = `/images/products/${filename}`;
+        fs.writeFileSync(path.join(publicProductsDir, filename), generated.buffer);
+        generatedPortfolio.push({
+          label,
+          image: publicPath,
+          altText: `${target.name} — ${label}`,
+          caption: shot.shot,
+        });
+        console.log(`    Saved public/images/products/${filename}`);
       }
+    }
+
+    if (args.apply && record) {
+      if (shouldGenerateMain) record.data.mainImage = finalMainPath;
+      record.data.additionalImages = cleanMismatchedGalleryImages(target.id, record.data.additionalImages);
+      if (generatedPortfolio.length > 0) {
+        const existing = Array.isArray(record.data.imagePortfolio) ? record.data.imagePortfolio : [];
+        const generatedPaths = new Set(generatedPortfolio.map((view) => view.image));
+        record.data.imagePortfolio = [
+          ...existing.filter((view) => view && view.image && !generatedPaths.has(view.image)),
+          ...generatedPortfolio,
+        ];
+      }
+      fs.writeFileSync(record.fullPath, `${JSON.stringify(record.data, null, 2)}\\n`, 'utf8');
+      updatedAnyJson = true;
+      console.log(`  Updated ${path.relative(repoRoot, record.fullPath)} with ${generatedPortfolio.length} portfolio view(s).`);
     }
   }
 
