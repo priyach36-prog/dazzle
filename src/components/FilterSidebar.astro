@@ -10,9 +10,10 @@ interface Props {
   categories: FilterOption[];
   materials: FilterOption[];
   styles: FilterOption[];
+  budgets?: FilterOption[];
 }
 
-const { categories, materials, styles } = Astro.props;
+const { categories, materials, styles, budgets = [] } = Astro.props;
 ---
 
 <aside class="filter-sidebar" aria-label="Collection filters">
@@ -20,10 +21,23 @@ const { categories, materials, styles } = Astro.props;
     <div>
       <p class="filter-kicker">Refine</p>
       <h2>Find your piece</h2>
-      <p>Filter by form, metal, and design language.</p>
+      <p>Filter by INR budget, category, metal, and design language.</p>
     </div>
     <button type="button" id="clearCollectionFilters" class="clear-filter-btn">Clear</button>
   </div>
+
+  {budgets.length > 0 && (
+    <fieldset class="filter-group">
+      <legend>INR Budget</legend>
+      {budgets.map((budget) => (
+        <label>
+          <input type="checkbox" name="budget" value={budget.value} data-collection-filter="budget" />
+          <span>{budget.label}</span>
+          <small>{budget.count}</small>
+        </label>
+      ))}
+    </fieldset>
+  )}
 
   <fieldset class="filter-group">
     <legend>Category</legend>

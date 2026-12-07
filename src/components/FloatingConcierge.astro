@@ -1,0 +1,107 @@
+---
+// src/components/FloatingConcierge.astro
+import { businessContact } from '../data/businessContact.js';
+
+const defaultMessage =
+  'Hello Dazzle, I would like expert guidance on IGI-certified laboratory-grown diamond jewellery in INR.';
+const whatsappHref = `https://wa.me/${businessContact.directMessageNumber}?text=${encodeURIComponent(defaultMessage)}`;
+---
+<aside class="floating-concierge" aria-label="Direct consultation shortcuts">
+  <a
+    href={whatsappHref}
+    class="concierge-btn concierge-whatsapp"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Chat with a Dazzle diamond expert on WhatsApp (${businessContact.displayPhone})`}
+  >
+    <span class="concierge-dot" aria-hidden="true">◆</span>
+    <span>Chat with an Expert</span>
+  </a>
+  <a
+    href="/collections/"
+    class="concierge-btn concierge-catalogue"
+    aria-label="Browse all certified laboratory-grown diamond jewellery"
+  >
+    Shop Catalogue
+  </a>
+</aside>
+
+<style>
+  .floating-concierge {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 900;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .concierge-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.7rem 1.05rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(34, 31, 31, 0.24);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .concierge-btn:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+
+  .concierge-whatsapp {
+    background: #2b2624;
+    color: #f4dfbd;
+    border: 1px solid rgba(244, 223, 189, 0.45);
+  }
+
+  .concierge-whatsapp:hover {
+    background: #3f3631;
+    color: #fff;
+  }
+
+  .concierge-dot {
+    color: #d8be96;
+    font-size: 0.72rem;
+  }
+
+  .concierge-catalogue {
+    background: #fffaf4;
+    color: #3b332e;
+    border: 1px solid rgba(140, 115, 86, 0.45);
+  }
+
+  .concierge-catalogue:hover {
+    background: #f4dfbd;
+    color: #2b2624;
+  }
+
+  @media (max-width: 640px) {
+    .floating-concierge {
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      justify-content: center;
+    }
+
+    .concierge-btn {
+      flex: 1;
+      justify-content: center;
+      padding: 0.68rem 0.85rem;
+      font-size: 0.82rem;
+    }
+  }
+
+  @media print {
+    .floating-concierge {
+      display: none;
+    }
+  }
+</style>

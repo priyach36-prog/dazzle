@@ -1,15 +1,15 @@
 export const categoryContent = {
   rings: {
-    title: 'Laboratory-Grown Diamond Rings in India',
+    title: 'Laboratory-Grown Diamond Rings in India (INR)',
     description:
-      'Explore IGI-certified laboratory-grown diamond solitaire, halo, three-stone, eternity band, and bespoke rings crafted in BIS-hallmarked gold and Pt 950 platinum.',
+      'Shop laboratory-grown diamond solitaire & halo rings from ₹48,000. All 1 ct+ diamonds IGI/GIA certified, BIS HUID hallmarked gold with certificates & insured delivery.',
     h1: 'Laboratory-Grown Diamond Rings',
     intro:
-      'From six-prong engagement solitaires and hidden-halo settings to architectural emerald-cut and east-west marquise bands, every Dazzle ring is proportioned for optical brilliance and daily structural security. Shortlist silhouettes in INR, then confirm exact carat weight, 4Cs, BIS HUID hallmarking or platinum purity, and finger sizing during consultation.',
+      'From six-prong engagement solitaires and hidden-halo settings to architectural emerald-cut and east-west marquise bands, every Dazzle ring is proportioned for optical brilliance and daily structural security. Shortlist silhouettes in INR at 60–85% lower pricing than equivalent mined rings—every diamond above 1.00 carat is fully certified by IGI or GIA, and all gold mountings are BIS HUID hallmarked with certificates.',
     buyerNotes: [
       'Prioritise Ideal or Excellent cut proportions before chasing higher colour grades—cut geometry determines up to 70% of visible brilliance and fire.',
       'Select setting profile to match daily wear: low-profile bezels and four- or six-prong cathedrals protect girdles during active routines, while pavé galleries maximise sparkle.',
-      'Every ring order includes written confirmation of IGI grading details, Indian ring sizing, metal purity (14K/18K BIS HUID gold or Pt 950 platinum), and post-delivery resizing eligibility.',
+      'Every diamond above 1.00 carat carries full IGI or GIA certification, and all 14K/18K gold rings are BIS HUID hallmarked with official purity certificates before dispatch.',
     ],
     guideLinks: [
       { label: 'Engagement Rings Guide', href: '/laboratory-grown-diamond-engagement-rings/' },
@@ -17,77 +17,167 @@ export const categoryContent = {
       { label: 'Certified Diamond Rings', href: '/certified-laboratory-grown-diamond-rings/' },
       { label: 'Bespoke Ring Studio', href: '/bespoke-laboratory-grown-diamond-rings/' },
     ],
+    faqs: [
+      {
+        question: 'How much does a laboratory-grown diamond ring cost in India?',
+        answer:
+          'Dazzle laboratory-grown diamond rings start from ₹48,000 in BIS HUID hallmarked gold (with certificates), with crisp 1.00 ct+ E–VS1 Ideal-cut engagement solitaires typically ranging from ₹75,000 to ₹1,15,000—roughly 60–85% lower than equivalent mined diamond rings.',
+      },
+      {
+        question: 'Can I verify my ring’s IGI or GIA certificate and BIS HUID gold hallmark before delivery?',
+        answer:
+          'Yes. Every diamond above 1.00 carat is fully certified by IGI or GIA, and Dazzle shares the report number before casting so you can verify it live on igi.org or gia.edu. Every 14K/18K gold ring is BIS HUID hallmarked (verifiable in the official BIS Care app) and delivered with hallmarking and purity certificates.',
+      },
+      {
+        question: 'Can my laboratory-grown diamond ring be resized or returned if the fit is off?',
+        answer:
+          'Most solitaire, cathedral, and half-pavé rings can be resized by up to ±2 Indian ring sizes. Unworn standard catalogue rings also qualify for a 7-day post-delivery inspection and return or exchange window.',
+      },
+      {
+        question: 'Which metal is better for daily Indian engagement rings: 18K gold, 14K gold, or Pt 950 platinum?',
+        answer:
+          '18K gold (BIS 750) delivers rich traditional warmth and secure prongs for solitaires, 14K gold (BIS 585) adds extra alloy durability for slim daily bands, and Pt 950 platinum offers naturally white, rhodium-free security for colourless centre stones.',
+      },
+    ],
   },
   necklaces: {
-    title: 'Laboratory-Grown Diamond Pendants & Necklaces in India',
+    title: 'Laboratory-Grown Diamond Pendants & Necklaces',
     description:
-      'Discover IGI-certified laboratory-grown diamond solitaire pendants, halo drops, emerald-cut necklaces, and bezel settings crafted in BIS-hallmarked gold and platinum.',
+      'Shop laboratory-grown diamond solitaire pendants & bezels from ₹18,000. All 1 ct+ diamonds IGI/GIA certified, BIS HUID hallmarked gold with certificates & insured delivery.',
     h1: 'Laboratory-Grown Diamond Pendants & Necklaces',
     intro:
       'Diamond pendants sit directly in the observer’s sightline without the sizing constraints of rings, making them enduring choices for daily wear, milestone anniversaries, and family gifting across India. Compare solitaire, bezel, emerald-cut, pear-drop, and bar silhouettes in transparent INR pricing.',
     buyerNotes: [
       'Match chain length to neckline: 16 inches rests cleanly at the collarbone for daily wear, while 18 inches provides classic drape over both Indian and western attire.',
       'Verify bail engineering and clasp security—fixed-bail bezels prevent flipping during movement, while articulated bails allow fluid shimmer.',
-      'Every pendant quotation documents centre-stone carat weight, IGI report verification where applicable, chain gold purity (14K/18K BIS HUID), and insured delivery timelines.',
+      'All diamonds above 1.00 carat carry full IGI or GIA certification, and all 14K/18K gold chains and pendants are BIS HUID hallmarked with official purity certificates.',
     ],
     guideLinks: [
       { label: 'Pendant Buying Guide', href: '/laboratory-grown-diamond-pendants/' },
       { label: 'Bespoke Pendant Commissions', href: '/custom-laboratory-grown-diamond-jewellery/' },
       { label: 'IGI Certification Guide', href: '/igi-certified-laboratory-grown-diamonds/' },
     ],
+    faqs: [
+      {
+        question: 'What chain length works best for Indian kurtas, saree blouses, and daily wear?',
+        answer:
+          'A 16-inch chain sits neatly along the collarbone for western collars and boat-neck blouses, while an 18-inch chain drapes gracefully over kurtas and festive necklines. We can add an adjustable 16-to-18-inch jump ring on request.',
+      },
+      {
+        question: 'Are Dazzle diamond pendants IGI/GIA certified and BIS hallmarked?',
+        answer:
+          'Yes. Every diamond above 1.00 carat comes fully certified by IGI or GIA (verifiable online prior to billing), and all 14K/18K gold pendants and chains are BIS HUID hallmarked and supplied with hallmarking and purity certificates.',
+      },
+      {
+        question: 'Are laboratory-grown diamond pendants a good choice for gifting without knowing ring size?',
+        answer:
+          'Yes—pendants require no finger sizing, start from ₹18,000 in INR, ship free via insured pan-India courier in discreet packaging, and include a 7-day inspection and exchange window on standard designs.',
+      },
+    ],
   },
   earrings: {
-    title: 'Laboratory-Grown Diamond Earrings in India',
+    title: 'Laboratory-Grown Diamond Earrings & Studs',
     description:
-      'Shop matched pairs of IGI-certified laboratory-grown diamond studs, halo earrings, huggie hoops, and pear drops in BIS-hallmarked 14K/18K gold and platinum.',
+      'Shop matched laboratory-grown diamond screw-back studs & drops from ₹18,000. All 1 ct+ stones IGI/GIA certified, BIS HUID hallmarked gold with certificates & insured delivery.',
     h1: 'Laboratory-Grown Diamond Earrings',
     intro:
-      'Fine diamond earrings demand precision pair-matching—not merely identical total carat weight, but harmonised diameter, pavilion depth, colour tone, and light return across both ears. Explore daily-wear studs, hinged huggies, and occasion drops engineered for balanced comfort.',
+      'Fine diamond earrings demand precision pair-matching—not merely identical total carat weight, but harmonised diameter, pavilion depth, colour tone, and light return across both ears. Explore daily-wear screw-back studs, hinged huggies, and occasion drops engineered for balanced comfort.',
     buyerNotes: [
       'Always verify millimetre spread alongside total carat weight so left and right stones sit identically on the ear lobe.',
       'Choose Indian-preferred screw-back posts for maximum daily security on solitaire studs, push-backs for quick removal, or double-click hinged locks for huggie hoops.',
-      'Ask our desk for paired IGI grading reports on higher-carat studs along with BIS HUID gold purity confirmation before dispatch.',
+      'All individual diamonds above 1.00 carat come with full IGI or GIA reports, and all gold earrings are BIS HUID hallmarked with official certificates before dispatch.',
     ],
     guideLinks: [
       { label: 'Earrings Buying Guide', href: '/laboratory-grown-diamond-earrings/' },
       { label: 'Custom Matched Pairs', href: '/custom-laboratory-grown-diamond-jewellery/' },
       { label: 'Insured Pan-India Shipping', href: '/shipping-policy/' },
     ],
+    faqs: [
+      {
+        question: 'Do Dazzle diamond stud earrings come with Indian screw-back posts?',
+        answer:
+          'Yes. Traditional threaded screw-back posts are available on our solitaire and halo studs for secure everyday wear through commutes, kurtas, and festive occasions, alongside push-back and hinged huggie options.',
+      },
+      {
+        question: 'How are Dazzle diamond earrings certified and hallmarked?',
+        answer:
+          'We match stud pairs by exact millimetre diameter, pavilion depth, colour tone, and cut proportions. All individual diamonds above 1.00 carat are fully certified by IGI or GIA, and all gold earrings are BIS HUID hallmarked and supplied with hallmarking and purity certificates.',
+      },
+      {
+        question: 'What is the INR price range for laboratory-grown diamond earrings in India?',
+        answer:
+          'Minimal daily accents and everyday silhouettes start from ₹18,000, while matched 0.50 ct to 2.00 ct total-weight solitaire studs, huggies, and festive pear drops in BIS HUID hallmarked gold scale cleanly up to ₹2,10,000.',
+      },
+    ],
   },
   bracelets: {
-    title: 'Laboratory-Grown Diamond Bracelets & Tennis Bracelets in India',
+    title: 'Laboratory-Grown Diamond Tennis Bracelets',
     description:
-      'Explore IGI-certified laboratory-grown diamond tennis bracelets, graduated line bracelets, station chains, and hinged bangles crafted in BIS-hallmarked gold.',
+      'Shop laboratory-grown diamond tennis bracelets & bangles from ₹1,10,000 in BIS HUID hallmarked gold with certificates. 1 ct+ diamonds IGI/GIA certified & insured delivery.',
     h1: 'Laboratory-Grown Diamond Bracelets',
     intro:
-      'A well-engineered diamond bracelet must articulate effortlessly around the wrist without flipping, snagging fabric, or stressing individual prongs. Browse continuous tennis lines, delicate station chains, and hinged bangles crafted with calibrated laboratory-grown diamonds.',
+      'A well-engineered diamond bracelet must articulate effortlessly around the wrist without flipping, snagging fabric, or stressing individual prongs. Browse continuous tennis lines, delicate station chains, and hinged bangles crafted in BIS HUID hallmarked gold with official purity certificates.',
     buyerNotes: [
       'Measure wrist circumference cleanly and add 0.5 to 0.75 inches for tennis bracelets so the articulated links drape fluidly without twisting.',
       'Verify double-safety closure engineering—a recessed box clasp backed by dual figure-eight safety latches is essential for multi-carat line bracelets.',
-      'Every bracelet specification sheet records total carat weight, calibrated stone colour/clarity range, gross gold weight, BIS HUID hallmarking, and insured courier handover.',
+      'Every gold bracelet is BIS HUID hallmarked with certificates, and any individual centre diamond above 1.00 carat carries full IGI or GIA certification.',
     ],
     guideLinks: [
       { label: 'Bespoke Bracelet Commissions', href: '/custom-laboratory-grown-diamond-jewellery/' },
       { label: 'Certification & Hallmarking Policy', href: '/certification-policy/' },
       { label: 'Return & Exchange Policy', href: '/return-exchange-policy/' },
     ],
+    faqs: [
+      {
+        question: 'How do I choose the right wrist length for a laboratory-grown diamond tennis bracelet?',
+        answer:
+          'Measure your wrist snugly just above the wrist bone using a soft tape and add roughly 1.2 to 1.5 cm (0.5 to 0.75 inches). This allows the articulated links to drape smoothly without flipping over.',
+      },
+      {
+        question: 'What safety clasps and gold certifications come with Dazzle diamond bracelets?',
+        answer:
+          'Multi-carat tennis bracelets use a flush recessed box clasp backed by dual figure-eight safety latches, and every 14K/18K gold bracelet is BIS HUID hallmarked and supplied with hallmarking and jewellery purity certificates.',
+      },
+      {
+        question: 'Why are laboratory-grown diamond tennis bracelets so much more accessible in INR?',
+        answer:
+          'A 3.00 to 5.00 ct mined diamond tennis bracelet often crosses ₹6–12 lakh in India; laboratory-grown diamonds let you enjoy identical Mohs 10 brilliance and BIS HUID hallmarked gold starting from ₹1,10,000.',
+      },
+    ],
   },
   custom: {
-    title: 'Bespoke Laboratory-Grown Diamond Jewellery Commissions in India',
+    title: 'Bespoke Laboratory-Grown Diamond Jewellery',
     description:
-      'Commission made-to-order laboratory-grown diamond engagement rings, bridal suites, anniversary pendants, and tennis bracelets with CAD approval and IGI verification.',
+      'Commission custom engagement rings & bridal suites with 3D CAD approval. All 1 ct+ diamonds IGI/GIA certified, BIS HUID hallmarked gold with certificates & insured delivery.',
     h1: 'Bespoke Laboratory-Grown Diamond Commissions',
     intro:
-      'When an heirloom vision, engagement milestone, or specific carat-and-setting proportion cannot be satisfied by off-the-shelf inventory, Dazzle’s bespoke studio engineers your piece from stone selection and 3D CAD rendering through master hand-setting and insured delivery across India.',
+      'When an heirloom vision, engagement milestone, or specific carat-and-setting proportion cannot be satisfied by off-the-shelf inventory, Dazzle’s bespoke studio engineers your piece from stone selection (with full IGI or GIA certification on all diamonds above 1.00 carat) and 3D CAD rendering through BIS HUID hallmarked gold hand-setting and insured delivery across India.',
     buyerNotes: [
       'Begin with reference sketches, occasion date, INR budget band, and preferred metal—no prior gemological jargon is required.',
-      'Review stone video/report details and approve 3D CAD proportions in writing before casting or advance production begins.',
-      'All bespoke commissions carry explicit written lead times, BIS HUID hallmarking or Pt 950 certification, and clear custom-order policy documentation.',
+      'Review stone video, verifiable IGI/GIA report details (on all stones above 1.00 ct), and approve 3D CAD proportions in writing before casting begins.',
+      'All bespoke gold commissions are BIS HUID hallmarked with official certificates and backed by explicit written lead times and custom-order documentation.',
     ],
     guideLinks: [
       { label: 'Bespoke Order Policy', href: '/custom-order-policy/' },
       { label: 'Private Consultation Desk', href: '/laboratory-grown-diamond-consultation/' },
       { label: 'Bhagalpur Studio Appointments', href: '/laboratory-grown-diamonds-in-bhagalpur/' },
+    ],
+    faqs: [
+      {
+        question: 'How long does a custom laboratory-grown diamond piece take from consultation to delivery?',
+        answer:
+          'After you shortlist your stone and sign off on your 3D CAD preview in writing, bespoke casting, hand-setting, BIS HUID hallmarking, and gemological inspection typically take 14–21 days, followed by 2–7 business days of insured pan-India courier transit.',
+      },
+      {
+        question: 'Do I see 3D CAD previews and IGI or GIA certificates before paying final production costs?',
+        answer:
+          'Yes. Every diamond above 1.00 carat comes fully certified by IGI or GIA—you inspect the verifiable report number, magnified stone media, exact INR specification breakdown, and 3D CAD proportions in writing before casting commences, and all gold pieces ship BIS HUID hallmarked with certificates.',
+      },
+      {
+        question: 'Can I consult on a bespoke design from outside Bhagalpur or Bihar?',
+        answer:
+          'Yes. Families across Delhi NCR, Mumbai, Bengaluru, Hyderabad, Kolkata, Patna, and pan-India collaborate with our desk over WhatsApp and video consultation, with fully insured doorstep delivery upon completion.',
+      },
     ],
   },
 };
@@ -107,6 +197,7 @@ export function getCategoryContent(category) {
         { label: 'Full Catalogue', href: '/collections/' },
         { label: 'Private Consultation', href: '/laboratory-grown-diamond-consultation/' },
       ],
+      faqs: [],
     }
   );
 }

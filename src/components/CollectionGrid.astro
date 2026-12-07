@@ -6,6 +6,7 @@ interface CollectionItem {
   name: string;
   image: string;
   link: string;
+  subtitle?: string;
 }
 
 interface Props {
@@ -27,7 +28,10 @@ const { collections } = Astro.props;
         decoding="async"
         class="collection-card-image"
       />
-      <h3>{item.name}</h3>
+      <div class="collection-card-body">
+        {item.subtitle && <p class="collection-card-sub">{item.subtitle}</p>}
+        <h3>{item.name}</h3>
+      </div>
     </a>
   ))}
 </div>
@@ -35,29 +39,44 @@ const { collections } = Astro.props;
 <style>
   .collection-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
   }
   .collection-card {
     background-color: white;
-    border-radius: 8px;
+    border-radius: 14px;
+    border: 1px solid rgba(176, 160, 140, 0.22);
     overflow: hidden;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     text-align: center;
+    text-decoration: none;
   }
   .collection-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.11);
+    border-color: #8c7356;
+    text-decoration: none;
   }
   .collection-card-image {
     width: 100%;
-    height: 250px; /* Consistent height for images */
+    height: 220px;
     object-fit: cover;
-    margin-bottom: 1rem;
+  }
+  .collection-card-body {
+    padding: 0.95rem 1rem 1.25rem;
+  }
+  .collection-card-sub {
+    margin: 0 0 0.3rem;
+    color: #8c7356;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
   .collection-card h3 {
-    padding: 0 1rem 1.5rem;
-    font-size: 1.5rem;
+    margin: 0;
+    color: #3b332e;
+    font-size: 1.3rem;
   }
 </style>

@@ -1,9 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CollectionStructuredData from '../components/CollectionStructuredData.astro';
 import ComplianceNote from '../components/ComplianceNote.astro';
 import ConsultationPath from '../components/ConsultationPath.astro';
+import FaqStructuredData from '../components/FaqStructuredData.astro';
 import LeadCapturePanel from '../components/LeadCapturePanel.astro';
 import ProductTreeNav from '../components/ProductTreeNav.astro';
+import ShoppingBenefitsBar from '../components/ShoppingBenefitsBar.astro';
 import TagBrowseBar from '../components/TagBrowseBar.astro';
 import { trustPillars } from '../data/brandTrust.js';
 import { businessContact } from '../data/businessContact.js';
@@ -15,6 +18,106 @@ const featured = jewelryItems
   .slice(0, 8);
 
 const heroHighlightImage = featured[0]?.mainImage || '/images/products/solitaire-round-1.png';
+
+const formatInr = (value) => `₹${Number(value).toLocaleString('en-IN')}`;
+
+const categoryShowcaseMeta = [
+  {
+    key: 'rings',
+    name: 'Diamond Rings',
+    caption: 'Engagement solitaires, hidden halos, three-stone & daily bands',
+    image: '/images/collection-rings.png',
+    href: '/collections/rings/',
+  },
+  {
+    key: 'necklaces',
+    name: 'Pendants & Neckpieces',
+    caption: 'Solitaire drops, emerald bars, bezels & collarbone everyday chains',
+    image: '/images/collection-necklaces.png',
+    href: '/collections/necklaces/',
+  },
+  {
+    key: 'earrings',
+    name: 'Diamond Earrings',
+    caption: 'Pair-matched screw-back studs, hinged huggies & festive drops',
+    image: '/images/collection-earrings.png',
+    href: '/collections/earrings/',
+  },
+  {
+    key: 'bracelets',
+    name: 'Tennis Bracelets & Bangles',
+    caption: 'Fluid articulated tennis lines, station chains & hinged bangles',
+    image: '/images/collection-bracelets.png',
+    href: '/collections/bracelets/',
+  },
+  {
+    key: 'custom',
+    name: 'Bespoke Commissions',
+    caption: 'Custom 3D CAD engagement rings, bridal suites & heirloom designs',
+    image: '/images/collection-custom.webp',
+    href: '/collections/custom/',
+  },
+];
+
+const categoryShowcase = categoryShowcaseMeta.map((cat) => {
+  const items = jewelryItems.filter((item) => item.category === cat.key);
+  const priced = items.map((item) => item.priceValue).filter((v) => Number.isFinite(v) && v > 0);
+  const minPrice = priced.length ? Math.min(...priced) : null;
+  return {
+    ...cat,
+    count: items.length,
+    priceNote: minPrice ? `From ${formatInr(minPrice)}` : 'Custom INR Quote',
+  };
+});
+
+const budgetRanges = [
+  { label: 'Under ₹50,000', sub: 'Daily studs, pendants & nose pins', href: '/collections/?budget=under-50k' },
+  { label: '₹50,000 – ₹1,00,000', sub: 'Engagement solitaires & halos', href: '/collections/?budget=50k-100k' },
+  { label: '₹1,00,000 – ₹2,00,000', sub: 'Statement rings & tennis bracelets', href: '/collections/?budget=100k-200k' },
+  { label: 'Above ₹2,00,000', sub: 'High-carat solitaires & bridal suites', href: '/collections/?budget=above-200k' },
+];
+
+const diamondShapes = [
+  { label: 'Round Brilliant', href: '/tags/round-cut/' },
+  { label: 'Oval Cut', href: '/tags/oval-cut/' },
+  { label: 'Emerald Cut', href: '/tags/emerald-cut/' },
+  { label: 'Pear Cut', href: '/tags/pear-cut/' },
+  { label: 'Cushion Cut', href: '/tags/cushion-cut/' },
+  { label: 'Marquise Cut', href: '/tags/marquise-cut/' },
+  { label: 'Princess Cut', href: '/tags/princess-cut/' },
+  { label: 'Radiant Cut', href: '/tags/radiant-cut/' },
+];
+
+const whyChooseBenefits = [
+  {
+    kicker: 'Transparent INR Savings',
+    title: '60–85% Lower Pricing Than Equivalent Mined Stones',
+    text: 'Growing diamonds above ground removes deep-earth mining and multi-tier brokerage overhead. An IGI-certified 1.00 ct E–VS1 Ideal-cut laboratory-grown solitaire in 18K gold typically sits around ₹75,000–₹1,15,000 versus ₹4,50,000–₹7,00,000+ for an equivalent mined solitaire.',
+  },
+  {
+    kicker: 'Optical & Crystal Parity',
+    title: 'Identical 4Cs Grading & High Type IIa Purity',
+    text: 'Laboratory-grown diamonds share the exact cubic carbon crystal lattice (Mohs 10 hardness, 2.417 refractive index) as mined diamonds and are graded by IGI and GIA on the identical 4Cs scale—with many achieving nitrogen-free Type IIa optical brightness.',
+  },
+  {
+    kicker: 'Zero Mining Overhead',
+    title: 'Controlled CVD & HPHT Above-Ground Origin',
+    text: 'Created atom by atom in precision CVD or HPHT reactors without open-pit excavation. Every Dazzle piece discloses growth origin plainly on its IGI report, written quotation, and final GST tax invoice.',
+  },
+  {
+    kicker: 'Wearable Indian Luxury',
+    title: 'Crafted in BIS HUID Gold & Pt 950 Platinum',
+    text: 'Engineered for Indian daily and festive life—from low-snag bezels and cathedral rings that glide past silk sarees to secure screw-back studs and double-clasp tennis bracelets you wear every week instead of locking away.',
+  },
+];
+
+const comparisonRows = [
+  ['Crystal Structure', 'Pure carbon (C) cubic lattice', 'Pure carbon (C) cubic lattice', 'Zirconium dioxide (CZ) or silicon carbide'],
+  ['Mohs Hardness', '10 / 10 (scratch-resistant)', '10 / 10 (scratch-resistant)', '8–8.5 (CZ) or 9.25 (Moissanite)'],
+  ['Optical Brilliance', 'Refractive index 2.417; crisp fire', 'Refractive index 2.417; crisp fire', 'CZ clouds; Moissanite has double flash'],
+  ['Certification', 'IGI / GIA 4Cs + LG girdle laser', 'GIA / IGI 4Cs + girdle laser', 'No standard diamond 4Cs certificate'],
+  ['1.00 ct E–VS1 18K Gold Ring (India)', 'Approx. ₹75,000 – ₹1,15,000', 'Approx. ₹4,50,000 – ₹7,00,000+', '₹2,000 – ₹35,000'],
+];
 
 const editorialGuides = [
   {
@@ -46,39 +149,98 @@ const editorialGuides = [
     href: '/laboratory-grown-diamonds-in-bhagalpur/',
   },
 ];
+
+const homepageFaqs = [
+  {
+    question: 'Are laboratory-grown diamonds chemically and optically identical to mined diamonds?',
+    answer:
+      'Yes. A laboratory-grown diamond is crystallised carbon in the exact same cubic lattice as a mined diamond, scoring 10 out of 10 on the Mohs hardness scale with an identical 2.417 refractive index and 0.044 dispersion. It is never a simulant like cubic zirconia (American diamond) or moissanite, and it will never cloud or fade over time.',
+  },
+  {
+    question: 'Why are laboratory-grown diamonds 60–85% more affordable in India?',
+    answer:
+      'Growing diamonds above ground via CVD or HPHT eliminates deep-earth excavation costs and multi-layer rough-diamond brokerage margins. You keep the same visual brilliance and IGI 4Cs quality while spending significantly less in INR—for example, a 1.00 ct E–VS1 Ideal-cut solitaire in 18K BIS-hallmarked gold typically costs ₹75,000–₹1,15,000 versus ₹4,50,000–₹7,00,000+ for an equivalent mined stone.',
+  },
+  {
+    question: 'What diamond certifications and gold hallmarks does Dazzle provide?',
+    answer:
+      'Every laboratory-grown diamond above 1.00 carat offered by Dazzle is fully certified by IGI or GIA, complete with verifiable online report numbers (on igi.org or gia.edu) and microscopic girdle laser inscriptions. All 14K (585) and 18K (750) gold jewellery is BIS HUID hallmarked (verifiable in the official BIS Care app) and delivered with hallmarking and jewellery purity certificates, while platinum pieces use genuine Pt 950.',
+  },
+  {
+    question: 'Can I verify my IGI or GIA certificate and written INR quote before paying an advance?',
+    answer:
+      'Yes. Before you pay an advance, Dazzle sends a written specification sheet confirming the IGI or GIA certificate number (standard on all diamonds above 1.00 carat, verifiable live on igi.org or gia.edu), growth method (CVD or HPHT), BIS HUID gold hallmark certification, ring or wrist size, transparent INR price breakdown, and estimated insured delivery date.',
+  },
+  {
+    question: 'What is Dazzle’s return, exchange, and ring resizing policy?',
+    answer:
+      'Eligible unworn standard catalogue pieces qualify for a 7-day post-delivery inspection and return or exchange window when accompanied by the original tax invoice, security tag, box, hallmark certificate, and IGI/GIA certificate (where issued). Most solitaire, cathedral, and half-pavé rings can also be resized within ±2 Indian ring sizes. Bespoke custom commissions are crafted to your signed 3D CAD specification and covered fully against manufacturing defects or discrepancies.',
+  },
+  {
+    question: 'Does Dazzle offer insured delivery across India outside Bhagalpur and Bihar?',
+    answer:
+      'Yes. Eligible orders ship free of extra shipping charge across serviceable metro, Tier-1, and Tier-2 pin codes across India via specialised high-value jewellery couriers in discreet tamper-evident packaging, fully insured up to verified recipient photo ID and OTP/signature handover. Private in-person appointments are also available in Bhagalpur, Bihar.',
+  },
+  {
+    question: 'What is the difference between CVD and HPHT laboratory-grown diamonds?',
+    answer:
+      'Both Chemical Vapor Deposition (CVD) and High Pressure High Temperature (HPHT) grow genuine carbon diamond crystals from a diamond seed. Neither method automatically outperforms the other—Dazzle screens each stone individually for Ideal/Excellent cut proportions, clean crystal transparency (including nitrogen-free Type IIa material), and zero haziness or unwanted tint.',
+  },
+  {
+    question: 'How do I choose the right 4Cs and INR budget for my first piece?',
+    answer:
+      'Start with your wear routine and comfortable INR ceiling. Prioritise Ideal or Excellent Cut first for maximum sparkle, pair D–F colour with platinum or white gold (or E–G with warm 18K yellow/rose gold), and pick eye-clean VS1–VS2 clarity. For an effortless first purchase without ring sizing, start with matched 0.50 ct screw-back studs or a solitaire pendant from ₹18,000.',
+  },
+];
+
+const heroWhatsappMessage =
+  'Hello Dazzle, I would like a shortlist of IGI/GIA certified laboratory-grown diamond jewellery in INR.';
+const heroWhatsappHref = `https://wa.me/${businessContact.directMessageNumber}?text=${encodeURIComponent(heroWhatsappMessage)}`;
+
+const homeTitle = 'Certified Laboratory-Grown Diamond Jewellery India';
+const homeDescription =
+  'Shop laboratory-grown diamond rings, pendants & earrings from ₹18,000. All 1 ct+ diamonds IGI/GIA certified, BIS HUID hallmarked gold with certificates & insured delivery.';
 ---
 <BaseLayout
-  title="Certified Laboratory-Grown Diamond Jewellery in India"
-  description="Dazzle (mydazzle.in) is an independent Indian jewellery house for IGI-certified laboratory-grown diamond rings, neckpieces, earrings, bracelets, and custom designs in BIS-hallmarked gold and platinum."
+  title={homeTitle}
+  description={homeDescription}
   image={heroHighlightImage}
   preloadImage={heroHighlightImage}
   isHomepage={true}
 >
+  <FaqStructuredData items={homepageFaqs} />
+  <CollectionStructuredData
+    name="Dazzle Certified Laboratory-Grown Diamond Jewellery India"
+    description={homeDescription}
+    urlPath="/"
+    products={featured}
+  />
+
   <section class="home-hero">
     <div class="container home-hero-grid">
       <div class="home-hero-copy">
-        <p class="hero-kicker">Dazzle India · IGI Certified &amp; BIS HUID Hallmarked</p>
-        <h1>Fine laboratory-grown diamond jewellery, chosen calmly and honestly.</h1>
+        <p class="hero-kicker">Dazzle India · IGI &amp; GIA Certified (1 ct+) • BIS HUID Hallmarked Gold + Certificates</p>
+        <h1>Certified Laboratory-Grown Diamond Jewellery in India</h1>
         <p>
-          Welcome to <strong>Dazzle (mydazzle.in)</strong>—an independent Indian diamond jewellery house based in Bhagalpur, Bihar, serving families across India. Whether you are looking for an engagement ring, a gold neckpiece, everyday diamond studs, a tennis bracelet, or a custom design, we share real IGI certificate details, BIS-hallmarked gold or platinum purity, and clear Indian Rupee (INR) quotes in writing before you pay.
+          Identical carbon crystal brilliance (Mohs 10 hardness, 2.417 refractive index) at <strong>60–85% lower INR pricing</strong> than comparable mined stones. Based in Bhagalpur, Bihar and serving families across India, <strong>Dazzle (mydazzle.in)</strong> certifies <strong>every diamond above 1.00 carat with IGI or GIA</strong> and crafts all gold jewellery in <strong>BIS HUID hallmarked gold with certificates</strong>—with clear written INR quotes before you pay.
         </p>
         <div class="hero-actions">
-          <a href="/collections/" class="btn">Explore the Catalogue</a>
-          <a href="/tags/" class="btn btn-outline">Browse by Tag</a>
-          <a href="/laboratory-grown-diamond-buying-guide/" class="btn btn-outline">Read Buying Guide</a>
+          <a href="/collections/" class="btn">Shop All {jewelryItems.length} Designs</a>
+          <a href={heroWhatsappHref} class="btn btn-outline" target="_blank" rel="noopener noreferrer">Chat with an Expert</a>
+          <a href="/contact/" class="btn btn-outline">Book Consultation</a>
         </div>
         <dl class="hero-metrics" aria-label="Dazzle India credentials">
           <div>
-            <dt>Honest Origin</dt>
-            <dd>100% Disclosed Laboratory-Grown</dd>
+            <dt>Certification &amp; Hallmark</dt>
+            <dd>IGI / GIA (1 ct+) · BIS HUID Gold + Certs</dd>
           </div>
           <div>
-            <dt>Verified Quality</dt>
-            <dd>IGI Reports &amp; BIS HUID Gold</dd>
+            <dt>Transparent INR Value</dt>
+            <dd>Designs From ₹18,000 · 60–85% Less</dd>
           </div>
           <div>
-            <dt>Direct Desk</dt>
-            <dd>{businessContact.displayPhone} · Insured Pan-India</dd>
+            <dt>Buyer Protection</dt>
+            <dd>7-Day Returns · Free Insured Delivery</dd>
           </div>
         </dl>
       </div>
@@ -103,30 +265,66 @@ const editorialGuides = [
     </div>
   </section>
 
-  <section class="container mt-4">
-    <ComplianceNote />
-    <TagBrowseBar />
-  </section>
-
-  <section class="container trust-grid-section" aria-labelledby="verification-standard-title">
-    <p class="section-kicker">How Dazzle Works</p>
-    <h2 id="verification-standard-title">Clear facts first, zero sales pressure</h2>
+  <section class="container category-showcase-section" aria-labelledby="shop-by-category-title">
+    <p class="section-kicker">Shop by Category · Transparent INR Starting Prices</p>
+    <h2 id="shop-by-category-title">Explore Certified Laboratory-Grown Diamond Collections</h2>
     <p class="section-lead">
-      Buying diamond jewellery should feel reassuring, never rushed. Every piece you shortlist with Dazzle is backed by four straightforward promises before you confirm your order.
+      Compare ready silhouettes in Indian Rupees or commission a custom piece with 3D CAD approval. Every category is crafted in BIS HUID hallmarked 14K/18K gold or Pt 950 platinum.
     </p>
-    <div class="trust-grid">
-      {trustPillars.map((pillar) => (
-        <article>
-          <h3>{pillar.title}</h3>
-          <p>{pillar.text}</p>
-        </article>
+    <div class="category-showcase-grid">
+      {categoryShowcase.map((cat) => (
+        <a class="category-tile" href={cat.href}>
+          <img
+            src={cat.image}
+            alt={`${cat.name} — certified laboratory-grown diamond jewellery`}
+            width="360"
+            height="220"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="category-tile-body">
+            <p class="category-tile-meta">{cat.count} designs · {cat.priceNote}</p>
+            <h3>{cat.name}</h3>
+            <p class="category-tile-caption">{cat.caption}</p>
+          </div>
+        </a>
       ))}
+    </div>
+
+    <div class="quick-discovery-grid">
+      <div class="discovery-box" aria-labelledby="budget-discovery-title">
+        <p class="discovery-kicker">Shop by INR Budget</p>
+        <h3 id="budget-discovery-title">Filter Fine Diamond Jewellery by Price Range</h3>
+        <div class="budget-pill-grid">
+          {budgetRanges.map((range) => (
+            <a href={range.href} class="budget-pill">
+              <strong>{range.label}</strong>
+              <span>{range.sub}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="discovery-box" aria-labelledby="shape-discovery-title">
+        <p class="discovery-kicker">Shop by Diamond Shape</p>
+        <h3 id="shape-discovery-title">Compare Classic &amp; Elongated Diamond Cuts</h3>
+        <div class="shape-pill-grid">
+          {diamondShapes.map((shape) => (
+            <a href={shape.href} class="shape-pill">{shape.label} →</a>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
+  <section class="container">
+    <ComplianceNote />
+    <ShoppingBenefitsBar />
+  </section>
+
   <section class="container featured-section" aria-labelledby="featured-catalogue-title">
-    <p class="section-kicker">Signature Shortlist</p>
-    <h2 id="featured-catalogue-title">Curated laboratory-grown diamond designs in INR</h2>
+    <p class="section-kicker">Popular Certified Picks</p>
+    <h2 id="featured-catalogue-title">Curated Laboratory-Grown Diamond Designs in INR</h2>
     <p class="section-lead">
       Begin with a signature solitaire ring, halo setting, architectural pendant, matched stud pair, or tennis bracelet—then tailor carat weight, colour, clarity, and metal purity during consultation.
     </p>
@@ -157,13 +355,87 @@ const editorialGuides = [
     </div>
   </section>
 
+  <section class="container education-section" aria-labelledby="what-are-laboratory-diamonds-title">
+    <div class="education-intro-card">
+      <div>
+        <p class="section-kicker text-left">Plain-English Gemology</p>
+        <h2 id="what-are-laboratory-diamonds-title">What Are Laboratory-Grown Diamonds?</h2>
+        <p>
+          A <strong>laboratory-grown diamond</strong> is crystallised pure carbon arranged in the exact same cubic crystal lattice as a diamond mined underground. Grown above ground from a microscopic diamond seed via <strong>Chemical Vapor Deposition (CVD)</strong> or <strong>High Pressure High Temperature (HPHT)</strong>, it delivers identical Mohs 10 hardness, 2.417 refractive index, and lifelong fire—never to be confused with simulants such as cubic zirconia or moissanite.
+        </p>
+        <p>
+          Every certified stone is graded on the exact same <strong>4Cs scale (Cut, Colour, Clarity, Carat)</strong> by independent gemological institutes like IGI and laser-inscribed on the microscopic girdle so you can verify authenticity online before your setting is even cast.
+        </p>
+        <div class="education-links">
+          <a href="/laboratory-grown-diamonds/">Read Complete Guide →</a>
+          <a href="/laboratory-grown-vs-natural-diamonds/">Laboratory-Grown vs. Natural →</a>
+          <a href="/igi-certified-laboratory-grown-diamonds/">How to Verify IGI Reports →</a>
+        </div>
+      </div>
+
+      <div class="comparison-wrap" aria-label="Laboratory-grown vs natural mined diamond comparison">
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Laboratory-Grown</th>
+              <th>Natural Mined</th>
+              <th>Simulants (CZ / Moissanite)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparisonRows.map(([prop, labVal, natVal, simVal]) => (
+              <tr>
+                <td><strong>{prop}</strong></td>
+                <td>{labVal}</td>
+                <td>{natVal}</td>
+                <td>{simVal}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="why-choose-block" aria-labelledby="why-choose-laboratory-diamonds-title">
+      <p class="section-kicker">Why Indian Families Switch</p>
+      <h2 id="why-choose-laboratory-diamonds-title">Why Choose Laboratory-Grown Diamonds?</h2>
+      <div class="trust-grid">
+        {whyChooseBenefits.map((benefit) => (
+          <article>
+            <p class="benefit-kicker">{benefit.kicker}</p>
+            <h3>{benefit.title}</h3>
+            <p>{benefit.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container trust-grid-section" aria-labelledby="verification-standard-title">
+    <p class="section-kicker">How Dazzle Works</p>
+    <h2 id="verification-standard-title">Clear Facts First, Zero Sales Pressure</h2>
+    <p class="section-lead">
+      Buying diamond jewellery should feel reassuring, never rushed. Every piece you shortlist with Dazzle is backed by four straightforward promises before you confirm your order.
+    </p>
+    <div class="trust-grid">
+      {trustPillars.map((pillar) => (
+        <article>
+          <h3>{pillar.title}</h3>
+          <p>{pillar.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
   <section class="container">
     <ConsultationPath />
+    <TagBrowseBar />
   </section>
 
   <section class="container guides-section" aria-labelledby="editorial-guides-title">
     <p class="section-kicker">Gemological Authority</p>
-    <h2 id="editorial-guides-title">Research before you shortlist</h2>
+    <h2 id="editorial-guides-title">Research Before You Shortlist</h2>
     <p class="section-lead">
       Our editorial desk publishes independent, plain-language references tailored to Indian fine-jewellery buyers—covering grading reports, hallmark verification, metal longevity, and local consultation.
     </p>
@@ -181,6 +453,22 @@ const editorialGuides = [
     </div>
   </section>
 
+  <section class="container home-faq-section" aria-labelledby="home-faq-title">
+    <p class="section-kicker">Common Buyer Questions</p>
+    <h2 id="home-faq-title">Laboratory-Grown Diamond FAQs for Indian Buyers</h2>
+    <p class="section-lead">
+      Straightforward answers on authenticity, IGI certification, BIS HUID hallmarking, INR pricing, returns, and insured pan-India delivery.
+    </p>
+    <div class="faq-accordion-list">
+      {homepageFaqs.map((faq, idx) => (
+        <details class="faq-accordion" open={idx < 2}>
+          <summary>{faq.question}</summary>
+          <p>{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
   <section class="container"><ProductTreeNav /></section>
   <section class="container">
     <LeadCapturePanel title="Commission a bespoke ring, solitaire pendant, earring pair, or bridal suite" />
@@ -189,12 +477,13 @@ const editorialGuides = [
 
 <style>
   .home-hero { background: radial-gradient(circle at 20% 20%, rgba(176,160,140,.22), transparent 34%), linear-gradient(135deg, #221f1f 0%, #3a3431 54%, #fffaf4 54%, #f7efe5 100%); color: #fff; overflow: hidden; }
-  .home-hero-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 2rem; align-items: center; min-height: 620px; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .home-hero-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 2rem; align-items: center; min-height: 600px; padding-top: 3.25rem; padding-bottom: 3.25rem; }
   .home-hero-copy { max-width: 780px; }
   .hero-kicker, .section-kicker { margin: 0 0 .5rem; color: #e6d2b5; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
   .section-kicker { color: #8c7356; text-align: center; }
-  .home-hero h1 { margin: 0 0 1.1rem; color: #fff; font-size: clamp(2.35rem, 5.4vw, 4.4rem); line-height: 1.04; }
-  .home-hero-copy > p:not(.hero-kicker) { max-width: 680px; color: rgba(255,255,255,.9); font-size: 1.08rem; line-height: 1.75; margin: 0 0 1.5rem; }
+  .section-kicker.text-left { text-align: left; }
+  .home-hero h1 { margin: 0 0 1.1rem; color: #fff; font-size: clamp(2.25rem, 5.2vw, 4.15rem); line-height: 1.05; }
+  .home-hero-copy > p:not(.hero-kicker) { max-width: 680px; color: rgba(255,255,255,.92); font-size: 1.06rem; line-height: 1.75; margin: 0 0 1.5rem; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.65rem; }
   .home-hero .btn-outline { color: #fff; border-color: rgba(255,255,255,.55); }
   .home-hero .btn-outline:hover { background: #fff; color: #221f1f; border-color: #fff; }
@@ -207,12 +496,52 @@ const editorialGuides = [
   .mini-product-card img { width: 88px; height: 76px; object-fit: cover; border-radius: 12px; grid-row: span 2; }
   .mini-product-name { font-weight: 700; line-height: 1.3; color: #2b2624; }
   .mini-product-price { color: #7c664c; font-size: .9rem; }
-  .trust-grid-section, .featured-section, .guides-section { text-align: center; }
-  .section-lead { max-width: 760px; margin: .45rem auto 1.5rem; color: #5e534a; font-size: 1.04rem; line-height: 1.72; }
+
+  .category-showcase-section, .trust-grid-section, .featured-section, .guides-section, .home-faq-section { text-align: center; }
+  .section-lead { max-width: 780px; margin: .45rem auto 1.5rem; color: #5e534a; font-size: 1.04rem; line-height: 1.72; }
+
+  .category-showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 1.1rem; margin-top: 1.25rem; text-align: left; }
+  .category-tile { display: flex; flex-direction: column; overflow: hidden; background: #fff; border-radius: 18px; border: 1px solid rgba(176,160,140,.22); box-shadow: 0 8px 24px rgba(0,0,0,.05); color: inherit; text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+  .category-tile:hover { transform: translateY(-3px); border-color: #8c7356; text-decoration: none; }
+  .category-tile img { width: 100%; height: 190px; object-fit: cover; }
+  .category-tile-body { padding: 1.05rem; display: flex; flex-direction: column; flex: 1; }
+  .category-tile-meta { margin: 0 0 .35rem; color: #8c7356; font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .category-tile-body h3 { margin: 0 0 .4rem; color: #3b332e; font-size: 1.12rem; }
+  .category-tile-caption { margin: 0; color: #5e534a; font-size: .9rem; line-height: 1.55; }
+
+  .quick-discovery-grid { display: grid; grid-template-columns: 1fr; gap: 1.15rem; margin-top: 1.5rem; text-align: left; }
+  .discovery-box { background: #fff; border: 1px solid rgba(176,160,140,.24); border-radius: 20px; padding: 1.35rem; box-shadow: 0 6px 20px rgba(0,0,0,.04); }
+  .discovery-kicker { margin: 0 0 .25rem; color: #8c7356; font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .discovery-box h3 { margin: 0 0 1rem; color: #3b332e; font-size: 1.2rem; }
+  .budget-pill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: .7rem; }
+  .budget-pill { display: flex; flex-direction: column; gap: .2rem; padding: .85rem .95rem; border-radius: 14px; background: #fffaf4; border: 1px solid rgba(176,160,140,.3); color: #3b332e; text-decoration: none; transition: background .2s ease, border-color .2s ease; }
+  .budget-pill:hover { background: #2b2624; border-color: #2b2624; color: #f4dfbd; text-decoration: none; }
+  .budget-pill strong { font-size: .95rem; }
+  .budget-pill span { font-size: .82rem; color: #665b52; line-height: 1.4; }
+  .budget-pill:hover span { color: rgba(255,250,244,.82); }
+  .shape-pill-grid { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .shape-pill { display: inline-flex; align-items: center; padding: .55rem .9rem; border-radius: 999px; background: #fffaf4; border: 1px solid rgba(140,115,86,.34); color: #3b332e; font-size: .88rem; font-weight: 700; text-decoration: none; transition: background .2s ease, color .2s ease; }
+  .shape-pill:hover { background: #2b2624; border-color: #2b2624; color: #f4dfbd; text-decoration: none; }
+
+  .education-section { display: grid; gap: 2rem; }
+  .education-intro-card { display: grid; gap: 1.5rem; padding: clamp(1.4rem, 3.5vw, 2.35rem); background: #fff; border: 1px solid rgba(176,160,140,.26); border-radius: 24px; box-shadow: 0 8px 26px rgba(0,0,0,.04); }
+  .education-intro-card h2 { margin: 0 0 .8rem; color: #3b332e; font-size: clamp(1.6rem, 3.4vw, 2.25rem); }
+  .education-intro-card p { margin: 0 0 .9rem; color: #4d453f; line-height: 1.78; font-size: 1rem; }
+  .education-links { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; margin-top: 1rem; }
+  .education-links a { color: #7c664c; font-weight: 800; font-size: .93rem; }
+  .comparison-wrap { overflow-x: auto; }
+  .comparison-wrap table { width: 100%; border-collapse: collapse; font-size: .9rem; background: #fffaf4; border-radius: 14px; overflow: hidden; }
+  .comparison-wrap th, .comparison-wrap td { padding: .72rem .8rem; border: 1px solid rgba(176,160,140,.25); text-align: left; vertical-align: top; color: #4a433d; line-height: 1.5; }
+  .comparison-wrap th { background: #2b2624; color: #f4dfbd; font-weight: 800; }
+
+  .why-choose-block { text-align: center; }
+  .why-choose-block h2 { color: #3b332e; margin-bottom: .35rem; }
+  .benefit-kicker { margin: 0 0 .35rem !important; color: #8c7356 !important; font-size: .74rem !important; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+
   .trust-grid, .featured-grid, .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px,1fr)); gap: 1.15rem; margin-top: 1.25rem; text-align: left; }
   .trust-grid article { background: #fff; border-radius: 18px; padding: 1.4rem; border: 1px solid rgba(176,160,140,.24); box-shadow: 0 8px 24px rgba(0,0,0,.04); }
-  .trust-grid h3 { color: #3b332e; font-size: 1.15rem; }
-  .trust-grid p { color: #5e534a; margin: 0; line-height: 1.7; font-size: .97rem; }
+  .trust-grid h3 { color: #3b332e; font-size: 1.12rem; }
+  .trust-grid p { color: #5e534a; margin: 0; line-height: 1.7; font-size: .96rem; }
   .featured-card { overflow: hidden; background: #fff; border-radius: 16px; border: 1px solid rgba(176,160,140,.18); box-shadow: 0 8px 24px rgba(0,0,0,.06); transition: transform .2s ease; }
   .featured-card:hover { transform: translateY(-3px); }
   .featured-card a { display: grid; color: inherit; text-decoration: none; height: 100%; }
@@ -229,5 +558,19 @@ const editorialGuides = [
   .guide-card h3 { margin: 0 0 .55rem; color: #3b332e; font-size: 1.18rem; line-height: 1.3; }
   .guide-summary { margin: 0 0 1rem; color: #5e534a; line-height: 1.65; font-size: .95rem; flex: 1; }
   .guide-link { color: #7c664c; font-weight: 700; font-size: .92rem; }
-  @media (min-width: 900px) { .home-hero-grid { grid-template-columns: minmax(0,1.12fr) minmax(340px,.78fr); } }
+
+  .faq-accordion-list { display: grid; gap: .8rem; max-width: 920px; margin: 1.25rem auto 0; text-align: left; }
+  .faq-accordion { background: #fff; border: 1px solid rgba(176,160,140,.28); border-radius: 16px; padding: 1.05rem 1.25rem; box-shadow: 0 4px 14px rgba(0,0,0,.03); }
+  .faq-accordion[open] { background: #fffaf4; border-color: #8c7356; }
+  .faq-accordion summary { cursor: pointer; font-weight: 800; color: #3b332e; font-size: 1.04rem; line-height: 1.45; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .faq-accordion summary::-webkit-details-marker { display: none; }
+  .faq-accordion summary::after { content: '+'; color: #8c7356; font-size: 1.35rem; font-weight: 700; flex-shrink: 0; }
+  .faq-accordion[open] summary::after { content: '−'; }
+  .faq-accordion p { margin: .8rem 0 0; color: #4f463f; line-height: 1.75; font-size: .97rem; }
+
+  @media (min-width: 900px) {
+    .home-hero-grid { grid-template-columns: minmax(0,1.12fr) minmax(340px,.78fr); }
+    .quick-discovery-grid { grid-template-columns: 1.15fr .85fr; }
+    .education-intro-card { grid-template-columns: 1fr 1.05fr; align-items: start; }
+  }
 </style>

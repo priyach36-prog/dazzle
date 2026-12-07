@@ -1,0 +1,176 @@
+---
+// src/components/ShoppingBenefitsBar.astro
+interface Props {
+  title?: string;
+  kicker?: string;
+  compact?: boolean;
+}
+
+const {
+  title = 'Every Dazzle Piece Comes With Clear Written Protections',
+  kicker = 'Our Promise · Verified Standards',
+  compact = false,
+} = Astro.props;
+
+const benefits = [
+  {
+    icon: '◈',
+    title: 'IGI & GIA Certified (Above 1 ct)',
+    detail: 'All diamonds above 1.00 carat are fully certified by IGI or GIA with online-verifiable report numbers.',
+    href: '/certification-policy/',
+    cta: 'Certification policy',
+  },
+  {
+    icon: '❖',
+    title: 'BIS HUID Gold + Certificates',
+    detail: 'All 14K/18K gold jewellery is BIS HUID hallmarked (BIS Care app) and supplied with purity certificates.',
+    href: '/certification-policy/',
+    cta: 'Hallmarking details',
+  },
+  {
+    icon: '✦',
+    title: '60–85% Smarter INR Value',
+    detail: 'Identical Mohs 10 brilliance & fire without deep-earth mining markups or fake MRP sales.',
+    href: '/laboratory-grown-vs-natural-diamonds/',
+    cta: 'Compare INR pricing',
+  },
+  {
+    icon: '◆',
+    title: 'Free Insured Pan-India Delivery',
+    detail: 'Zero extra shipping fee in discreet tamper-evident packaging with recipient ID handover.',
+    href: '/shipping-policy/',
+    cta: 'Shipping policy',
+  },
+  {
+    icon: '↺',
+    title: '7-Day Returns & ±2 Resizing',
+    detail: '7-day inspection window on eligible standard designs plus prong-safe ring resizing.',
+    href: '/return-exchange-policy/',
+    cta: 'Return & resizing terms',
+  },
+  {
+    icon: '◇',
+    title: 'Bhagalpur Desk & Video Consult',
+    detail: 'Review written INR quotes, stone videos, and CAD renders before paying any advance.',
+    href: '/laboratory-grown-diamond-consultation/',
+    cta: 'Book consultation',
+  },
+];
+---
+<section
+  class={`shopping-benefits ${compact ? 'shopping-benefits-compact' : ''}`}
+  aria-labelledby="shopping-benefits-title"
+>
+  <div class="benefits-header">
+    <p class="benefits-kicker">{kicker}</p>
+    <h2 id="shopping-benefits-title">{title}</h2>
+  </div>
+
+  <div class="benefits-grid">
+    {benefits.map((item) => (
+      <a class="benefit-card" href={item.href}>
+        <span class="benefit-icon" aria-hidden="true">{item.icon}</span>
+        <h3>{item.title}</h3>
+        <p>{item.detail}</p>
+        <span class="benefit-link">{item.cta} →</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .shopping-benefits {
+    margin: 2.5rem 0;
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    border-radius: 24px;
+    background: #fffaf4;
+    border: 1px solid rgba(176, 160, 140, 0.28);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  }
+
+  .shopping-benefits-compact {
+    margin: 2rem 0;
+    padding: clamp(1.25rem, 3vw, 1.85rem);
+  }
+
+  .benefits-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .benefits-kicker {
+    margin: 0 0 0.35rem;
+    color: #8c7356;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .benefits-header h2 {
+    margin: 0;
+    color: #3b332e;
+    font-size: clamp(1.45rem, 3vw, 2.1rem);
+    line-height: 1.2;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .benefit-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid rgba(176, 160, 140, 0.22);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-2px);
+    border-color: #8c7356;
+    box-shadow: 0 10px 24px rgba(43, 38, 36, 0.08);
+    text-decoration: none;
+  }
+
+  .benefit-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    margin-bottom: 0.75rem;
+    border-radius: 999px;
+    background: #2b2624;
+    color: #f4dfbd;
+    font-size: 1rem;
+  }
+
+  .benefit-card h3 {
+    margin: 0 0 0.45rem;
+    color: #3b332e;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .benefit-card p {
+    margin: 0 0 0.85rem;
+    color: #5e534a;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .benefit-link {
+    color: #7c664c;
+    font-size: 0.86rem;
+    font-weight: 800;
+  }
+</style>

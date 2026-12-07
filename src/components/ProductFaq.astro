@@ -18,19 +18,19 @@ interface Props {
 
 const { product } = Astro.props;
 const isCustomProduct = product.category === 'custom';
-const certification = product.details?.certification || 'independent IGI laboratory-grown diamond grading documentation';
-const material = product.material || '14K/18K BIS-hallmarked gold or Pt 950 platinum';
+const certification = product.details?.certification || 'independent IGI or GIA grading documentation (standard on all diamonds above 1.00 carat)';
+const material = product.material || '14K/18K BIS HUID hallmarked gold with purity certificates or Pt 950 platinum';
 const leadTime = product.leadTime || '7–21 days after written specification approval';
 
 const faqs = [
   {
-    question: `How is the laboratory-grown diamond in the ${product.name} certified?`,
-    answer: `Every eligible solitaire and centre stone is accompanied by ${certification}. Before you confirm payment, Dazzle shares the exact report details—carat weight, cut, colour, clarity, growth method (CVD or HPHT), and girdle laser inscription where applicable—so you can independently verify the certificate online.`,
+    question: `How are the diamond and gold in the ${product.name} certified?`,
+    answer: `All Dazzle laboratory-grown diamonds above 1.00 carat come fully certified by IGI or GIA (for this piece: ${certification}), and all gold jewellery is BIS HUID hallmarked and supplied with hallmarking and purity certificates. Before you confirm payment, we share verifiable report details—carat weight, cut, colour, clarity, CVD/HPHT growth method, and girdle inscription where applicable—so you can check everything online.`,
   },
   {
     question: `Can I customise the metal purity or stone specifications for this design?`,
     answer: isCustomProduct
-      ? 'Yes. Bespoke commissions are engineered around your brief—including stone shape, carat weight, 14K/18K yellow, rose, or white gold (BIS HUID hallmarked) or Pt 950 platinum, and finger or wrist sizing—with written approval before casting begins.'
+      ? 'Yes. Bespoke commissions are engineered around your brief—including stone shape, carat weight (with full IGI or GIA certification on all stones above 1.00 carat), BIS HUID hallmarked 14K/18K gold with certificates or Pt 950 platinum, and finger or wrist sizing—with written approval before casting begins.'
       : `Yes. This piece is specified in ${material}, and during private consultation we can tailor metal tone, carat weight, or colour/clarity grades to fit your INR budget and wearability preferences.`,
   },
   {
@@ -41,7 +41,7 @@ const faqs = [
     question: 'What return, exchange, or resizing protections apply?',
     answer: isCustomProduct
       ? 'Bespoke and custom-engraved commissions are crafted to your approved specifications and are non-returnable once stone sourcing or casting starts. Eligible ring styles can be reviewed for post-delivery resizing as detailed in our Return and Exchange Policy.'
-      : 'Unworn, unaltered standard catalogue pieces accompanied by the original invoice, intact tag, and IGI grading report qualify for our 7-day inspection and return/exchange window. Review full terms on our Return and Exchange Policy page.',
+      : 'Unworn, unaltered standard catalogue pieces accompanied by the original invoice, intact tag, hallmark certificate, and IGI/GIA grading report (where issued) qualify for our 7-day inspection and return/exchange window. Review full terms on our Return and Exchange Policy page.',
   },
 ];
 

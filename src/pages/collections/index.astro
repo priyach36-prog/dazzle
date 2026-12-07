@@ -5,17 +5,57 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CollectionStructuredData from '../../components/CollectionStructuredData.astro';
 import CollectionGrid from '../../components/CollectionGrid.astro';
+import FaqStructuredData from '../../components/FaqStructuredData.astro';
 import FilterSidebar from '../../components/FilterSidebar.astro';
+import ShoppingBenefitsBar from '../../components/ShoppingBenefitsBar.astro';
 import { jewelryItems } from '../../data/jewelry.js';
 import { tagGroups, getProductsByTag } from '../../data/tagTaxonomy.js';
 
-const collections = [
-  { name: 'Rings', image: '/images/collection-rings.png', link: '/collections/rings/' },
-  { name: 'Neckpieces & Pendants', image: '/images/collection-necklaces.png', link: '/collections/necklaces/' },
-  { name: 'Earrings', image: '/images/collection-earrings.png', link: '/collections/earrings/' },
-  { name: 'Bracelets', image: '/images/collection-bracelets.png', link: '/collections/bracelets/' },
-  { name: 'Custom Designs', image: '/images/collection-custom.webp', link: '/collections/custom/' },
+const formatInr = (value) => `₹${Number(value).toLocaleString('en-IN')}`;
+
+const getBudgetBucket = (item) => {
+  const value = Number(item.priceValue);
+  if (!Number.isFinite(value) || value <= 0) return 'custom-quote';
+  if (value < 50000) return 'under-50k';
+  if (value <= 100000) return '50k-100k';
+  if (value <= 200000) return '100k-200k';
+  return 'above-200k';
+};
+
+const budgetDefinitions = [
+  { value: 'under-50k', label: 'Under ₹50,000' },
+  { value: '50k-100k', label: '₹50,000 – ₹1,00,000' },
+  { value: '100k-200k', label: '₹1,00,000 – ₹2,00,000' },
+  { value: 'above-200k', label: 'Above ₹2,00,000' },
+  { value: 'custom-quote', label: 'Custom INR Quote' },
 ];
+
+const budgets = budgetDefinitions
+  .map((def) => ({
+    ...def,
+    count: jewelryItems.filter((item) => getBudgetBucket(item) === def.value).length,
+  }))
+  .filter((b) => b.count > 0);
+
+const categoryBase = [
+  { key: 'rings', name: 'Rings', image: '/images/collection-rings.png', link: '/collections/rings/' },
+  { key: 'necklaces', name: 'Neckpieces & Pendants', image: '/images/collection-necklaces.png', link: '/collections/necklaces/' },
+  { key: 'earrings', name: 'Earrings', image: '/images/collection-earrings.png', link: '/collections/earrings/' },
+  { key: 'bracelets', name: 'Bracelets', image: '/images/collection-bracelets.png', link: '/collections/bracelets/' },
+  { key: 'custom', name: 'Custom Designs', image: '/images/collection-custom.webp', link: '/collections/custom/' },
+];
+
+const collections = categoryBase.map((cat) => {
+  const items = jewelryItems.filter((item) => item.category === cat.key);
+  const priced = items.map((item) => item.priceValue).filter((v) => Number.isFinite(v) && v > 0);
+  const minPrice = priced.length ? Math.min(...priced) : null;
+  return {
+    name: cat.name,
+    image: cat.image,
+    link: cat.link,
+    subtitle: minPrice ? `${items.length} designs · From ${formatInr(minPrice)}` : `${items.length} bespoke concepts`,
+  };
+});
 
 const formatLabel = (value) => value.replace(/-/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
 const buildOptions = (key, formatter = formatLabel) =>
@@ -44,23 +84,44 @@ const breadcrumbs = [
   { name: 'Collections', path: '/collections/' },
 ];
 
-const pageDescription = `Explore ${jewelryItems.length} IGI-certified laboratory-grown diamond rings, neckpieces, earrings, bracelets, and custom designs. Filter easily by gold, platinum, diamond shape, style, and occasion.`;
+const pricedItems = jewelryItems.map((i) => i.priceValue).filter((v) => Number.isFinite(v) && v > 0);
+const lowestInr = pricedItems.length ? formatInr(Math.min(...pricedItems)) : '₹18,000';
+
+const pageDescription = `Shop ${jewelryItems.length} laboratory-grown diamond designs from ${lowestInr}. All 1 ct+ diamonds IGI/GIA certified, BIS HUID hallmarked gold with certificates & insured India delivery.`;
+
+const catalogueFaqs = [
+  {
+    question: 'What is the starting INR price for Dazzle laboratory-grown diamond jewellery?',
+    answer: `Everyday laboratory-grown diamond pendants, matched studs, and nose pins start from ${lowestInr} in BIS HUID hallmarked gold (with certificates) or 925 sterling silver, while solitaire engagement rings start from ₹48,000 and articulated tennis bracelets from ₹1,10,000—typically 60–85% lower than comparable mined diamond jewellery.`,
+  },
+  {
+    question: 'Which diamonds come with IGI or GIA certificates, and is gold hallmarked?',
+    answer:
+      'Every laboratory-grown diamond above 1.00 carat is fully certified by IGI or GIA with verifiable online report numbers, and all 14K/18K gold jewellery is BIS HUID hallmarked and supplied with hallmarking and purity certificates alongside your GST tax invoice.',
+  },
+  {
+    question: 'How do returns, ring resizing, and pan-India insured delivery work?',
+    answer:
+      'Eligible standard catalogue designs ship free of extra shipping charge via insured precious-cargo courier across India and qualify for a 7-day post-delivery inspection and return/exchange window, plus ±2 Indian ring size resizing on eligible ring styles.',
+  },
+];
 ---
-<BaseLayout title="Laboratory-Grown Diamond Jewellery Collections" description={pageDescription}>
+<BaseLayout title="Certified Laboratory-Grown Diamond Jewellery" description={pageDescription}>
   <CollectionStructuredData
-    name="Dazzle Laboratory-Grown Diamond Jewellery Collections"
+    name="Dazzle Certified Laboratory-Grown Diamond Jewellery Collections"
     description={pageDescription}
     products={jewelryItems}
   />
+  <FaqStructuredData items={catalogueFaqs} />
 
   <section class="container mt-2 mb-4 collections-page">
     <Breadcrumbs items={breadcrumbs} />
 
     <div class="collections-heading">
-      <p class="collections-kicker">Dazzle India · Complete Catalogue</p>
+      <p class="collections-kicker">Dazzle India · Complete Catalogue · From {lowestInr}</p>
       <h1>Certified Laboratory-Grown Diamond Jewellery</h1>
       <p>
-        Browse all {jewelryItems.length} designs in Indian Rupees (INR). Pick any combination of tags below—such as <strong>Gold + Bracelets</strong>, <strong>Yellow Gold + Neckpieces</strong>, or <strong>Platinum + Solitaire</strong>—to narrow down your favourites in seconds.
+        Browse all {jewelryItems.length} designs in Indian Rupees (INR). All diamonds above 1.00 carat are fully certified by <strong>IGI or GIA</strong>, and all gold jewellery is <strong>BIS HUID hallmarked with certificates</strong>—backed by 7-day inspection returns on standard designs and free insured pan-India delivery.
       </p>
     </div>
 
@@ -93,7 +154,7 @@ const pageDescription = `Explore ${jewelryItems.length} IGI-certified laboratory
     <div class="browse-section" id="browse-all-pieces">
       <div class="browse-heading">
         <p class="collections-kicker">All Designs</p>
-        <h2>Refine by Category, Metal, Style &amp; Tags</h2>
+        <h2>Refine by INR Budget, Category, Metal, Style &amp; Tags</h2>
         <p id="collectionResultCount">Showing {jewelryItems.length} pieces</p>
       </div>
 
@@ -103,13 +164,14 @@ const pageDescription = `Explore ${jewelryItems.length} IGI-certified laboratory
       </div>
 
       <div class="browse-layout">
-        <FilterSidebar categories={categories} materials={materials} styles={styles} />
+        <FilterSidebar categories={categories} materials={materials} styles={styles} budgets={budgets} />
 
         <div class="product-results" id="collectionProductGrid">
           {jewelryItems.map((item) => (
             <article
               class="collection-product-card"
               data-product-card
+              data-budget={getBudgetBucket(item)}
               data-category={item.category}
               data-category-label={formatLabel(item.category)}
               data-material={item.material}
@@ -150,6 +212,21 @@ const pageDescription = `Explore ${jewelryItems.length} IGI-certified laboratory
         </div>
       </div>
     </div>
+
+    <ShoppingBenefitsBar compact={true} />
+
+    <section class="catalogue-faq-section" aria-labelledby="catalogue-faq-title">
+      <p class="collections-kicker text-center">Catalogue Questions</p>
+      <h2 id="catalogue-faq-title" class="text-center">Frequently Asked Questions</h2>
+      <div class="faq-accordion-list">
+        {catalogueFaqs.map((faq, idx) => (
+          <details class="faq-accordion" open={idx === 0}>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
   </section>
 </BaseLayout>
 
@@ -165,8 +242,28 @@ const pageDescription = `Explore ${jewelryItems.length} IGI-certified laboratory
     const activeFilterRow = document.getElementById('activeFilterRow');
     const activeFilterChips = document.getElementById('activeFilterChips');
 
-    const filterTypes = ['category', 'material', 'style'];
+    const filterTypes = ['budget', 'category', 'material', 'style'];
     const selectedTags = new Set();
+
+    const params = new URLSearchParams(window.location.search);
+    const paramBudget = params.get('budget');
+    const paramCategory = params.get('category');
+    const paramTag = params.get('tag');
+
+    if (paramBudget) {
+      filterInputs
+        .filter((input) => input.dataset.collectionFilter === 'budget' && input.value === paramBudget)
+        .forEach((input) => { input.checked = true; });
+    }
+    if (paramCategory) {
+      filterInputs
+        .filter((input) => input.dataset.collectionFilter === 'category' && input.value === paramCategory)
+        .forEach((input) => { input.checked = true; });
+    }
+    if (paramTag) {
+      const matchedTag = tagButtons.find((btn) => btn.dataset.tagToggle === paramTag);
+      if (matchedTag) selectedTags.add(paramTag);
+    }
 
     const getCheckedValues = (type) =>
       new Set(
@@ -285,7 +382,12 @@ const pageDescription = `Explore ${jewelryItems.length} IGI-certified laboratory
     clearButton?.addEventListener('click', clearFilters);
     emptyClearButton?.addEventListener('click', clearFilters);
 
+    syncTagButtonStates();
     applyFilters();
+
+    if (paramBudget || paramCategory || paramTag) {
+      document.getElementById('browse-all-pieces')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
 </script>
 
@@ -373,6 +475,17 @@ const pageDescription = `Explore ${jewelryItems.length} IGI-certified laboratory
   .empty-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center; }
   .empty-actions .btn { border: 0; cursor: pointer; }
   .empty-link { color: #7c664c; font-weight: 700; }
+
+  .catalogue-faq-section { margin-top: 2.5rem; }
+  .catalogue-faq-section h2 { color: #3b332e; margin-bottom: 1.25rem; }
+  .faq-accordion-list { display: grid; gap: 0.75rem; max-width: 900px; margin: 0 auto; }
+  .faq-accordion { background: #fff; border: 1px solid rgba(176, 160, 140, 0.28); border-radius: 16px; padding: 1.05rem 1.25rem; }
+  .faq-accordion[open] { background: #fffaf4; border-color: #8c7356; }
+  .faq-accordion summary { cursor: pointer; font-weight: 800; color: #3b332e; font-size: 1.03rem; line-height: 1.45; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .faq-accordion summary::-webkit-details-marker { display: none; }
+  .faq-accordion summary::after { content: '+'; color: #8c7356; font-size: 1.35rem; font-weight: 700; flex-shrink: 0; }
+  .faq-accordion[open] summary::after { content: '−'; }
+  .faq-accordion p { margin: 0.75rem 0 0; color: #4f463f; line-height: 1.72; }
 
   @media (min-width: 900px) {
     .browse-layout { grid-template-columns: minmax(220px, 270px) 1fr; }

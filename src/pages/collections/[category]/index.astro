@@ -4,7 +4,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import CollectionStructuredData from '../../../components/CollectionStructuredData.astro';
 import DiamondTaxonomyNav from '../../../components/DiamondTaxonomyNav.astro';
+import FaqStructuredData from '../../../components/FaqStructuredData.astro';
 import ProductContactActions from '../../../components/ProductContactActions.astro';
+import ShoppingBenefitsBar from '../../../components/ShoppingBenefitsBar.astro';
 import TagChips from '../../../components/TagChips.astro';
 import TrustLedger from '../../../components/TrustLedger.astro';
 import { jewelryItems } from '../../../data/jewelry.js';
@@ -24,7 +26,39 @@ export async function getStaticPaths() {
 const { category, products } = Astro.props;
 const content = getCategoryContent(category);
 const formatLabel = (value) => value.replace(/-/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
+const formatInr = (value) => `₹${Number(value).toLocaleString('en-IN')}`;
 const categoryTags = Array.from(new Set(products.flatMap((p) => p.tags || []))).slice(0, 14);
+
+const pricedValues = products.map((p) => Number(p.priceValue)).filter((v) => Number.isFinite(v) && v > 0);
+const minPrice = pricedValues.length ? Math.min(...pricedValues) : null;
+const maxPrice = pricedValues.length ? Math.max(...pricedValues) : null;
+const priceRangeLabel =
+  minPrice && maxPrice
+    ? minPrice === maxPrice
+      ? formatInr(minPrice)
+      : `${formatInr(minPrice)} – ${formatInr(maxPrice)}`
+    : 'Custom INR Quotation';
+
+const getBudgetBucket = (item) => {
+  const value = Number(item.priceValue);
+  if (!Number.isFinite(value) || value <= 0) return 'custom-quote';
+  if (value < 50000) return 'under-50k';
+  if (value <= 100000) return '50k-100k';
+  if (value <= 200000) return '100k-200k';
+  return 'above-200k';
+};
+
+const quickBudgetFilters = [
+  { value: 'under-50k', label: 'Under ₹50,000' },
+  { value: '50k-100k', label: '₹50,000 – ₹1,00,000' },
+  { value: '100k-200k', label: '₹1,00,000 – ₹2,00,000' },
+  { value: 'above-200k', label: 'Above ₹2,00,000' },
+]
+  .map((f) => ({
+    ...f,
+    count: products.filter((p) => getBudgetBucket(p) === f.value).length,
+  }))
+  .filter((f) => f.count > 0);
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
@@ -33,18 +67,26 @@ const breadcrumbs = [
 ];
 
 const featuredProduct = products[0];
+const categoryFaqs = content.faqs || [];
 ---
 
 <BaseLayout title={content.title} description={content.description}>
   <CollectionStructuredData name={content.title} description={content.description} products={products} />
+  {categoryFaqs.length > 0 && <FaqStructuredData items={categoryFaqs} />}
 
   <div class="container category-page">
     <Breadcrumbs items={breadcrumbs} />
 
     <section class="category-hero">
-      <p class="category-kicker">Dazzle India Collection</p>
+      <p class="category-kicker">Dazzle India Collection · {products.length} Designs · {priceRangeLabel}</p>
       <h1>{content.h1}</h1>
       <p>{content.intro}</p>
+      <div class="category-trust-pills" aria-label="Collection buyer assurances">
+        <a href="/certification-policy/">IGI &amp; GIA Certified (1 ct+)</a>
+        <a href="/certification-policy/">BIS HUID Gold + Certificates</a>
+        <a href="/shipping-policy/">Free Insured Pan-India Delivery</a>
+        <a href="/return-exchange-policy/">7-Day Returns</a>
+      </div>
       <div class="category-actions">
         <a href="#category-products" class="btn">View {products.length} Designs</a>
         <a href="/laboratory-grown-diamond-consultation/" class="btn btn-outline">Start Private Consultation</a>
@@ -52,6 +94,52 @@ const featuredProduct = products[0];
     </section>
 
     <TagChips tags={categoryTags} heading={`Browse ${formatLabel(category)} by Tag`} />
+
+    <section id="category-products" class="category-products" aria-labelledby="category-products-title">
+      <div class="section-heading">
+        <p class="category-kicker">{products.length} Certified Designs · {priceRangeLabel}</p>
+        <h2 id="category-products-title">Explore {formatLabel(category)}</h2>
+      </div>
+
+      {quickBudgetFilters.length > 1 && (
+        <div class="category-budget-bar" role="group" aria-label="Filter by INR price range">
+          <button type="button" class="budget-filter-btn is-active" data-cat-budget="all" aria-pressed="true">
+            All ({products.length})
+          </button>
+          {quickBudgetFilters.map((filter) => (
+            <button type="button" class="budget-filter-btn" data-cat-budget={filter.value} aria-pressed="false">
+              {filter.label} ({filter.count})
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div class="product-grid" id="categoryProductGrid">
+        {products.map((item) => (
+          <article class="product-card" data-cat-card data-budget={getBudgetBucket(item)}>
+            <a href={`/collections/${item.category}/${item.id}/`}>
+              <Image
+                src={item.mainImage}
+                alt={item.name}
+                width={760}
+                height={600}
+                format="webp"
+                loading="lazy"
+                decoding="async"
+                class="product-card-image"
+              />
+              <div class="product-card-copy">
+                <p>{item.diamondOrigin || item.stoneType || 'Laboratory-grown diamond'} · {item.material}</p>
+                <h3>{item.name}</h3>
+                <span>{item.price}</span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <ShoppingBenefitsBar compact={true} />
 
     <section class="category-guidance" aria-labelledby="category-guidance-title">
       <div>
@@ -67,36 +155,20 @@ const featuredProduct = products[0];
       {content.guideLinks.map((link) => <a href={link.href}>{link.label}</a>)}
     </section>
 
-    <section id="category-products" class="category-products" aria-labelledby="category-products-title">
-      <div class="section-heading">
-        <p class="category-kicker">{products.length} Certified Designs in INR</p>
-        <h2 id="category-products-title">Explore {formatLabel(category)}</h2>
-      </div>
-
-      <div class="product-grid">
-        {products.map((item) => (
-          <article class="product-card">
-            <a href={`/collections/${item.category}/${item.id}/`}>
-              <Image
-                src={item.mainImage}
-                alt={item.name}
-                width={760}
-                height={600}
-                format="webp"
-                loading="lazy"
-                decoding="async"
-                class="product-card-image"
-              />
-              <div class="product-card-copy">
-                <p>{item.diamondOrigin || item.stoneType || 'Laboratory-grown diamond'}</p>
-                <h3>{item.name}</h3>
-                <span>{item.price}</span>
-              </div>
-            </a>
-          </article>
-        ))}
-      </div>
-    </section>
+    {categoryFaqs.length > 0 && (
+      <section class="category-faq" aria-labelledby="category-faq-title">
+        <p class="category-kicker">Category Questions</p>
+        <h2 id="category-faq-title">{formatLabel(category)} Buying FAQs</h2>
+        <div class="faq-accordion-list">
+          {categoryFaqs.map((faq, idx) => (
+            <details class="faq-accordion" open={idx < 2}>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
 
     {featuredProduct && (
       <section class="category-consultation">
@@ -114,29 +186,31 @@ const featuredProduct = products[0];
   </div>
 </BaseLayout>
 
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = Array.from(document.querySelectorAll('[data-cat-budget]'));
+    const cards = Array.from(document.querySelectorAll('[data-cat-card]'));
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.catBudget;
+        buttons.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+        cards.forEach((card) => {
+          card.hidden = selected !== 'all' && card.dataset.budget !== selected;
+        });
+      });
+    });
+  });
+</script>
+
 <style>
   .category-page {
     padding-bottom: 4rem;
-  }
-
-  .breadcrumbs {
-    margin: 1.5rem 0;
-    color: #7b7169;
-    font-size: 0.9rem;
-  }
-
-  .breadcrumbs ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .separator {
-    color: #b7aaa0;
-    margin-left: 0.35rem;
   }
 
   .category-hero {
@@ -150,7 +224,7 @@ const featuredProduct = products[0];
 
   .category-kicker {
     margin: 0 0 0.45rem;
-    color: #a0907c;
+    color: #8c7356;
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -165,22 +239,47 @@ const featuredProduct = products[0];
     max-width: 880px;
     margin: 0 0 1rem;
     color: #fffaf4;
-    font-size: clamp(2.3rem, 6vw, 4.6rem);
-    line-height: 1;
+    font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+    line-height: 1.04;
   }
 
   .category-hero p:not(.category-kicker) {
     max-width: 780px;
-    color: rgba(255, 250, 244, 0.86);
-    font-size: 1.08rem;
+    color: rgba(255, 250, 244, 0.88);
+    font-size: 1.06rem;
     line-height: 1.75;
+  }
+
+  .category-trust-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.15rem;
+  }
+
+  .category-trust-pills a {
+    display: inline-flex;
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    background: rgba(255, 250, 244, 0.12);
+    border: 1px solid rgba(244, 223, 189, 0.36);
+    color: #f4dfbd;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .category-trust-pills a:hover {
+    background: #f4dfbd;
+    color: #2b2624;
+    text-decoration: none;
   }
 
   .category-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.8rem;
-    margin-top: 1.5rem;
+    margin-top: 1.4rem;
   }
 
   .category-actions .btn-outline {
@@ -191,6 +290,34 @@ const featuredProduct = products[0];
   .category-actions .btn-outline:hover {
     background: #f4dfbd;
     color: #2b2624;
+  }
+
+  .category-budget-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .budget-filter-btn {
+    border: 1px solid rgba(140, 115, 86, 0.36);
+    border-radius: 999px;
+    background: #fffaf4;
+    color: #3b332e;
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 0.48rem 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .budget-filter-btn:hover,
+  .budget-filter-btn.is-active {
+    background: #2b2624;
+    border-color: #2b2624;
+    color: #f4dfbd;
   }
 
   .category-guidance,
@@ -256,7 +383,13 @@ const featuredProduct = products[0];
     overflow: hidden;
     border-radius: 18px;
     background: #fff;
+    border: 1px solid rgba(176, 160, 140, 0.18);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+    transition: transform 0.2s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-3px);
   }
 
   .product-card a {
@@ -280,8 +413,8 @@ const featuredProduct = products[0];
 
   .product-card-copy p {
     margin: 0;
-    color: #a0907c;
-    font-size: 0.75rem;
+    color: #8c7356;
+    font-size: 0.74rem;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -295,8 +428,69 @@ const featuredProduct = products[0];
   }
 
   .product-card-copy span {
-    color: #8b7663;
+    color: #7c664c;
     font-weight: 800;
+  }
+
+  .category-faq {
+    margin: 2.25rem 0;
+  }
+
+  .category-faq h2 {
+    color: #3b332e;
+    margin-bottom: 1rem;
+  }
+
+  .faq-accordion-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .faq-accordion {
+    background: #fff;
+    border: 1px solid rgba(176, 160, 140, 0.28);
+    border-radius: 16px;
+    padding: 1.05rem 1.25rem;
+  }
+
+  .faq-accordion[open] {
+    background: #fffaf4;
+    border-color: #8c7356;
+  }
+
+  .faq-accordion summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: #3b332e;
+    font-size: 1.04rem;
+    line-height: 1.45;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .faq-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-accordion summary::after {
+    content: '+';
+    color: #8c7356;
+    font-size: 1.35rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .faq-accordion[open] summary::after {
+    content: '−';
+  }
+
+  .faq-accordion p {
+    margin: 0.75rem 0 0;
+    color: #4f463f;
+    line-height: 1.72;
   }
 
   .category-consultation p:not(.category-kicker) {

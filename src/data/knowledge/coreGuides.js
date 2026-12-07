@@ -1,10 +1,10 @@
 export const coreGuides = {
   laboratoryGrownDiamonds: {
     slug: '/laboratory-grown-diamonds/',
-    title: 'Laboratory-Grown Diamonds in India: Complete Plain-English Guide',
+    title: 'Laboratory-Grown Diamonds India: Guide & INR Prices',
     description:
-      'Everything Indian buyers and families need to know about laboratory-grown diamonds: CVD and HPHT crystal science, 4Cs, IGI verification, BIS HUID gold, INR pricing, styling, and daily care.',
-    h1: 'Laboratory-Grown Diamonds in India: The Complete Plain-English Guide',
+      'Laboratory-grown diamonds in India at 60–85% lower INR prices. All 1 ct+ diamonds IGI/GIA certified, BIS HUID gold with certificates & insured pan-India delivery.',
+    h1: 'Laboratory-Grown Diamonds in India: Guide, INR Pricing & Certified Jewellery',
     kicker: 'Dazzle India · Essential Diamond Reference',
     breadcrumbs: [
       { name: 'Home', path: '/' },

@@ -3,11 +3,11 @@ const { product } = Astro.props;
 
 const trustRows = [
   ['Stone origin', product.diamondOrigin || product.stoneType || 'Laboratory-grown diamond (explicitly disclosed)'],
-  ['Grading report', product.certificationLab || product.details?.certification || 'Independent IGI grading report verified prior to confirmation'],
+  ['Grading report', product.certificationLab || product.details?.certification || 'Full IGI or GIA certification on all diamonds above 1.00 ct (online verifiable)'],
   ['Growth method', product.details?.growthMethod || 'CVD or HPHT documented on the grading certificate'],
   ['Centre stone', product.details?.mainStone],
   ['Metal purity', product.metalPurity || product.details?.metal || product.material],
-  ['Hallmarking', product.metalHallmark || 'BIS HUID hallmarking on eligible 14K/18K gold mountings; Pt 950 for platinum'],
+  ['Hallmarking', product.metalHallmark || 'BIS HUID hallmarked 14K/18K gold with hallmark & purity certificates; Pt 950 for platinum'],
   ['Crafting timeline', product.leadTime || '7–21 days from written specification approval'],
   ['Fulfilment', product.madeToOrder ? 'Crafted to order with insured pan-India delivery' : 'Availability confirmed in writing with insured pan-India delivery'],
 ].filter(([, value]) => Boolean(value));
@@ -36,7 +36,7 @@ const trustRows = [
   </div>
 
   <p class="trust-panel-note">
-    Prior to advance payment, Dazzle issues a written specification sheet confirming the IGI report number, growth method, BIS HUID hallmarking or platinum purity, final INR quotation, and insured delivery schedule.
+    Prior to advance payment, Dazzle issues a written specification sheet confirming IGI or GIA report numbers (standard on all diamonds above 1.00 carat), growth method, BIS HUID gold hallmarking with purity certificates (or Pt 950), final INR quotation, and insured delivery schedule.
   </p>
 </section>
 

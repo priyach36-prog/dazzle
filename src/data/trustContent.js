@@ -4,12 +4,12 @@ export const trustPillars = [
     body: 'Every product page, written quote, and tax invoice clearly states laboratory-grown diamond origin—no confusing abbreviations and zero substitution with cubic zirconia or moissanite.',
   },
   {
-    title: 'Check Your IGI Report First',
-    body: 'Before final billing, we share the independent IGI report number, carat weight, cut, colour, clarity, and growth method (CVD or HPHT) so you can verify the stone online yourself.',
+    title: 'IGI & GIA Reports (Above 1 Carat)',
+    body: 'Every laboratory-grown diamond above 1.00 carat is fully certified by IGI or GIA—we share the report number, 4Cs, and CVD/HPHT growth details before billing so you can verify online yourself.',
   },
   {
-    title: 'BIS HUID Hallmarked Gold',
-    body: 'All 14K and 18K gold mountings carry traceable BIS HUID hallmarking, and platinum mountings use verified Pt 950 purity—recorded clearly on your GST invoice.',
+    title: 'BIS HUID Gold With Certificates',
+    body: 'All 14K and 18K gold jewellery carries traceable BIS HUID hallmarking along with official hallmark & purity certificates, and platinum pieces use verified Pt 950 purity recorded on your GST invoice.',
   },
   {
     title: 'Everything in Writing Before Advance',

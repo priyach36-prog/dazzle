@@ -38,7 +38,7 @@ const organizationNode = {
   },
   image: logoUrl,
   description:
-    'Independent Indian consultation-led house specialising in IGI-certified laboratory-grown diamond rings, pendants, earrings, bracelets, and bespoke fine jewellery crafted in BIS-hallmarked gold and platinum, serving Bhagalpur, Bihar, and pan-India buyers with insured delivery.',
+    'Independent Indian consultation-led house specialising in laboratory-grown diamond rings, pendants, earrings, bracelets, and bespoke fine jewellery—with full IGI or GIA certification on all diamonds above 1 carat and BIS HUID hallmarked gold jewellery with certificates, serving Bhagalpur, Bihar, and pan-India buyers with free insured delivery.',
   priceRange: '₹₹₹',
   currenciesAccepted: 'INR',
   paymentAccepted: 'Bank Transfer, UPI, Card',
@@ -79,6 +79,46 @@ const organizationNode = {
     returnMethod: 'https://schema.org/ReturnByMail',
     returnFees: 'https://schema.org/FreeReturn',
     merchantReturnLink: `${siteUrl}/return-exchange-policy/`,
+  },
+  knowsAbout: [
+    'Laboratory-grown diamonds',
+    'CVD and HPHT diamond growth',
+    'IGI and GIA diamond certification for stones above 1 carat',
+    'BIS HUID hallmarked 14K and 18K gold jewellery with certificates',
+    'Pt 950 platinum diamond settings',
+    'Type IIa optical purity diamonds',
+    'Bespoke engagement rings and fine jewellery in India',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Dazzle Certified Laboratory-Grown Diamond Jewellery Catalogue (INR)',
+    itemListElement: [
+      {
+        '@type': 'OfferCatalog',
+        name: 'Laboratory-Grown Diamond Rings',
+        url: `${siteUrl}/collections/rings/`,
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Laboratory-Grown Diamond Pendants & Necklaces',
+        url: `${siteUrl}/collections/necklaces/`,
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Laboratory-Grown Diamond Earrings',
+        url: `${siteUrl}/collections/earrings/`,
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Laboratory-Grown Diamond Bracelets & Tennis Bracelets',
+        url: `${siteUrl}/collections/bracelets/`,
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Bespoke Laboratory-Grown Diamond Jewellery Commissions',
+        url: `${siteUrl}/collections/custom/`,
+      },
+    ],
   },
   ...(socials.length > 0 ? { sameAs: socials } : {}),
 };
