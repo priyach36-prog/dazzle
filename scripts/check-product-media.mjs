@@ -117,7 +117,42 @@ function printSection(title, entries, symbol) {
   entries.forEach((entry) => console.log(`${symbol} ${entry}`));
 }
 
+
+function checkCatalogConsistency() {
+  const productsByName = new Map();
+
+  jewelryItems.forEach((item) => {
+    const itemId = item?.id || 'unknown-product';
+    const normalizedName = String(item?.name || '').trim().toLocaleLowerCase();
+    if (normalizedName) {
+      const matches = productsByName.get(normalizedName) || [];
+      matches.push(itemId);
+      productsByName.set(normalizedName, matches);
+    }
+
+    const description = String(item?.description || '');
+    const repeatedPhrase = description.match(/\\b([a-z]+)\\s+\\1\\b/gi);
+    if (repeatedPhrase) {
+      addWarning(`${itemId}: repeated word in description (${[...new Set(repeatedPhrase.map((phrase) => phrase.toLowerCase()))].join(', ')}).`);
+    }
+
+    const metalDetails = String(item?.details?.metal || '');
+    if (/\\b14K\\s+or\\s+18K\\b/i.test(description) && /\\b(?:14K|18K)\\b/i.test(metalDetails) && !/custom|client-selected/i.test(metalDetails)) {
+      addWarning(`${itemId}: description says “14K or 18K” but details.metal specifies “${metalDetails}”. Confirm which statement is correct.`);
+    }
+  });
+
+  productsByName.forEach((itemIds, normalizedName) => {
+    if (itemIds.length > 1) {
+      addWarning(`Duplicate product name “${normalizedName}” is used by: ${itemIds.join(', ')}.`);
+    }
+  });
+
+  addPass('Checked product names and descriptions for duplicate titles, repeated words, and a common metal-specification conflict.');
+}
+
 checkProductMedia();
+checkCatalogConsistency();
 
 console.log('\nDazzle product media audit');
 printSection('Passes', passes, '✓');
