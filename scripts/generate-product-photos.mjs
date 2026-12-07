@@ -572,13 +572,25 @@ function runImportMode(args, records) {
         record.data.mainImage = copiedMain;
       }
       const cleanExisting = cleanMismatchedGalleryImages(productId, record.data.additionalImages);
-      const mergedGallery = [...new Set([...cleanExisting, ...copiedGallery])].filter(
-        (img) => img !== record.data.mainImage
-      );
-      record.data.additionalImages = mergedGallery;
+      const importedPortfolio = assets.gallery.map((asset) => {
+        const label = getPortfolioViewLabel(asset.suffix);
+        return {
+          label,
+          image: `/images/products/${productId}-${asset.suffix}${asset.ext}`,
+          altText: `${record.data.name} — ${label}`,
+          caption: label,
+        };
+      });
+      const importedPaths = new Set(importedPortfolio.map((view) => view.image));
+      const existingPortfolio = Array.isArray(record.data.imagePortfolio) ? record.data.imagePortfolio : [];
+      record.data.imagePortfolio = [
+        ...existingPortfolio.filter((view) => view && view.image && !importedPaths.has(view.image)),
+        ...importedPortfolio,
+      ];
+      record.data.additionalImages = cleanExisting.filter((imagePath) => imagePath !== record.data.mainImage);
       fs.writeFileSync(record.fullPath, `${JSON.stringify(record.data, null, 2)}\n`, 'utf8');
       updatedAnyJson = true;
-      console.log(`Imported & linked ${productId}: main=${record.data.mainImage} (${mergedGallery.length} gallery)`);
+      console.log(`Imported & linked ${productId}: main=${record.data.mainImage} (${record.data.imagePortfolio.length} labelled portfolio views)`);
     } else {
       console.log(`Copied files for ${productId} (pass --apply to update JSON and sync catalogue).`);
     }
