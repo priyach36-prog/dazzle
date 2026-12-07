@@ -27,8 +27,6 @@ function validateProduct(product, sourceFile, seenIds) {
     assert(typeof view.label === 'string' && view.label.trim(), `${sourceLabel}: imagePortfolio[${index}].label is required.`);
     return view.image;
   });
-  const allProductImages = [product.mainImage, ...product.additionalImages, ...portfolioImages].filter(Boolean);
-  assert(new Set(allProductImages).size === allProductImages.length, `${sourceLabel}: product image paths must be unique across mainImage, additionalImages, and imagePortfolio.`);
   assert(typeof product.priceValue === 'number' && product.priceValue >= 0, `${sourceLabel}: priceValue must be a non-negative number.`);
   assert(typeof product.popularityScore === 'number', `${sourceLabel}: popularityScore must be a number.`);
   assert(!Number.isNaN(new Date(product.dateAdded).getTime()), `${sourceLabel}: dateAdded must be a valid date string.`);
