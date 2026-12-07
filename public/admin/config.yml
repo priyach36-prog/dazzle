@@ -78,7 +78,8 @@ collections:
           widget: "image"
           choose_url: false
           media_folder: "/public/images/products"
-          public_folder: "/images/products"      - label: "Product Portfolio (Labelled Views)"
+          public_folder: "/images/products"
+      - label: "Product Portfolio (Labelled Views)"
         name: "imagePortfolio"
         widget: "list"
         required: false
