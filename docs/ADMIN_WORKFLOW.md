@@ -49,7 +49,7 @@ From `/admin/`:
 2. Click **New Product**.
 3. Fill the required fields.
 4. Upload or select a main image.
-5. Add gallery images if available.
+5. Add supporting images in **Gallery Images** for older/simple records, or use **Product Portfolio (Labelled Views)** to add a named view, photo, alt text, and caption for each angle.
 6. Save the entry.
 7. Publish or submit for review, depending on editorial workflow settings.
 
@@ -73,7 +73,19 @@ The public URL path will be:
 
 Use lowercase kebab-case filenames matching the product ID (for example `/images/products/oval-solitaire-laboratory-grown-diamond-ring-main.jpg` and supporting angles `-profile.jpg`, `-detail.jpg`, `-hand.jpg`).
 
-When editing a product in `/admin/`, the live preview pane displays the primary photo, gallery thumbnails, and metal/stone/cut specifications side by side—and automatically flags shared legacy placeholder images, mismatched gallery images, or missing supporting shots before you publish.
+When editing a product in `/admin/`, the live preview pane displays the hero photo, labelled portfolio thumbnails, captions, and metal/stone/cut specifications side by side—and flags shared legacy placeholder images, mismatched gallery images, duplicate paths, or missing supporting views before you publish.
+
+Each product page now presents a complete visual portfolio: a large selectable hero image, labelled view thumbnails, captions, a current-view counter, and a keyboard-friendly full-screen viewer with previous/next navigation. Existing `additionalImages` remain supported, so older product records do not need to be migrated immediately.
+
+Recommended portfolio coverage for each piece:
+
+- Hero / full product view
+- Side or rear profile showing the setting, clasp, or construction
+- Macro diamond and craftsmanship detail
+- On-model / on-hand scale view
+- Optional lifestyle or packaging image
+
+Every image must depict the same exact design, metal colour, stone shape/count, and setting. Do not fill a portfolio with unrelated stock photos or generated variations.
 
 To audit photography coverage or generate/import specification-matched studio images in bulk:
 
@@ -81,11 +93,18 @@ To audit photography coverage or generate/import specification-matched studio im
 # Refresh the 53-product photography manifest and spec-matched studio prompts
 npm run photos:manifest
 
-# Generate specification-matched studio photos via Gemini or OpenAI API and sync JSONs
+# Generate a hero image only for products needing unique photography
 GEMINI_API_KEY=... npm run photos:generate -- --generate --all --apply
+
+# Generate a hero plus a reference-guided multi-angle portfolio for one product
+OPENAI_API_KEY=... npm run photos:generate -- --generate --id oval-solitaire-laboratory-grown-diamond-ring --portfolio --apply
+
+# Generate multi-angle portfolios for a category (review API usage before batch runs)
+OPENAI_API_KEY=... npm run photos:generate -- --generate --category rings --portfolio --apply
 # (or target one category: --category rings | necklaces | earrings | bracelets | custom)
 
-# Import real photographer studio shoots (<product-id>-main.jpg, -detail.jpg, -model.jpg)
+# Import real photographer studio shoots (<product-id>-main.jpg, -detail.jpg, -profile.jpg, -model.jpg)
+# Supporting files are saved as labelled Product Portfolio views.
 npm run photos:import -- --dir ./studio-shoot --apply
 ```
 
@@ -143,7 +162,7 @@ npm run check:launch
 
 The admin panel currently manages:
 
-- Products (including product details, pricing, metal / diamond specifications, tags, made-to-order status, lead time, and image galleries)
+- Products (including product details, pricing, metal / diamond specifications, tags, made-to-order status, lead time, legacy galleries, and labelled multi-image portfolios)
 - Blog articles
 - Policies page
 - Business Contact settings (phone, WhatsApp, email, address, service area, business hours, and social links)
