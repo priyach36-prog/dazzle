@@ -131,13 +131,13 @@ function checkCatalogConsistency() {
     }
 
     const description = String(item?.description || '');
-    const repeatedPhrase = description.match(/\\b([a-z]+)\\s+\\1\\b/gi);
+    const repeatedPhrase = description.match(/\b([a-z]+)\s+\1\b/gi);
     if (repeatedPhrase) {
       addWarning(`${itemId}: repeated word in description (${[...new Set(repeatedPhrase.map((phrase) => phrase.toLowerCase()))].join(', ')}).`);
     }
 
     const metalDetails = String(item?.details?.metal || '');
-    if (/\\b14K\\s+or\\s+18K\\b/i.test(description) && /\\b(?:14K|18K)\\b/i.test(metalDetails) && !/custom|client-selected/i.test(metalDetails)) {
+    if (/\b14K\s+or\s+18K\b/i.test(description) && /\b(?:14K|18K)\b/i.test(metalDetails) && !/custom|client-selected/i.test(metalDetails)) {
       addWarning(`${itemId}: description says “14K or 18K” but details.metal specifies “${metalDetails}”. Confirm which statement is correct.`);
     }
   });
