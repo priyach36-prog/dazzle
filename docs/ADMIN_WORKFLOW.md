@@ -87,7 +87,7 @@ GEMINI_API_KEY=... npm run photos:generate -- --generate --all --apply
 npm run photos:import -- --dir ./studio-shoot --apply
 ```
 
-The launch and media audits (`npm run check:product-media`, `npm run check:all`) verify that every referenced image exists, is non-empty, and flag cross-product reuse or metal/cut/category mismatches. Do not publish a product with missing image paths.
+The launch and media audits (`npm run check:product-media`, `npm run check:all`) verify that every referenced image exists and is non-empty, and report cross-product reuse or metal/cut/category mismatches. The default media check reports these quality gaps as warnings so the current legacy catalogue can still build; `npm run check:product-media:strict` treats warnings as failures. Do not publish a product with a missing image or a photo that depicts a different design.
 
 ## Blog editing
 
@@ -123,7 +123,7 @@ It generates:
 src/data/businessContact.js
 ```
 
-This means the contact data has a clean JSON source of truth. The CMS config still needs a final accepted update before business contact fields appear in `/admin/`.
+The **Site Settings** collection in `/admin/` exposes the business contact fields and the site name / canonical URL fields. These settings are stored in the JSON source files above and regenerated into the storefront data by `npm run sync:settings`. After changing either record, verify the generated values and the public header/footer before publishing.
 
 ## Build/deploy commands
 
@@ -144,10 +144,8 @@ The admin panel currently manages:
 - Products (including product details, pricing, metal / diamond specifications, tags, made-to-order status, lead time, and image galleries)
 - Blog articles
 - Policies page
-
-The content architecture now supports generated settings for:
-
-- Business contact details
+- Business Contact settings (phone, WhatsApp, email, address, service area, business hours, and social links)
+- Site Config (site name and canonical production URL)
 
 ## Launch gaps to close
 
