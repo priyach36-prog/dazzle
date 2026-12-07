@@ -441,7 +441,7 @@ async function runGenerateMode(args, records) {
   for (const target of targets) {
     const record = recordById.get(target.id);
     const targetPublicPath = target.targetMainImage;
-    const defaultDiskPath = path.join(repoRoot, 'public', targetPublicPath.replace(/^\\//, ''));
+    const defaultDiskPath = path.join(repoRoot, 'public', targetPublicPath.replace(/^\//, ''));
     const mainAlreadyExists = fs.existsSync(defaultDiskPath);
     const shouldGenerateMain = args.overwrite || !mainAlreadyExists;
     const existingPortfolio = Array.isArray(record?.data.imagePortfolio) ? record.data.imagePortfolio : [];
@@ -488,7 +488,7 @@ async function runGenerateMode(args, records) {
           'Photorealistic premium jewellery e-commerce photography, no text, no watermark, no extra stones, no altered design, no duplicated jewellery.',
         ].join(' ');
         console.log(`  Generating ${label.toLowerCase()}...`);
-        const referencePath = path.join(repoRoot, 'public', finalMainPath.replace(/^\\//, ''));
+        const referencePath = path.join(repoRoot, 'public', finalMainPath.replace(/^\//, ''));
         if (!fs.existsSync(referencePath)) {
           throw new Error(`Cannot create a consistent ${label} for ${target.id}: hero reference image is missing at ${referencePath}.`);
         }
