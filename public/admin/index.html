@@ -95,6 +95,9 @@
             if (galleryItems.length === 0) {
               alerts.push('No supporting gallery photos yet (add profile, detail, or on-model scale shots for this piece).');
             }
+            if (galleryItems.length > 0 && galleryItems.length < 3) {
+              alerts.push('Portfolio is still light: add at least three supporting views (profile, craftsmanship detail, and on-model/scale) alongside the hero image.');
+            }
 
             var mismatchedGallery = galleryPaths.concat(portfolioPaths).filter(function (p) {
               return (
@@ -137,7 +140,7 @@
                       marginBottom: '6px'
                     }
                   },
-                  'Dazzle Photography & Spec Preview · ' + (category || 'product')
+                  'Dazzle Product Portfolio & Spec Preview · ' + (category || 'product')
                 ),
                 h(
                   'h1',
