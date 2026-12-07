@@ -25,13 +25,14 @@ Every photography prompt and target filename is derived directly from each produ
 - **Framing:** centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece
 - **Exclusions:** no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot
 
-## Admin & Pipeline Workflow
+## Admin & Pipeline Workflow (Free Tier)
 
-1. Generate specification-accurate photos in batch:
+1. Generate specification-accurate photos for **$0** using Cloudflare Workers AI (10,000 free Neurons/day, no card required) or zero-key Pollinations:
    ```bash
-   GEMINI_API_KEY=... npm run photos:generate -- --generate --all --apply
-   # or by category:
-   GEMINI_API_KEY=... npm run photos:generate -- --generate --category earrings --apply
+   # Cloudflare Workers AI (FLUX.1-schnell — free 10k Neurons/day):
+   CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... npm run photos:generate -- --generate --all --limit 5 --apply
+   # Or zero-key Pollinations (great for 1–2 products/day):
+   npm run photos:generate -- --generate --all --limit 2 --provider pollinations --apply
    ```
 2. Or import real studio/jeweller photography dropped into a local folder (`<product-id>-main.jpg`, `<product-id>-detail.jpg`, etc.):
    ```bash

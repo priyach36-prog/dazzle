@@ -93,11 +93,13 @@ To audit photography coverage or generate/import specification-matched studio im
 # Refresh the 53-product photography manifest and spec-matched studio prompts
 npm run photos:manifest
 
-# Generate specification-matched studio photos via Gemini or OpenAI API and sync JSONs
-GEMINI_API_KEY=... npm run photos:generate -- --generate --all --apply
-# (or target one category: --category rings | necklaces | earrings | bracelets | custom)
+# Generate 2–10 spec-matched studio photos for $0 on Cloudflare Workers AI (10,000 free Neurons/day, no card)
+CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... npm run photos:generate -- --generate --all --limit 5 --apply
 
-# Import real photographer studio shoots (<product-id>-main.jpg, -detail.jpg, -model.jpg)
+# Or generate 1–2 photos/day with zero API key via Pollinations (FLUX)
+npm run photos:generate -- --generate --all --limit 2 --provider pollinations --apply
+
+# Or import real photographer studio shoots (<product-id>-main.jpg, -detail.jpg, -model.jpg)
 npm run photos:import -- --dir ./studio-shoot --apply
 ```
 

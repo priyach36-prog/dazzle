@@ -9,9 +9,13 @@
  *       - docs/PRODUCT_PHOTOGRAPHY_MANIFEST.md
  *
  *   node scripts/generate-product-photos.mjs --generate [--id <id> | --category <cat> | --all]
- *       [--provider gemini|openai] [--model <model>] [--apply] [--overwrite] [--dry-run] [--limit <n>]
+ *       [--provider cloudflare|pollinations|gemini] [--model <model>] [--apply] [--overwrite] [--dry-run] [--limit <n>]
  *     Generate specification-accurate studio photographs for products needing unique imagery.
- *     Requires GEMINI_API_KEY (default provider: gemini) or OPENAI_API_KEY (provider: openai).
+ *     Free providers (no paywall for 1-10 products/day):
+ *       - cloudflare (default): Cloudflare Workers AI FLUX.1-schnell (10,000 free Neurons/day, no card)
+ *         Requires CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN (Workers AI Read/Run token).
+ *       - pollinations: Free zero-key FLUX generation (ideal for 1-2 products/day).
+ *       - gemini (optional): Google Gemini API if you have GEMINI_API_KEY billing enabled.
  *     With --apply, updates src/content/products/<id>.json, strips cross-product legacy gallery
  *     placeholders for updated products, refreshes the manifest, and runs npm run sync:products.
  *
@@ -92,14 +96,14 @@ function parseArgs(argv) {
 }
 
 function printUsage() {
-  console.log(`Dazzle Product Photography System
+  console.log(`Dazzle Product Photography System (Free-Tier First)
 
 Usage:
   npm run photos:manifest
-  node scripts/generate-product-photos.mjs --manifest
-  node scripts/generate-product-photos.mjs --generate --category rings --apply
+  CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... npm run photos:generate -- --generate --all --limit 5 --apply
+  npm run photos:generate -- --generate --all --limit 2 --provider pollinations --apply
+  node scripts/generate-product-photos.mjs --generate --category rings --limit 5 --apply
   node scripts/generate-product-photos.mjs --generate --id oval-solitaire-laboratory-grown-diamond-ring --apply
-  node scripts/generate-product-photos.mjs --generate --all --provider gemini --apply
   node scripts/generate-product-photos.mjs --import --dir ./incoming-photos --apply
 
 Options:
@@ -109,11 +113,11 @@ Options:
   --id <product-id>     Target a specific product ID (repeatable)
   --category <cat>      Target one category: rings, necklaces, bracelets, earrings, custom
   --all                 Target all products currently needing a unique primary photo
-  --provider <name>     Image API provider: gemini (GEMINI_API_KEY) or openai (OPENAI_API_KEY)
+  --provider <name>     cloudflare (default free 10k Neurons/day), pollinations (free zero-key), or gemini
   --model <name>        Override provider image model name
   --apply               Update src/content/products/*.json and run npm run sync:products
   --overwrite           Re-generate even if the target image file already exists
-  --limit <n>           Limit number of products processed in one run
+  --limit <n>           Limit number of products processed in one run (great for 2/day free trickle)
   --dry-run             Show planned actions without writing files or calling APIs
 `);
 }
@@ -157,13 +161,14 @@ function renderManifestMarkdown(manifest) {
     `- **Framing:** ${styleGuide.framing}`,
     `- **Exclusions:** ${styleGuide.exclusions}`,
     '',
-    '## Admin & Pipeline Workflow',
+    '## Admin & Pipeline Workflow (Free Tier)',
     '',
-    '1. Generate specification-accurate photos in batch:',
+    '1. Generate specification-accurate photos for **$0** using Cloudflare Workers AI (10,000 free Neurons/day, no card required) or zero-key Pollinations:',
     '   ```bash',
-    '   GEMINI_API_KEY=... npm run photos:generate -- --generate --all --apply',
-    '   # or by category:',
-    '   GEMINI_API_KEY=... npm run photos:generate -- --generate --category earrings --apply',
+    '   # Cloudflare Workers AI (FLUX.1-schnell — free 10k Neurons/day):',
+    '   CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... npm run photos:generate -- --generate --all --limit 5 --apply',
+    '   # Or zero-key Pollinations (great for 1–2 products/day):',
+    '   npm run photos:generate -- --generate --all --limit 2 --provider pollinations --apply',
     '   ```',
     '2. Or import real studio/jeweller photography dropped into a local folder (`<product-id>-main.jpg`, `<product-id>-detail.jpg`, etc.):',
     '   ```bash',
@@ -316,39 +321,74 @@ async function generateWithGemini(prompt, modelName) {
   return { buffer: Buffer.from(imagePart.inlineData.data, 'base64'), ext };
 }
 
-async function generateWithOpenAI(prompt, modelName) {
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) {
-    throw new Error('OPENAI_API_KEY environment variable is required for --provider openai.');
+async function generateWithCloudflare(prompt, modelName) {
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+  if (!accountId || !apiToken) {
+    throw new Error(
+      'CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN are required for --provider cloudflare (free tier includes 10,000 Neurons/day, no card required).'
+    );
   }
 
-  const model = modelName || process.env.DAZZLE_OPENAI_IMAGE_MODEL || 'gpt-image-1';
-  const response = await fetch('https://api.openai.com/v1/images/generations', {
+  const model = modelName || process.env.DAZZLE_CF_IMAGE_MODEL || '@cf/black-forest-labs/flux-1-schnell';
+  const endpoint = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/ai/run/${model}`;
+  const isFlux = model.includes('flux');
+
+  const response = await fetch(endpoint, {
     method: 'POST',
     headers: {
+      Authorization: `Bearer ${apiToken}`,
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
     },
-    body: JSON.stringify({
-      model,
-      prompt,
-      size: '1024x1024',
-      quality: 'high',
-      output_format: 'jpeg',
-    }),
+    body: JSON.stringify(
+      isFlux
+        ? { prompt, steps: 8 }
+        : { prompt, width: 1024, height: 1024, num_steps: 20 }
+    ),
   });
 
   if (!response.ok) {
     const errText = await response.text();
-    throw new Error(`OpenAI Images API error (${response.status}): ${errText.slice(0, 400)}`);
+    throw new Error(`Cloudflare Workers AI error (${response.status}): ${errText.slice(0, 400)}`);
+  }
+
+  const contentType = (response.headers.get('content-type') || '').toLowerCase();
+  if (contentType.startsWith('image/')) {
+    const arrayBuf = await response.arrayBuffer();
+    const ext = contentType.includes('webp') ? '.webp' : contentType.includes('png') ? '.png' : '.jpg';
+    return { buffer: Buffer.from(arrayBuf), ext };
   }
 
   const payload = await response.json();
-  const b64 = payload?.data?.[0]?.b64_json;
+  const b64 = payload?.result?.image;
   if (!b64) {
-    throw new Error('OpenAI Images API response did not contain b64_json.');
+    throw new Error('Cloudflare Workers AI response did not include result.image.');
   }
   return { buffer: Buffer.from(b64, 'base64'), ext: '.jpg' };
+}
+
+async function generateWithPollinations(prompt, modelName) {
+  const model = modelName || process.env.DAZZLE_POLLINATIONS_MODEL || 'flux';
+  const seed = Math.floor(Math.random() * 1_000_000_000);
+  const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&model=${encodeURIComponent(model)}&nologo=true&seed=${seed}`;
+  const headers = {};
+  if (process.env.POLLINATIONS_API_KEY) {
+    headers.Authorization = `Bearer ${process.env.POLLINATIONS_API_KEY}`;
+  }
+
+  const response = await fetch(url, { headers });
+  if (!response.ok) {
+    const errText = await response.text().catch(() => '');
+    throw new Error(`Pollinations API error (${response.status}): ${errText.slice(0, 300)}`);
+  }
+
+  const contentType = (response.headers.get('content-type') || '').toLowerCase();
+  if (!contentType.startsWith('image/')) {
+    throw new Error(`Pollinations returned non-image content-type: ${contentType}`);
+  }
+  const arrayBuf = await response.arrayBuffer();
+  const ext = contentType.includes('webp') ? '.webp' : contentType.includes('png') ? '.png' : '.jpg';
+  return { buffer: Buffer.from(arrayBuf), ext };
 }
 
 async function runGenerateMode(args, records) {
@@ -378,7 +418,11 @@ async function runGenerateMode(args, records) {
 
   const provider =
     args.provider ||
-    (process.env.GEMINI_API_KEY ? 'gemini' : process.env.OPENAI_API_KEY ? 'openai' : 'gemini');
+    (process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN
+      ? 'cloudflare'
+      : process.env.GEMINI_API_KEY
+        ? 'gemini'
+        : 'cloudflare');
 
   console.log(`Preparing to generate ${targets.length} product photograph(s) via provider '${provider}'...`);
   fs.mkdirSync(publicProductsDir, { recursive: true });
@@ -403,9 +447,11 @@ async function runGenerateMode(args, records) {
 
     console.log(`Generating ${target.id}...`);
     const generated =
-      provider === 'openai'
-        ? await generateWithOpenAI(target.studioPrompt, args.model)
-        : await generateWithGemini(target.studioPrompt, args.model);
+      provider === 'cloudflare'
+        ? await generateWithCloudflare(target.studioPrompt, args.model)
+        : provider === 'pollinations'
+          ? await generateWithPollinations(target.studioPrompt, args.model)
+          : await generateWithGemini(target.studioPrompt, args.model);
 
     const finalFilename = `${target.id}-main${generated.ext}`;
     const finalPublicPath = `/images/products/${finalFilename}`;

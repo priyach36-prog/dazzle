@@ -1,0 +1,81 @@
+name: Generate Product Photos (Free Tier)
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: 'Free image provider (cloudflare = 10k free Neurons/day, pollinations = zero-key)'
+        required: true
+        default: 'cloudflare'
+        type: choice
+        options:
+          - cloudflare
+          - pollinations
+      category:
+        description: 'Optional category filter (leave blank for all)'
+        required: false
+        default: ''
+        type: choice
+        options:
+          - ''
+          - rings
+          - necklaces
+          - earrings
+          - bracelets
+          - custom
+      limit:
+        description: 'Max products to generate in this run (e.g. 2, 5, or 10)'
+        required: true
+        default: '5'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate specification-matched product photos
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "${{ inputs.category }}" ]; then
+            node scripts/generate-product-photos.mjs --generate --category "${{ inputs.category }}" --provider "${{ inputs.provider }}" --limit "${{ inputs.limit }}" --apply
+          else
+            node scripts/generate-product-photos.mjs --generate --all --provider "${{ inputs.provider }}" --limit "${{ inputs.limit }}" --apply
+          fi
+
+      - name: Validate build and catalogue
+        run: npm run check:launch && npm run check:product-media && npm run build
+
+      - name: Open Pull Request for Visual Review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No new photos generated."
+            exit 0
+          fi
+          BRANCH="photos/batch-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add public/images/products src/content/products src/data/jewelry.js docs/PRODUCT_PHOTOGRAPHY_MANIFEST.md docs/product-photography-manifest.json
+          git commit -m "chore(photos): generate batch of spec-matched product photos via ${{ inputs.provider }}"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "Add spec-matched product photos (${{ inputs.provider }}, up to ${{ inputs.limit }})" --body "Generated automatically via GitHub Actions on the free tier (${{ inputs.provider }}). Visually review each image against its product specifications before merging."
