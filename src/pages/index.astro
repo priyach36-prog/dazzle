@@ -9,8 +9,6 @@ import HomepageVisualIntro from '../components/HomepageVisualIntro.astro';
 import ProductTreeNav from '../components/ProductTreeNav.astro';
 import ShoppingBenefitsBar from '../components/ShoppingBenefitsBar.astro';
 import TagBrowseBar from '../components/TagBrowseBar.astro';
-import { trustPillars } from '../data/brandTrust.js';
-import { businessContact } from '../data/businessContact.js';
 import { jewelryItems } from '../data/jewelry.js';
 
 const featured = jewelryItems
@@ -18,107 +16,7 @@ const featured = jewelryItems
   .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0))
   .slice(0, 8);
 
-const heroHighlightImage = '/images/collection-rings.png';
-
-const formatInr = (value) => `₹${Number(value).toLocaleString('en-IN')}`;
-
-const categoryShowcaseMeta = [
-  {
-    key: 'rings',
-    name: 'Diamond Rings',
-    caption: 'Engagement solitaires, hidden halos, three-stone & daily bands',
-    image: '/images/collection-rings.png',
-    href: '/collections/rings/',
-  },
-  {
-    key: 'necklaces',
-    name: 'Pendants & Neckpieces',
-    caption: 'Solitaire drops, emerald bars, bezels & collarbone everyday chains',
-    image: '/images/collection-necklaces.png',
-    href: '/collections/necklaces/',
-  },
-  {
-    key: 'earrings',
-    name: 'Diamond Earrings',
-    caption: 'Pair-matched screw-back studs, hinged huggies & festive drops',
-    image: '/images/collection-earrings.png',
-    href: '/collections/earrings/',
-  },
-  {
-    key: 'bracelets',
-    name: 'Tennis Bracelets & Bangles',
-    caption: 'Fluid articulated tennis lines, station chains & hinged bangles',
-    image: '/images/collection-bracelets.png',
-    href: '/collections/bracelets/',
-  },
-  {
-    key: 'custom',
-    name: 'Bespoke Commissions',
-    caption: 'Custom 3D CAD engagement rings, bridal suites & heirloom designs',
-    image: '/images/collection-custom.webp',
-    href: '/collections/custom/',
-  },
-];
-
-const categoryShowcase = categoryShowcaseMeta.map((cat) => {
-  const items = jewelryItems.filter((item) => item.category === cat.key);
-  const priced = items.map((item) => item.priceValue).filter((v) => Number.isFinite(v) && v > 0);
-  const minPrice = priced.length ? Math.min(...priced) : null;
-  return {
-    ...cat,
-    count: items.length,
-    priceNote: minPrice ? `From ${formatInr(minPrice)}` : 'Custom INR Quote',
-  };
-});
-
-const budgetRanges = [
-  { label: 'Under ₹50,000', sub: 'Daily studs, pendants & nose pins', href: '/collections/?budget=under-50k' },
-  { label: '₹50,000 – ₹1,00,000', sub: 'Engagement solitaires & halos', href: '/collections/?budget=50k-100k' },
-  { label: '₹1,00,000 – ₹2,00,000', sub: 'Statement rings & tennis bracelets', href: '/collections/?budget=100k-200k' },
-  { label: 'Above ₹2,00,000', sub: 'High-carat solitaires & bridal suites', href: '/collections/?budget=above-200k' },
-];
-
-const diamondShapes = [
-  { label: 'Round Brilliant', href: '/tags/round-cut/' },
-  { label: 'Oval Cut', href: '/tags/oval-cut/' },
-  { label: 'Emerald Cut', href: '/tags/emerald-cut/' },
-  { label: 'Pear Cut', href: '/tags/pear-cut/' },
-  { label: 'Cushion Cut', href: '/tags/cushion-cut/' },
-  { label: 'Marquise Cut', href: '/tags/marquise-cut/' },
-  { label: 'Princess Cut', href: '/tags/princess-cut/' },
-  { label: 'Radiant Cut', href: '/tags/radiant-cut/' },
-];
-
-const whyChooseBenefits = [
-  {
-    kicker: 'Transparent INR Savings',
-    title: '60–85% Lower Pricing Than Equivalent Mined Stones',
-    text: 'Growing diamonds above ground removes deep-earth mining and multi-tier brokerage overhead. An IGI-certified 1.00 ct E–VS1 Ideal-cut laboratory-grown solitaire in 18K gold typically sits around ₹75,000–₹1,15,000 versus ₹4,50,000–₹7,00,000+ for an equivalent mined solitaire.',
-  },
-  {
-    kicker: 'Optical & Crystal Parity',
-    title: 'Identical 4Cs Grading & High Type IIa Purity',
-    text: 'Laboratory-grown diamonds share the exact cubic carbon crystal lattice (Mohs 10 hardness, 2.417 refractive index) as mined diamonds and are graded by IGI and GIA on the identical 4Cs scale—with many achieving nitrogen-free Type IIa optical brightness.',
-  },
-  {
-    kicker: 'Zero Mining Overhead',
-    title: 'Controlled CVD & HPHT Above-Ground Origin',
-    text: 'Created atom by atom in precision CVD or HPHT reactors without open-pit excavation. Every Dazzle piece discloses growth origin plainly on its IGI report, written quotation, and final GST tax invoice.',
-  },
-  {
-    kicker: 'Wearable Indian Luxury',
-    title: 'Crafted in BIS HUID Gold & Pt 950 Platinum',
-    text: 'Engineered for Indian daily and festive life—from low-snag bezels and cathedral rings that glide past silk sarees to secure screw-back studs and double-clasp tennis bracelets you wear every week instead of locking away.',
-  },
-];
-
-const comparisonRows = [
-  ['Crystal Structure', 'Pure carbon (C) cubic lattice', 'Pure carbon (C) cubic lattice', 'Zirconium dioxide (CZ) or silicon carbide'],
-  ['Mohs Hardness', '10 / 10 (scratch-resistant)', '10 / 10 (scratch-resistant)', '8–8.5 (CZ) or 9.25 (Moissanite)'],
-  ['Optical Brilliance', 'Refractive index 2.417; crisp fire', 'Refractive index 2.417; crisp fire', 'CZ clouds; Moissanite has double flash'],
-  ['Certification', 'IGI / GIA 4Cs + LG girdle laser', 'GIA / IGI 4Cs + girdle laser', 'No standard diamond 4Cs certificate'],
-  ['1.00 ct E–VS1 18K Gold Ring (India)', 'Approx. ₹75,000 – ₹1,15,000', 'Approx. ₹4,50,000 – ₹7,00,000+', '₹2,000 – ₹35,000'],
-];
+const heroHighlightImage = '/images/hero-diamond.png';
 
 const editorialGuides = [
   {
@@ -194,10 +92,6 @@ const homepageFaqs = [
   },
 ];
 
-const heroWhatsappMessage =
-  'Hello Dazzle, I would like a shortlist of IGI/GIA certified laboratory-grown diamond jewellery in INR.';
-const heroWhatsappHref = `https://wa.me/${businessContact.directMessageNumber}?text=${encodeURIComponent(heroWhatsappMessage)}`;
-
 const homeTitle = 'Certified Laboratory-Grown Diamond Jewellery India';
 const homeDescription =
   'Shop laboratory-grown diamond rings, pendants & earrings from ₹18,000. All 1 ct+ diamonds IGI/GIA certified, BIS HUID hallmarked gold with certificates & insured delivery.';
@@ -218,6 +112,11 @@ const homeDescription =
   />
 
   <HomepageVisualIntro />
+
+  <section class="container homepage-proof">
+    <ComplianceNote />
+    <ShoppingBenefitsBar compact={true} />
+  </section>
 
   <section class="container">
     <ConsultationPath />
@@ -267,101 +166,24 @@ const homeDescription =
 </BaseLayout>
 
 <style>
-  .home-hero { background: radial-gradient(circle at 20% 20%, rgba(176,160,140,.22), transparent 34%), linear-gradient(135deg, #221f1f 0%, #3a3431 54%, #fffaf4 54%, #f7efe5 100%); color: #fff; overflow: hidden; }
-  .home-hero-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 2rem; align-items: center; min-height: 600px; padding-top: 3.25rem; padding-bottom: 3.25rem; }
-  .home-hero-copy { max-width: 780px; }
-  .hero-kicker, .section-kicker { margin: 0 0 .5rem; color: #e6d2b5; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-  .section-kicker { color: #8c7356; text-align: center; }
-  .section-kicker.text-left { text-align: left; }
-  .home-hero h1 { margin: 0 0 1.1rem; color: #fff; font-size: clamp(2.25rem, 5.2vw, 4.15rem); line-height: 1.05; }
-  .home-hero-copy > p:not(.hero-kicker) { max-width: 680px; color: rgba(255,255,255,.92); font-size: 1.06rem; line-height: 1.75; margin: 0 0 1.5rem; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.65rem; }
-  .home-hero .btn-outline { color: #fff; border-color: rgba(255,255,255,.55); }
-  .home-hero .btn-outline:hover { background: #fff; color: #221f1f; border-color: #fff; }
-  .hero-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .85rem; margin: 0; padding-top: 1.1rem; border-top: 1px solid rgba(244,223,189,.25); }
-  .hero-metrics dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: #e6d2b5; font-weight: 700; margin-bottom: .15rem; }
-  .hero-metrics dd { margin: 0; font-size: .92rem; color: #fff; font-weight: 700; }
-  .hero-card-stack { display: grid; gap: .9rem; }
-  .mini-product-card { display: grid; grid-template-columns: 88px 1fr; gap: .3rem .85rem; align-items: center; background: rgba(255,255,255,.96); border: 1px solid rgba(176,160,140,.25); border-radius: 16px; padding: .7rem; color: #3d3631; text-decoration: none; box-shadow: 0 18px 44px rgba(0,0,0,.18); transition: transform .2s ease; }
-  .mini-product-card:hover { transform: translateY(-2px); text-decoration: none; }
-  .mini-product-card img { width: 88px; height: 76px; object-fit: cover; border-radius: 12px; grid-row: span 2; }
-  .mini-product-name { font-weight: 700; line-height: 1.3; color: #2b2624; }
-  .mini-product-price { color: #7c664c; font-size: .9rem; }
-
-  .category-showcase-section, .trust-grid-section, .featured-section, .guides-section, .home-faq-section { text-align: center; }
-  .section-lead { max-width: 780px; margin: .45rem auto 1.5rem; color: #5e534a; font-size: 1.04rem; line-height: 1.72; }
-
-  .category-showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 1.1rem; margin-top: 1.25rem; text-align: left; }
-  .category-tile { display: flex; flex-direction: column; overflow: hidden; background: #fff; border-radius: 18px; border: 1px solid rgba(176,160,140,.22); box-shadow: 0 8px 24px rgba(0,0,0,.05); color: inherit; text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
-  .category-tile:hover { transform: translateY(-3px); border-color: #8c7356; text-decoration: none; }
-  .category-tile img { width: 100%; height: 190px; object-fit: cover; }
-  .category-tile-body { padding: 1.05rem; display: flex; flex-direction: column; flex: 1; }
-  .category-tile-meta { margin: 0 0 .35rem; color: #8c7356; font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-  .category-tile-body h3 { margin: 0 0 .4rem; color: #3b332e; font-size: 1.12rem; }
-  .category-tile-caption { margin: 0; color: #5e534a; font-size: .9rem; line-height: 1.55; }
-
-  .quick-discovery-grid { display: grid; grid-template-columns: 1fr; gap: 1.15rem; margin-top: 1.5rem; text-align: left; }
-  .discovery-box { background: #fff; border: 1px solid rgba(176,160,140,.24); border-radius: 20px; padding: 1.35rem; box-shadow: 0 6px 20px rgba(0,0,0,.04); }
-  .discovery-kicker { margin: 0 0 .25rem; color: #8c7356; font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-  .discovery-box h3 { margin: 0 0 1rem; color: #3b332e; font-size: 1.2rem; }
-  .budget-pill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: .7rem; }
-  .budget-pill { display: flex; flex-direction: column; gap: .2rem; padding: .85rem .95rem; border-radius: 14px; background: #fffaf4; border: 1px solid rgba(176,160,140,.3); color: #3b332e; text-decoration: none; transition: background .2s ease, border-color .2s ease; }
-  .budget-pill:hover { background: #2b2624; border-color: #2b2624; color: #f4dfbd; text-decoration: none; }
-  .budget-pill strong { font-size: .95rem; }
-  .budget-pill span { font-size: .82rem; color: #665b52; line-height: 1.4; }
-  .budget-pill:hover span { color: rgba(255,250,244,.82); }
-  .shape-pill-grid { display: flex; flex-wrap: wrap; gap: .55rem; }
-  .shape-pill { display: inline-flex; align-items: center; padding: .55rem .9rem; border-radius: 999px; background: #fffaf4; border: 1px solid rgba(140,115,86,.34); color: #3b332e; font-size: .88rem; font-weight: 700; text-decoration: none; transition: background .2s ease, color .2s ease; }
-  .shape-pill:hover { background: #2b2624; border-color: #2b2624; color: #f4dfbd; text-decoration: none; }
-
-  .education-section { display: grid; gap: 2rem; }
-  .education-intro-card { display: grid; gap: 1.5rem; padding: clamp(1.4rem, 3.5vw, 2.35rem); background: #fff; border: 1px solid rgba(176,160,140,.26); border-radius: 24px; box-shadow: 0 8px 26px rgba(0,0,0,.04); }
-  .education-intro-card h2 { margin: 0 0 .8rem; color: #3b332e; font-size: clamp(1.6rem, 3.4vw, 2.25rem); }
-  .education-intro-card p { margin: 0 0 .9rem; color: #4d453f; line-height: 1.78; font-size: 1rem; }
-  .education-links { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; margin-top: 1rem; }
-  .education-links a { color: #7c664c; font-weight: 800; font-size: .93rem; }
-  .comparison-wrap { overflow-x: auto; }
-  .comparison-wrap table { width: 100%; border-collapse: collapse; font-size: .9rem; background: #fffaf4; border-radius: 14px; overflow: hidden; }
-  .comparison-wrap th, .comparison-wrap td { padding: .72rem .8rem; border: 1px solid rgba(176,160,140,.25); text-align: left; vertical-align: top; color: #4a433d; line-height: 1.5; }
-  .comparison-wrap th { background: #2b2624; color: #f4dfbd; font-weight: 800; }
-
-  .why-choose-block { text-align: center; }
-  .why-choose-block h2 { color: #3b332e; margin-bottom: .35rem; }
-  .benefit-kicker { margin: 0 0 .35rem !important; color: #8c7356 !important; font-size: .74rem !important; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-
-  .trust-grid, .featured-grid, .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px,1fr)); gap: 1.15rem; margin-top: 1.25rem; text-align: left; }
-  .trust-grid article { background: #fff; border-radius: 18px; padding: 1.4rem; border: 1px solid rgba(176,160,140,.24); box-shadow: 0 8px 24px rgba(0,0,0,.04); }
-  .trust-grid h3 { color: #3b332e; font-size: 1.12rem; }
-  .trust-grid p { color: #5e534a; margin: 0; line-height: 1.7; font-size: .96rem; }
-  .featured-card { overflow: hidden; background: #fff; border-radius: 16px; border: 1px solid rgba(176,160,140,.18); box-shadow: 0 8px 24px rgba(0,0,0,.06); transition: transform .2s ease; }
-  .featured-card:hover { transform: translateY(-3px); }
-  .featured-card a { display: grid; color: inherit; text-decoration: none; height: 100%; }
-  .featured-card img { width: 100%; height: 220px; object-fit: cover; }
-  .featured-card div { padding: 1.05rem; }
-  .featured-card p { margin: 0 0 .35rem; color: #8c7356; font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-  .featured-card h3 { margin: 0 0 .65rem; font-size: 1.05rem; color: #3b332e; line-height: 1.35; }
-  .featured-card strong { color: #7c664c; font-size: 1rem; }
-  .section-cta-row { display: flex; flex-wrap: wrap; gap: .85rem; justify-content: center; margin-top: 1.75rem; }
-  .guide-card { background: #fff; border: 1px solid rgba(176,160,140,.25); border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.04); transition: transform .2s ease; }
-  .guide-card:hover { transform: translateY(-3px); }
-  .guide-card a { display: flex; flex-direction: column; height: 100%; padding: 1.4rem; color: inherit; text-decoration: none; }
-  .guide-kicker { margin: 0 0 .35rem; color: #8c7356; font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-  .guide-card h3 { margin: 0 0 .55rem; color: #3b332e; font-size: 1.18rem; line-height: 1.3; }
-  .guide-summary { margin: 0 0 1rem; color: #5e534a; line-height: 1.65; font-size: .95rem; flex: 1; }
-  .guide-link { color: #7c664c; font-weight: 700; font-size: .92rem; }
-
-  .faq-accordion-list { display: grid; gap: .8rem; max-width: 920px; margin: 1.25rem auto 0; text-align: left; }
-  .faq-accordion { background: #fff; border: 1px solid rgba(176,160,140,.28); border-radius: 16px; padding: 1.05rem 1.25rem; box-shadow: 0 4px 14px rgba(0,0,0,.03); }
-  .faq-accordion[open] { background: #fffaf4; border-color: #8c7356; }
-  .faq-accordion summary { cursor: pointer; font-weight: 800; color: #3b332e; font-size: 1.04rem; line-height: 1.45; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-  .faq-accordion summary::-webkit-details-marker { display: none; }
-  .faq-accordion summary::after { content: '+'; color: #8c7356; font-size: 1.35rem; font-weight: 700; flex-shrink: 0; }
-  .faq-accordion[open] summary::after { content: '−'; }
-  .faq-accordion p { margin: .8rem 0 0; color: #4f463f; line-height: 1.75; font-size: .97rem; }
-
-  @media (min-width: 900px) {
-    .home-hero-grid { grid-template-columns: minmax(0,1.12fr) minmax(340px,.78fr); }
-    .quick-discovery-grid { grid-template-columns: 1.15fr .85fr; }
-    .education-intro-card { grid-template-columns: 1fr 1.05fr; align-items: start; }
-  }
+  .guides-section,.home-faq-section{text-align:center}
+  .section-kicker{margin:0 0 .5rem;color:#8c7356;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+  .section-lead{max-width:780px;margin:.45rem auto 1.5rem;color:#5e534a;font-size:1.02rem;line-height:1.72}
+  .guides-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1.15rem;margin-top:1.25rem;text-align:left}
+  .guide-card{background:#fff;border:1px solid rgba(176,160,140,.25);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.04);transition:transform .2s ease,border-color .2s ease}
+  .guide-card:hover{transform:translateY(-3px);border-color:#a68b68}
+  .guide-card a{display:flex;flex-direction:column;height:100%;padding:1.4rem;color:inherit;text-decoration:none}
+  .guide-kicker{margin:0 0 .35rem;color:#8c7356;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .guide-card h3{margin:0 0 .55rem;color:#3b332e;font-size:1.18rem;line-height:1.3}
+  .guide-summary{margin:0 0 1rem;color:#5e534a;line-height:1.65;font-size:.94rem;flex:1}
+  .guide-link{color:#7c664c;font-weight:700;font-size:.9rem}
+  .faq-accordion-list{display:grid;gap:.8rem;max-width:920px;margin:1.25rem auto 0;text-align:left}
+  .faq-accordion{background:#fff;border:1px solid rgba(176,160,140,.28);border-radius:16px;padding:1.05rem 1.25rem;box-shadow:0 4px 14px rgba(0,0,0,.03)}
+  .faq-accordion[open]{background:#fffaf4;border-color:#8c7356}
+  .faq-accordion summary{cursor:pointer;font-weight:800;color:#3b332e;font-size:1.02rem;line-height:1.45;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .faq-accordion summary::-webkit-details-marker{display:none}
+  .faq-accordion summary::after{content:'+';color:#8c7356;font-size:1.35rem;font-weight:700;flex-shrink:0}
+  .faq-accordion[open] summary::after{content:'−'}
+  .faq-accordion p{margin:.8rem 0 0;color:#4f463f;line-height:1.75;font-size:.96rem}
+  @media(prefers-reduced-motion:reduce){.guide-card{transition:none}}
 </style>

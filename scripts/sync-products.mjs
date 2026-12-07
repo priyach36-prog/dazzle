@@ -20,6 +20,13 @@ function validateProduct(product, sourceFile, seenIds) {
   assert(!seenIds.has(product.id), `${sourceLabel}: duplicate product id '${product.id}'.`);
   seenIds.add(product.id);
   assert(Array.isArray(product.additionalImages), `${sourceLabel}: additionalImages must be an array.`);
+  assert(product.imagePortfolio === undefined || Array.isArray(product.imagePortfolio), `${sourceLabel}: imagePortfolio must be an array when provided.`);
+  const portfolioImages = (product.imagePortfolio || []).map((view, index) => {
+    assert(view && typeof view === 'object', `${sourceLabel}: imagePortfolio[${index}] must be an object.`);
+    assert(typeof view.image === 'string' && view.image.startsWith('/'), `${sourceLabel}: imagePortfolio[${index}].image must be a public image path.`);
+    assert(typeof view.label === 'string' && view.label.trim(), `${sourceLabel}: imagePortfolio[${index}].label is required.`);
+    return view.image;
+  });
   assert(typeof product.priceValue === 'number' && product.priceValue >= 0, `${sourceLabel}: priceValue must be a non-negative number.`);
   assert(typeof product.popularityScore === 'number', `${sourceLabel}: popularityScore must be a number.`);
   assert(!Number.isNaN(new Date(product.dateAdded).getTime()), `${sourceLabel}: dateAdded must be a valid date string.`);

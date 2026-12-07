@@ -1,5 +1,4 @@
 ---
-// src/components/FloatingConcierge.astro
 import { businessContact } from '../data/businessContact.js';
 
 const defaultMessage =
@@ -83,25 +82,53 @@ const whatsappHref = `https://wa.me/${businessContact.directMessageNumber}?text=
     color: #2b2624;
   }
 
+  .concierge-btn:focus-visible {
+    outline: 2px solid #9b7b56;
+    outline-offset: 3px;
+  }
+
   @media (max-width: 640px) {
+    :global(body) {
+      padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+    }
+
     .floating-concierge {
-      left: 0.75rem;
-      right: 0.75rem;
-      bottom: 0.75rem;
+      left: 0;
+      right: 0;
+      bottom: 0;
       justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0.75rem calc(0.65rem + env(safe-area-inset-bottom));
+      background: rgba(251, 247, 241, 0.96);
+      border-top: 1px solid rgba(91, 73, 54, 0.14);
+      box-shadow: 0 -10px 28px rgba(34, 31, 31, 0.12);
+      backdrop-filter: blur(12px);
     }
 
     .concierge-btn {
-      flex: 1;
+      flex: 1 1 0;
+      min-width: 0;
       justify-content: center;
-      padding: 0.68rem 0.85rem;
-      font-size: 0.82rem;
+      gap: 0.35rem;
+      padding: 0.68rem 0.5rem;
+      font-size: clamp(0.68rem, 2.8vw, 0.78rem);
+      white-space: nowrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .concierge-btn {
+      transition: none;
     }
   }
 
   @media print {
     .floating-concierge {
       display: none;
+    }
+
+    :global(body) {
+      padding-bottom: 0;
     }
   }
 </style>

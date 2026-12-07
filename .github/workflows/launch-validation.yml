@@ -38,6 +38,9 @@ jobs:
       - name: Check product media
         run: npm run check:product-media
 
+      - name: Check catalogue budget filters
+        run: npm run check:budget-filters
+
       - name: Check generated content drift
         run: npm run check:generated-content
 

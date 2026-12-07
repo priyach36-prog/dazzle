@@ -49,7 +49,7 @@ From `/admin/`:
 2. Click **New Product**.
 3. Fill the required fields.
 4. Upload or select a main image.
-5. Add gallery images if available.
+5. Add supporting images in **Gallery Images** for older/simple records, or use **Product Portfolio (Labelled Views)** to add a named view, photo, alt text, and caption for each angle.
 6. Save the entry.
 7. Publish or submit for review, depending on editorial workflow settings.
 
@@ -63,6 +63,8 @@ Product images in `/admin/` → **Products** now connect directly to the product
 public/images/products
 ```
 
+New images uploaded through the CMS are optimised to WebP at quality 84 with embedded metadata stripped, reducing storefront payloads. Existing files are not rewritten automatically.
+
 The public URL path will be:
 
 ```txt
@@ -71,7 +73,19 @@ The public URL path will be:
 
 Use lowercase kebab-case filenames matching the product ID (for example `/images/products/oval-solitaire-laboratory-grown-diamond-ring-main.jpg` and supporting angles `-profile.jpg`, `-detail.jpg`, `-hand.jpg`).
 
-When editing a product in `/admin/`, the live preview pane displays the primary photo, gallery thumbnails, and metal/stone/cut specifications side by side—and automatically flags shared legacy placeholder images, mismatched gallery images, or missing supporting shots before you publish.
+When editing a product in `/admin/`, the live preview pane displays the hero photo, labelled portfolio thumbnails, captions, and metal/stone/cut specifications side by side—and flags shared legacy placeholder images, mismatched gallery images, duplicate paths, or missing supporting views before you publish.
+
+Each product page now presents a complete visual portfolio: a large selectable hero image, labelled view thumbnails, captions, a current-view counter, and a keyboard-friendly full-screen viewer with previous/next navigation. Existing `additionalImages` remain supported, so older product records do not need to be migrated immediately.
+
+Recommended portfolio coverage for each piece:
+
+- Hero / full product view
+- Side or rear profile showing the setting, clasp, or construction
+- Macro diamond and craftsmanship detail
+- On-model / on-hand scale view
+- Optional lifestyle or packaging image
+
+Every image must depict the same exact design, metal colour, stone shape/count, and setting. Do not fill a portfolio with unrelated stock photos or generated variations.
 
 To audit photography coverage or generate/import specification-matched studio images in bulk:
 
@@ -79,15 +93,25 @@ To audit photography coverage or generate/import specification-matched studio im
 # Refresh the 53-product photography manifest and spec-matched studio prompts
 npm run photos:manifest
 
-# Generate specification-matched studio photos via Gemini or OpenAI API and sync JSONs
+# Generate a hero image only for products needing unique photography
 GEMINI_API_KEY=... npm run photos:generate -- --generate --all --apply
+
+# Generate a hero plus a reference-guided multi-angle portfolio for one product
+OPENAI_API_KEY=... npm run photos:generate -- --generate --id oval-solitaire-laboratory-grown-diamond-ring --portfolio --apply
+
+# Shortcut (same options can be appended after --)
+OPENAI_API_KEY=... npm run photos:generate:portfolio -- --id oval-solitaire-laboratory-grown-diamond-ring --apply
+
+# Generate multi-angle portfolios for a category (review API usage before batch runs)
+OPENAI_API_KEY=... npm run photos:generate -- --generate --category rings --portfolio --apply
 # (or target one category: --category rings | necklaces | earrings | bracelets | custom)
 
-# Import real photographer studio shoots (<product-id>-main.jpg, -detail.jpg, -model.jpg)
+# Import real photographer studio shoots (<product-id>-main.jpg, -detail.jpg, -profile.jpg, -model.jpg)
+# Supporting files are saved as labelled Product Portfolio views.
 npm run photos:import -- --dir ./studio-shoot --apply
 ```
 
-The launch and media audits (`npm run check:product-media`, `npm run check:all`) verify that every referenced image exists, is non-empty, and flag cross-product reuse or metal/cut/category mismatches. Do not publish a product with missing image paths.
+The launch and media audits (`npm run check:product-media`, `npm run check:all`) verify that every referenced image exists and is non-empty, and report cross-product reuse or metal/cut/category mismatches. The default media check reports these quality gaps as warnings so the current legacy catalogue can still build; `npm run check:product-media:strict` treats warnings as failures. Do not publish a product with a missing image or a photo that depicts a different design.
 
 ## Blog editing
 
@@ -123,7 +147,7 @@ It generates:
 src/data/businessContact.js
 ```
 
-This means the contact data has a clean JSON source of truth. The CMS config still needs a final accepted update before business contact fields appear in `/admin/`.
+The **Site Settings** collection in `/admin/` exposes the business contact fields and the site name / canonical URL fields. These settings are stored in the JSON source files above and regenerated into the storefront data by `npm run sync:settings`. After changing either record, verify the generated values and the public header/footer before publishing.
 
 ## Build/deploy commands
 
@@ -141,13 +165,11 @@ npm run check:launch
 
 The admin panel currently manages:
 
-- Products (including product details, pricing, metal / diamond specifications, tags, made-to-order status, lead time, and image galleries)
+- Products (including product details, pricing, metal / diamond specifications, tags, made-to-order status, lead time, legacy galleries, and labelled multi-image portfolios)
 - Blog articles
 - Policies page
-
-The content architecture now supports generated settings for:
-
-- Business contact details
+- Business Contact settings (phone, WhatsApp, email, address, service area, business hours, and social links)
+- Site Config (site name and canonical production URL)
 
 ## Launch gaps to close
 
