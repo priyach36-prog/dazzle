@@ -9,8 +9,6 @@ import HomepageVisualIntro from '../components/HomepageVisualIntro.astro';
 import ProductTreeNav from '../components/ProductTreeNav.astro';
 import ShoppingBenefitsBar from '../components/ShoppingBenefitsBar.astro';
 import TagBrowseBar from '../components/TagBrowseBar.astro';
-import { trustPillars } from '../data/brandTrust.js';
-import { businessContact } from '../data/businessContact.js';
 import { jewelryItems } from '../data/jewelry.js';
 
 const featured = jewelryItems
@@ -19,106 +17,6 @@ const featured = jewelryItems
   .slice(0, 8);
 
 const heroHighlightImage = '/images/collection-rings.png';
-
-const formatInr = (value) => `₹${Number(value).toLocaleString('en-IN')}`;
-
-const categoryShowcaseMeta = [
-  {
-    key: 'rings',
-    name: 'Diamond Rings',
-    caption: 'Engagement solitaires, hidden halos, three-stone & daily bands',
-    image: '/images/collection-rings.png',
-    href: '/collections/rings/',
-  },
-  {
-    key: 'necklaces',
-    name: 'Pendants & Neckpieces',
-    caption: 'Solitaire drops, emerald bars, bezels & collarbone everyday chains',
-    image: '/images/collection-necklaces.png',
-    href: '/collections/necklaces/',
-  },
-  {
-    key: 'earrings',
-    name: 'Diamond Earrings',
-    caption: 'Pair-matched screw-back studs, hinged huggies & festive drops',
-    image: '/images/collection-earrings.png',
-    href: '/collections/earrings/',
-  },
-  {
-    key: 'bracelets',
-    name: 'Tennis Bracelets & Bangles',
-    caption: 'Fluid articulated tennis lines, station chains & hinged bangles',
-    image: '/images/collection-bracelets.png',
-    href: '/collections/bracelets/',
-  },
-  {
-    key: 'custom',
-    name: 'Bespoke Commissions',
-    caption: 'Custom 3D CAD engagement rings, bridal suites & heirloom designs',
-    image: '/images/collection-custom.webp',
-    href: '/collections/custom/',
-  },
-];
-
-const categoryShowcase = categoryShowcaseMeta.map((cat) => {
-  const items = jewelryItems.filter((item) => item.category === cat.key);
-  const priced = items.map((item) => item.priceValue).filter((v) => Number.isFinite(v) && v > 0);
-  const minPrice = priced.length ? Math.min(...priced) : null;
-  return {
-    ...cat,
-    count: items.length,
-    priceNote: minPrice ? `From ${formatInr(minPrice)}` : 'Custom INR Quote',
-  };
-});
-
-const budgetRanges = [
-  { label: 'Under ₹50,000', sub: 'Daily studs, pendants & nose pins', href: '/collections/?budget=under-50k' },
-  { label: '₹50,000 – ₹1,00,000', sub: 'Engagement solitaires & halos', href: '/collections/?budget=50k-100k' },
-  { label: '₹1,00,000 – ₹2,00,000', sub: 'Statement rings & tennis bracelets', href: '/collections/?budget=100k-200k' },
-  { label: 'Above ₹2,00,000', sub: 'High-carat solitaires & bridal suites', href: '/collections/?budget=above-200k' },
-];
-
-const diamondShapes = [
-  { label: 'Round Brilliant', href: '/tags/round-cut/' },
-  { label: 'Oval Cut', href: '/tags/oval-cut/' },
-  { label: 'Emerald Cut', href: '/tags/emerald-cut/' },
-  { label: 'Pear Cut', href: '/tags/pear-cut/' },
-  { label: 'Cushion Cut', href: '/tags/cushion-cut/' },
-  { label: 'Marquise Cut', href: '/tags/marquise-cut/' },
-  { label: 'Princess Cut', href: '/tags/princess-cut/' },
-  { label: 'Radiant Cut', href: '/tags/radiant-cut/' },
-];
-
-const whyChooseBenefits = [
-  {
-    kicker: 'Transparent INR Savings',
-    title: '60–85% Lower Pricing Than Equivalent Mined Stones',
-    text: 'Growing diamonds above ground removes deep-earth mining and multi-tier brokerage overhead. An IGI-certified 1.00 ct E–VS1 Ideal-cut laboratory-grown solitaire in 18K gold typically sits around ₹75,000–₹1,15,000 versus ₹4,50,000–₹7,00,000+ for an equivalent mined solitaire.',
-  },
-  {
-    kicker: 'Optical & Crystal Parity',
-    title: 'Identical 4Cs Grading & High Type IIa Purity',
-    text: 'Laboratory-grown diamonds share the exact cubic carbon crystal lattice (Mohs 10 hardness, 2.417 refractive index) as mined diamonds and are graded by IGI and GIA on the identical 4Cs scale—with many achieving nitrogen-free Type IIa optical brightness.',
-  },
-  {
-    kicker: 'Zero Mining Overhead',
-    title: 'Controlled CVD & HPHT Above-Ground Origin',
-    text: 'Created atom by atom in precision CVD or HPHT reactors without open-pit excavation. Every Dazzle piece discloses growth origin plainly on its IGI report, written quotation, and final GST tax invoice.',
-  },
-  {
-    kicker: 'Wearable Indian Luxury',
-    title: 'Crafted in BIS HUID Gold & Pt 950 Platinum',
-    text: 'Engineered for Indian daily and festive life—from low-snag bezels and cathedral rings that glide past silk sarees to secure screw-back studs and double-clasp tennis bracelets you wear every week instead of locking away.',
-  },
-];
-
-const comparisonRows = [
-  ['Crystal Structure', 'Pure carbon (C) cubic lattice', 'Pure carbon (C) cubic lattice', 'Zirconium dioxide (CZ) or silicon carbide'],
-  ['Mohs Hardness', '10 / 10 (scratch-resistant)', '10 / 10 (scratch-resistant)', '8–8.5 (CZ) or 9.25 (Moissanite)'],
-  ['Optical Brilliance', 'Refractive index 2.417; crisp fire', 'Refractive index 2.417; crisp fire', 'CZ clouds; Moissanite has double flash'],
-  ['Certification', 'IGI / GIA 4Cs + LG girdle laser', 'GIA / IGI 4Cs + girdle laser', 'No standard diamond 4Cs certificate'],
-  ['1.00 ct E–VS1 18K Gold Ring (India)', 'Approx. ₹75,000 – ₹1,15,000', 'Approx. ₹4,50,000 – ₹7,00,000+', '₹2,000 – ₹35,000'],
-];
 
 const editorialGuides = [
   {
@@ -194,10 +92,6 @@ const homepageFaqs = [
   },
 ];
 
-const heroWhatsappMessage =
-  'Hello Dazzle, I would like a shortlist of IGI/GIA certified laboratory-grown diamond jewellery in INR.';
-const heroWhatsappHref = `https://wa.me/${businessContact.directMessageNumber}?text=${encodeURIComponent(heroWhatsappMessage)}`;
-
 const homeTitle = 'Certified Laboratory-Grown Diamond Jewellery India';
 const homeDescription =
   'Shop laboratory-grown diamond rings, pendants & earrings from ₹18,000. All 1 ct+ diamonds IGI/GIA certified, BIS HUID hallmarked gold with certificates & insured delivery.';
@@ -218,6 +112,11 @@ const homeDescription =
   />
 
   <HomepageVisualIntro />
+
+  <section class="container homepage-proof">
+    <ComplianceNote />
+    <ShoppingBenefitsBar compact={true} />
+  </section>
 
   <section class="container">
     <ConsultationPath />
