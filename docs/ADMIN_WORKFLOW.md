@@ -10,17 +10,18 @@ After deployment, open:
 /admin/
 ```
 
-The admin panel uses Decap CMS. It writes content back into this repository through Git/Netlify integration.
+The admin panel uses Decap CMS. It writes content back into this repository through Git/Netlify integration. The admin page loads the Netlify Identity widget; Netlify Identity and Git Gateway must still be enabled in the Netlify site settings.
 
 ## Netlify setup required
 
 Before non-technical admins can log in:
 
-1. Deploy this branch to Netlify.
+1. Connect the GitHub repository to a Netlify site and deploy the production branch.
 2. Enable Netlify Identity for the site.
 3. Enable Git Gateway.
 4. Invite the admin user by email.
 5. Confirm that `/admin/` opens and prompts for login.
+6. Confirm the Git Gateway branch matches the branch configured in `public/admin/config.yml` (currently `main` for production).
 
 Local editing can use Decap's local backend if needed, but production admin login requires Netlify Identity + Git Gateway.
 
@@ -122,7 +123,7 @@ npm run check:launch
 
 The admin panel currently manages:
 
-- Products
+- Products (including product details, pricing, metal / diamond specifications, tags, made-to-order status, lead time, and image galleries)
 - Blog articles
 - Policies page
 
