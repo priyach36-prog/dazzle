@@ -12,6 +12,15 @@ publish_mode: editorial_workflow
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
 
+# Optimise new uploads before committing them to the repository.
+media_processing:
+  enabled: true
+  format:
+    enabled: true
+    default: webp
+  quality: 84
+  strip_metadata: true
+
 site_url: "https://mydazzle.in"
 display_url: "https://mydazzle.in"
 logo_url: "/images/logo-diamond.png"
@@ -73,6 +82,17 @@ collections:
           choose_url: false
           media_folder: "/public/images/products"
           public_folder: "/images/products"
+      - label: "Product Portfolio (Labelled Views)"
+        name: "imagePortfolio"
+        widget: "list"
+        required: false
+        summary: "{{fields.label}}"
+        hint: "Add multiple photographs of this SAME jewellery piece. Recommended: Side profile, diamond detail, on-model scale, clasp/chain, lifestyle. Every photo must match the product metal, stone and setting."
+        fields:
+          - { label: "View Label", name: "label", widget: "string", hint: "Example: Side profile, Diamond detail, On-hand scale, On-model view." }
+          - { label: "Photo", name: "image", widget: "image", choose_url: false, media_folder: "/public/images/products", public_folder: "/images/products" }
+          - { label: "Alt Text", name: "altText", widget: "string", required: false }
+          - { label: "Caption", name: "caption", widget: "string", required: false }
       - { label: "Short Description", name: "description", widget: "text" }
       - { label: "Display Price", name: "price", widget: "string" }
       - { label: "Numeric Price", name: "priceValue", widget: "number", value_type: "int", min: 0 }

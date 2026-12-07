@@ -25,7 +25,9 @@
     "check:routes": "node scripts/check-route-inventory.mjs",
     "check:release": "node scripts/check-release.mjs",
     "check:seo": "npm run sync:content && astro check",
-    "check:all": "npm run check:generated-content && npm run test:worker && npm run check:launch && npm run check:product-media && npm run check:merchant && npm run check:copy && npm run check:routes && npm run build"
+    "check:budget-filters": "node scripts/check-budget-filters.mjs",
+    "photos:generate:portfolio": "node scripts/generate-product-photos.mjs --generate --portfolio",
+    "check:all": "npm run check:generated-content && npm run test:worker && npm run check:budget-filters && npm run check:launch && npm run check:product-media && npm run check:merchant && npm run check:copy && npm run check:routes && npm run build"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.4.2",

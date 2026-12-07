@@ -41,6 +41,9 @@ jobs:
       - name: Check product media
         run: npm run check:product-media
 
+      - name: Check catalogue budget filters
+        run: npm run check:budget-filters
+
       - name: Check merchant readiness
         run: npm run check:merchant
 

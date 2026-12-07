@@ -51,6 +51,7 @@ function parseArgs(argv) {
   const args = {
     manifest: false,
     generate: false,
+    portfolio: false,
     importMode: false,
     all: false,
     apply: false,
@@ -68,6 +69,7 @@ function parseArgs(argv) {
     const token = argv[i];
     if (token === '--manifest') args.manifest = true;
     else if (token === '--generate') args.generate = true;
+    else if (token === '--portfolio') args.portfolio = true;
     else if (token === '--import') args.importMode = true;
     else if (token === '--all') args.all = true;
     else if (token === '--apply') args.apply = true;
@@ -102,13 +104,14 @@ Usage:
   npm run photos:manifest
   CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... npm run photos:generate -- --generate --all --limit 5 --apply
   npm run photos:generate -- --generate --all --limit 2 --provider pollinations --apply
+  node scripts/generate-product-photos.mjs --generate --id oval-solitaire-laboratory-grown-diamond-ring --portfolio --apply
   node scripts/generate-product-photos.mjs --generate --category rings --limit 5 --apply
-  node scripts/generate-product-photos.mjs --generate --id oval-solitaire-laboratory-grown-diamond-ring --apply
   node scripts/generate-product-photos.mjs --import --dir ./incoming-photos --apply
 
 Options:
   --manifest            Rebuild docs/product-photography-manifest.json and .md from product JSONs
-  --generate            Generate studio images from each product's exact specifications
+  --generate            Generate a product-specific hero studio image
+  --portfolio           Also generate labelled supporting views (profile, detail, and on-model/scale)
   --import              Import real studio photos from --dir (<product-id>-main.<ext>, etc.)
   --id <product-id>     Target a specific product ID (repeatable)
   --category <cat>      Target one category: rings, necklaces, bracelets, earrings, custom
@@ -258,13 +261,48 @@ function cleanMismatchedGalleryImages(productId, existingGallery) {
   });
 }
 
-async function generateWithGemini(prompt, modelName) {
+async function generateWithGemini(prompt, modelName, referenceImage = null) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error('GEMINI_API_KEY environment variable is required for --provider gemini.');
   }
 
-  const model = modelName || process.env.DAZZLE_GEMINI_IMAGE_MODEL || 'imagen-3.0-generate-002';
+  const model = modelName || (
+    referenceImage
+      ? process.env.DAZZLE_GEMINI_REFERENCE_IMAGE_MODEL || 'gemini-2.5-flash-image'
+      : process.env.DAZZLE_GEMINI_IMAGE_MODEL || 'imagen-3.0-generate-002'
+  );
+
+  if (referenceImage) {
+    if (model.startsWith('imagen-')) {
+      throw new Error('Reference-guided portfolio shots require a Gemini image-editing model, such as gemini-2.5-flash-image. Do not use Imagen text-only generation for supporting views.');
+    }
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{
+          parts: [
+            { text: prompt },
+            { inlineData: { mimeType: referenceImage.mimeType || 'image/jpeg', data: referenceImage.buffer.toString('base64') } },
+          ],
+        }],
+        generationConfig: { responseModalities: ['IMAGE'] },
+      }),
+    });
+    if (!response.ok) {
+      const errText = await response.text();
+      throw new Error(`Gemini reference-image API error (${response.status}): ${errText.slice(0, 400)}`);
+    }
+    const payload = await response.json();
+    const parts = payload?.candidates?.[0]?.content?.parts || [];
+    const imagePart = parts.find((part) => part?.inlineData?.data);
+    if (!imagePart) throw new Error('Gemini reference-image response did not include an image.');
+    const mime = imagePart.inlineData.mimeType || 'image/png';
+    const ext = mime.includes('jpeg') || mime.includes('jpg') ? '.jpg' : mime.includes('webp') ? '.webp' : '.png';
+    return { buffer: Buffer.from(imagePart.inlineData.data, 'base64'), ext };
+  }
 
   if (model.startsWith('imagen-')) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:predict?key=${encodeURIComponent(apiKey)}`;
@@ -280,21 +318,16 @@ async function generateWithGemini(prompt, modelName) {
         },
       }),
     });
-
     if (!response.ok) {
       const errText = await response.text();
       throw new Error(`Gemini Imagen API error (${response.status}): ${errText.slice(0, 400)}`);
     }
-
     const payload = await response.json();
     const b64 = payload?.predictions?.[0]?.bytesBase64Encoded;
-    if (!b64) {
-      throw new Error('Gemini Imagen response did not contain image bytes.');
-    }
+    if (!b64) throw new Error('Gemini Imagen response did not contain image bytes.');
     return { buffer: Buffer.from(b64, 'base64'), ext: '.jpg' };
   }
 
-  // Gemini multimodal generateContent image output (e.g. gemini-2.5-flash-image / gemini-2.0-flash-exp-image-generation)
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const response = await fetch(endpoint, {
     method: 'POST',
@@ -304,18 +337,14 @@ async function generateWithGemini(prompt, modelName) {
       generationConfig: { responseModalities: ['IMAGE'] },
     }),
   });
-
   if (!response.ok) {
     const errText = await response.text();
-    throw new Error(`Gemini generateContent API error (${response.status}): ${errText.slice(0, 400)}`);
+    throw new Error(`Gemini generateContent image API error (${response.status}): ${errText.slice(0, 400)}`);
   }
-
   const payload = await response.json();
   const parts = payload?.candidates?.[0]?.content?.parts || [];
   const imagePart = parts.find((part) => part?.inlineData?.data);
-  if (!imagePart) {
-    throw new Error('Gemini response did not include an inline image part.');
-  }
+  if (!imagePart) throw new Error('Gemini response did not include an inline image part.');
   const mime = imagePart.inlineData.mimeType || 'image/png';
   const ext = mime.includes('jpeg') || mime.includes('jpg') ? '.jpg' : mime.includes('webp') ? '.webp' : '.png';
   return { buffer: Buffer.from(imagePart.inlineData.data, 'base64'), ext };
@@ -391,6 +420,28 @@ async function generateWithPollinations(prompt, modelName) {
   return { buffer: Buffer.from(arrayBuf), ext };
 }
 
+function getPortfolioViewLabel(suffix) {
+  const labels = {
+    profile: 'Side profile',
+    detail: 'Craftsmanship detail',
+    hand: 'On-hand scale',
+    wrist: 'On-wrist scale',
+    model: 'On-model view',
+    chain: 'Chain & clasp',
+    clasp: 'Clasp detail',
+    stones: 'Stone comparison',
+    top: 'Top-down three-quarter view',
+    lifestyle: 'Editorial lifestyle view',
+  };
+  return labels[suffix] || `Additional view ${suffix}`;
+}
+
+async function runGenerateImage(provider, prompt, modelName, referenceImage = null) {
+  if (provider === 'cloudflare') return generateWithCloudflare(prompt, modelName);
+  if (provider === 'pollinations') return generateWithPollinations(prompt, modelName);
+  return generateWithGemini(prompt, modelName, referenceImage);
+}
+
 async function runGenerateMode(args, records) {
   const manifest = buildCatalogPhotographyManifest(records.map((r) => r.data));
   const recordById = new Map(records.map((r) => [r.data.id, r]));
@@ -400,17 +451,14 @@ async function runGenerateMode(args, records) {
     const wanted = new Set(args.ids);
     targets = targets.filter((p) => wanted.has(p.id));
   } else if (args.category) {
-    targets = targets.filter((p) => p.category === args.category && (args.overwrite || p.status === 'needs-unique-photo'));
+    targets = targets.filter((p) => p.category === args.category && (args.overwrite || p.status === 'needs-unique-photo' || (args.portfolio && p.portfolioCount < 3)));
   } else if (args.all) {
-    targets = targets.filter((p) => args.overwrite || p.status === 'needs-unique-photo');
+    targets = targets.filter((p) => args.overwrite || p.status === 'needs-unique-photo' || (args.portfolio && p.portfolioCount < 3));
   } else {
     throw new Error('Specify --id <product-id>, --category <category>, or --all when using --generate.');
   }
 
-  if (Number.isFinite(args.limit)) {
-    targets = targets.slice(0, args.limit);
-  }
-
+  if (Number.isFinite(args.limit)) targets = targets.slice(0, args.limit);
   if (targets.length === 0) {
     console.log('No matching products need image generation.');
     return;
@@ -424,51 +472,100 @@ async function runGenerateMode(args, records) {
         ? 'gemini'
         : 'cloudflare');
 
-  console.log(`Preparing to generate ${targets.length} product photograph(s) via provider '${provider}'...`);
+  console.log(`Preparing ${targets.length} product portfolio(s) via provider '${provider}'...`);
   fs.mkdirSync(publicProductsDir, { recursive: true });
-
   let updatedAnyJson = false;
 
   for (const target of targets) {
+    const record = recordById.get(target.id);
     const targetPublicPath = target.targetMainImage;
     const defaultDiskPath = path.join(repoRoot, 'public', targetPublicPath.replace(/^\//, ''));
+    const mainAlreadyExists = fs.existsSync(defaultDiskPath);
+    const shouldGenerateMain = args.overwrite || !mainAlreadyExists;
+    const existingPortfolio = Array.isArray(record?.data.imagePortfolio) ? record.data.imagePortfolio : [];
+    const supportingPlan = target.supportingShotPlan || [];
+    const existingLabels = new Set(existingPortfolio.map((view) => view?.label).filter(Boolean));
+    const shotsToGenerate = supportingPlan.filter((shot) => {
+      const suffix = path.basename(shot.path, path.extname(shot.path)).slice(target.id.length + 1);
+      return args.overwrite || !existingLabels.has(getPortfolioViewLabel(suffix));
+    });
+    const shouldGeneratePortfolio = args.portfolio && shotsToGenerate.length > 0;
 
-    if (!args.overwrite && fs.existsSync(defaultDiskPath)) {
-      console.log(`Skipping ${target.id}: ${targetPublicPath} already exists (use --overwrite to regenerate).`);
+    if (!shouldGenerateMain && !shouldGeneratePortfolio) {
+      console.log(`Skipping ${target.id}: hero and labelled portfolio are already present (use --overwrite to regenerate).`);
       continue;
     }
 
     if (args.dryRun) {
-      console.log(`\n[dry-run] ${target.id} (${target.category})`);
-      console.log(`  Target: ${targetPublicPath}`);
-      console.log(`  Prompt: ${target.studioPrompt}`);
+      console.log(`
+[dry-run] ${target.id} (${target.category})`);
+      console.log(`  Hero: ${shouldGenerateMain ? targetPublicPath : 'reuse existing ' + targetPublicPath}`);
+      if (shouldGeneratePortfolio) {
+        for (const shot of shotsToGenerate) console.log(`  Portfolio: ${shot.path} — ${shot.shot}`);
+      }
       continue;
     }
 
-    console.log(`Generating ${target.id}...`);
-    const generated =
-      provider === 'cloudflare'
-        ? await generateWithCloudflare(target.studioPrompt, args.model)
-        : provider === 'pollinations'
-          ? await generateWithPollinations(target.studioPrompt, args.model)
-          : await generateWithGemini(target.studioPrompt, args.model);
+    let finalMainPath = targetPublicPath;
+    if (shouldGenerateMain) {
+      console.log(`Generating hero image for ${target.id}...`);
+      const generated = await runGenerateImage(provider, target.studioPrompt, args.model);
+      const finalFilename = `${target.id}-main${generated.ext}`;
+      finalMainPath = `/images/products/${finalFilename}`;
+      fs.writeFileSync(path.join(publicProductsDir, finalFilename), generated.buffer);
+      console.log(`  Saved public/images/products/${finalFilename} (${Math.round(generated.buffer.length / 1024)} KB)`);
+    } else {
+      console.log(`Reusing existing hero image for ${target.id}; generating supporting portfolio views.`);
+    }
 
-    const finalFilename = `${target.id}-main${generated.ext}`;
-    const finalPublicPath = `/images/products/${finalFilename}`;
-    const finalDiskPath = path.join(publicProductsDir, finalFilename);
-
-    fs.writeFileSync(finalDiskPath, generated.buffer);
-    console.log(`  Saved public/images/products/${finalFilename} (${Math.round(generated.buffer.length / 1024)} KB)`);
-
-    if (args.apply) {
-      const record = recordById.get(target.id);
-      if (record) {
-        record.data.mainImage = finalPublicPath;
-        record.data.additionalImages = cleanMismatchedGalleryImages(target.id, record.data.additionalImages);
-        fs.writeFileSync(record.fullPath, `${JSON.stringify(record.data, null, 2)}\n`, 'utf8');
-        updatedAnyJson = true;
-        console.log(`  Updated ${path.relative(repoRoot, record.fullPath)}`);
+    const generatedPortfolio = [];
+    if (shouldGeneratePortfolio) {
+      for (const shot of shotsToGenerate) {
+        const label = getPortfolioViewLabel(path.basename(shot.path, path.extname(shot.path)).slice(target.id.length + 1));
+        const supportingPrompt = [
+          target.studioPrompt,
+          `Create a supporting portfolio photograph labelled "${label}": ${shot.shot}.`,
+          'This must depict the exact same physical jewellery piece as the hero image. Keep identical metal colour, diamond shape and count, stone proportions, prong/basket construction, setting, chain or band geometry, and all design details. Change only the camera angle, crop, or styling required for this view.',
+          'Photorealistic premium jewellery e-commerce photography, no text, no watermark, no extra stones, no altered design, no duplicated jewellery.',
+        ].join(' ');
+        console.log(`  Generating ${label.toLowerCase()}...`);
+        const referencePath = path.join(repoRoot, 'public', finalMainPath.replace(/^\//, ''));
+        if (!fs.existsSync(referencePath)) {
+          throw new Error(`Cannot create a consistent ${label} for ${target.id}: hero reference image is missing at ${referencePath}.`);
+        }
+        const referenceImage = {
+          buffer: fs.readFileSync(referencePath),
+          mimeType: path.extname(referencePath).toLowerCase() === '.png' ? 'image/png' : path.extname(referencePath).toLowerCase() === '.webp' ? 'image/webp' : 'image/jpeg',
+        };
+        const generated = await runGenerateImage(provider, supportingPrompt, args.model, referenceImage);
+        const suffix = path.basename(shot.path, path.extname(shot.path)).slice(target.id.length + 1);
+        const filename = `${target.id}-${suffix}${generated.ext}`;
+        const publicPath = `/images/products/${filename}`;
+        fs.writeFileSync(path.join(publicProductsDir, filename), generated.buffer);
+        generatedPortfolio.push({
+          label,
+          image: publicPath,
+          altText: `${target.name} — ${label}`,
+          caption: shot.shot,
+        });
+        console.log(`    Saved public/images/products/${filename}`);
       }
+    }
+
+    if (args.apply && record) {
+      if (shouldGenerateMain) record.data.mainImage = finalMainPath;
+      record.data.additionalImages = cleanMismatchedGalleryImages(target.id, record.data.additionalImages);
+      if (generatedPortfolio.length > 0) {
+        const existing = Array.isArray(record.data.imagePortfolio) ? record.data.imagePortfolio : [];
+        const generatedPaths = new Set(generatedPortfolio.map((view) => view.image));
+        record.data.imagePortfolio = [
+          ...existing.filter((view) => view && view.image && !generatedPaths.has(view.image)),
+          ...generatedPortfolio,
+        ];
+      }
+      fs.writeFileSync(record.fullPath, `${JSON.stringify(record.data, null, 2)}\\n`, 'utf8');
+      updatedAnyJson = true;
+      console.log(`  Updated ${path.relative(repoRoot, record.fullPath)} with ${generatedPortfolio.length} portfolio view(s).`);
     }
   }
 
@@ -564,13 +661,25 @@ function runImportMode(args, records) {
         record.data.mainImage = copiedMain;
       }
       const cleanExisting = cleanMismatchedGalleryImages(productId, record.data.additionalImages);
-      const mergedGallery = [...new Set([...cleanExisting, ...copiedGallery])].filter(
-        (img) => img !== record.data.mainImage
-      );
-      record.data.additionalImages = mergedGallery;
+      const importedPortfolio = assets.gallery.map((asset) => {
+        const label = getPortfolioViewLabel(asset.suffix);
+        return {
+          label,
+          image: `/images/products/${productId}-${asset.suffix}${asset.ext}`,
+          altText: `${record.data.name} — ${label}`,
+          caption: label,
+        };
+      });
+      const importedPaths = new Set(importedPortfolio.map((view) => view.image));
+      const existingPortfolio = Array.isArray(record.data.imagePortfolio) ? record.data.imagePortfolio : [];
+      record.data.imagePortfolio = [
+        ...existingPortfolio.filter((view) => view && view.image && !importedPaths.has(view.image)),
+        ...importedPortfolio,
+      ];
+      record.data.additionalImages = cleanExisting.filter((imagePath) => imagePath !== record.data.mainImage);
       fs.writeFileSync(record.fullPath, `${JSON.stringify(record.data, null, 2)}\n`, 'utf8');
       updatedAnyJson = true;
-      console.log(`Imported & linked ${productId}: main=${record.data.mainImage} (${mergedGallery.length} gallery)`);
+      console.log(`Imported & linked ${productId}: main=${record.data.mainImage} (${record.data.imagePortfolio.length} labelled portfolio views)`);
     } else {
       console.log(`Copied files for ${productId} (pass --apply to update JSON and sync catalogue).`);
     }

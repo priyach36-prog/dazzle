@@ -42,6 +42,16 @@
             var imageAlt = entry.getIn(['data', 'imageAlt']) || name;
             var rawGallery = entry.getIn(['data', 'additionalImages']);
             var galleryPaths = rawGallery && rawGallery.toJS ? rawGallery.toJS().filter(Boolean) : [];
+            var rawPortfolio = entry.getIn(['data', 'imagePortfolio']);
+            var portfolioEntries = rawPortfolio && rawPortfolio.toJS
+              ? rawPortfolio.toJS().filter(function (view) { return view && view.image; })
+              : [];
+            var portfolioPaths = portfolioEntries.map(function (view) { return view.image; });
+            var galleryItems = portfolioEntries.map(function (view) {
+              return { path: view.image, label: view.label || 'Product view', caption: view.caption || '' };
+            }).concat(galleryPaths.map(function (imagePath, index) {
+              return { path: imagePath, label: 'Additional view ' + (index + 1), caption: '' };
+            }));
             var details = entry.getIn(['data', 'details']);
             var detailsObj = details && details.toJS ? details.toJS() : {};
 
@@ -68,11 +78,27 @@
               );
             }
 
-            if (galleryPaths.length === 0) {
-              alerts.push('No supporting gallery photos yet (add profile, detail, or on-model scale shots for this piece).');
+            if (
+              mainImagePath.startsWith('/images/products/') &&
+              !Object.prototype.hasOwnProperty.call(LEGACY_OWNERS, mainImagePath) &&
+              id &&
+              !mainImagePath.split('/').pop().toLowerCase().startsWith(id.toLowerCase() + '-main.')
+            ) {
+              alerts.push(
+                'Primary photo filename is not product-specific. Use /images/products/' +
+                  id +
+                  '-main.jpg (or .webp) so this design cannot accidentally inherit another product photo.'
+              );
             }
 
-            var mismatchedGallery = galleryPaths.filter(function (p) {
+            if (galleryItems.length === 0) {
+              alerts.push('No supporting gallery photos yet (add profile, detail, or on-model scale shots for this piece).');
+            }
+            if (galleryItems.length > 0 && galleryItems.length < 3) {
+              alerts.push('Portfolio is still light: add at least three supporting views (profile, craftsmanship detail, and on-model/scale) alongside the hero image.');
+            }
+
+            var mismatchedGallery = galleryPaths.concat(portfolioPaths).filter(function (p) {
               return (
                 Object.prototype.hasOwnProperty.call(LEGACY_OWNERS, p) &&
                 LEGACY_OWNERS[p] !== id
@@ -82,7 +108,7 @@
               alerts.push('Gallery contains photos belonging to another product: ' + mismatchedGallery.join(', '));
             }
 
-            var allImages = [mainImagePath].concat(galleryPaths).filter(Boolean);
+            var allImages = [mainImagePath].concat(galleryPaths, portfolioPaths).filter(Boolean);
             if (new Set(allImages).size !== allImages.length) {
               alerts.push('Duplicate image paths found between Main Image and Gallery Images.');
             }
@@ -113,7 +139,7 @@
                       marginBottom: '6px'
                     }
                   },
-                  'Dazzle Photography & Spec Preview · ' + (category || 'product')
+                  'Dazzle Product Portfolio & Spec Preview · ' + (category || 'product')
                 ),
                 h(
                   'h1',
@@ -218,37 +244,46 @@
                       'div',
                       {
                         key: 'main-path',
-                        style: { fontSize: '12px', color: '#7b7169', textAlign: 'center', marginBottom: galleryPaths.length ? '14px' : '0' }
+                        style: { fontSize: '12px', color: '#7b7169', textAlign: 'center', marginBottom: galleryItems.length ? '14px' : '0' }
                       },
                       'Main: ' + (mainImagePath || 'Not set')
                     ),
-                    galleryPaths.length > 0
+                    galleryItems.length > 0
                       ? h(
                           'div',
                           {
                             key: 'gallery',
                             style: {
-                              display: 'flex',
-                              flexWrap: 'wrap',
+                              display: 'grid',
+                              gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))',
                               gap: '10px',
-                              justifyContent: 'center'
+                              marginTop: '14px'
                             }
                           },
-                          galleryPaths.map(function (gPath, idx) {
-                            var gAsset = getAsset(gPath);
-                            return h('img', {
-                              key: idx,
-                              src: gAsset ? gAsset.toString() : gPath,
-                              alt: name + ' view ' + (idx + 2),
-                              title: gPath,
-                              style: {
-                                width: '84px',
-                                height: '84px',
-                                objectFit: 'cover',
-                                borderRadius: '8px',
-                                border: '1px solid #ddd2c4'
-                              }
-                            });
+                          galleryItems.map(function (view, idx) {
+                            var gAsset = getAsset(view.path);
+                            return h(
+                              'div',
+                              { key: idx, style: { minWidth: 0, textAlign: 'center' } },
+                              [
+                                h('img', {
+                                  key: 'img',
+                                  src: gAsset ? gAsset.toString() : view.path,
+                                  alt: name + ' — ' + view.label,
+                                  title: view.path,
+                                  style: {
+                                    width: '100%',
+                                    aspectRatio: '1 / 1',
+                                    objectFit: 'cover',
+                                    borderRadius: '8px',
+                                    border: '1px solid #ddd2c4',
+                                    background: '#f4eee6'
+                                  }
+                                }),
+                                h('strong', { key: 'label', style: { display: 'block', marginTop: '5px', fontSize: '11px' } }, view.label),
+                                view.caption ? h('small', { key: 'caption', style: { display: 'block', color: '#7b7169', fontSize: '10px' } }, view.caption) : null
+                              ]
+                            );
                           })
                         )
                       : null

@@ -27,6 +27,7 @@ const steps = [
   ['npm', ['run', 'build']],
   ['npm', ['run', 'check:launch']],
   ['npm', ['run', 'check:product-media']],
+  ['npm', ['run', 'check:budget-filters']],
   ['npm', ['run', 'check:generated-content']],
   ['git', ['diff', '--check']],
 ];

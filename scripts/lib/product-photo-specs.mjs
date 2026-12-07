@@ -242,6 +242,8 @@ export function buildSupportingShotPlan(product) {
         { path: `/images/products/${id}-profile.jpg`, shot: 'Side profile & gallery/prong height view' },
         { path: `/images/products/${id}-detail.jpg`, shot: 'Macro setting, crown, and shank craftsmanship close-up' },
         { path: `/images/products/${id}-hand.jpg`, shot: 'On-hand scale view showing natural finger proportion' },
+        { path: `/images/products/${id}-top.jpg`, shot: 'Clean top-down three-quarter view showing oval stone outline and prong symmetry' },
+        { path: `/images/products/${id}-lifestyle.jpg`, shot: 'Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible' },
       ];
     case 'necklaces':
       return [

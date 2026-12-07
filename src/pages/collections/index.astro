@@ -10,32 +10,16 @@ import FilterSidebar from '../../components/FilterSidebar.astro';
 import ShoppingBenefitsBar from '../../components/ShoppingBenefitsBar.astro';
 import { jewelryItems } from '../../data/jewelry.js';
 import { tagGroups, getProductsByTag } from '../../data/tagTaxonomy.js';
+import { PRODUCT_BUDGET_RANGES, getProductBudgetBucket } from '../../utils/productBudget.js';
 
 const formatInr = (value) => `₹${Number(value).toLocaleString('en-IN')}`;
 
-const getBudgetBucket = (item) => {
-  const value = Number(item.priceValue);
-  if (!Number.isFinite(value) || value <= 0) return 'custom-quote';
-  if (value < 50000) return 'under-50k';
-  if (value <= 100000) return '50k-100k';
-  if (value <= 200000) return '100k-200k';
-  return 'above-200k';
-};
-
-const budgetDefinitions = [
-  { value: 'under-50k', label: 'Under ₹50,000' },
-  { value: '50k-100k', label: '₹50,000 – ₹1,00,000' },
-  { value: '100k-200k', label: '₹1,00,000 – ₹2,00,000' },
-  { value: 'above-200k', label: 'Above ₹2,00,000' },
-  { value: 'custom-quote', label: 'Custom INR Quote' },
-];
-
-const budgets = budgetDefinitions
+const budgets = PRODUCT_BUDGET_RANGES
   .map((def) => ({
     ...def,
-    count: jewelryItems.filter((item) => getBudgetBucket(item) === def.value).length,
+    count: jewelryItems.filter((item) => getProductBudgetBucket(item) === def.value).length,
   }))
-  .filter((b) => b.count > 0);
+  .filter((budget) => budget.count > 0);
 
 const categoryBase = [
   { key: 'rings', name: 'Rings', image: '/images/collection-rings.webp', link: '/collections/rings/' },
@@ -171,7 +155,7 @@ const catalogueFaqs = [
             <article
               class="collection-product-card"
               data-product-card
-              data-budget={getBudgetBucket(item)}
+              data-budget={getProductBudgetBucket(item)}
               data-category={item.category}
               data-category-label={formatLabel(item.category)}
               data-material={item.material}

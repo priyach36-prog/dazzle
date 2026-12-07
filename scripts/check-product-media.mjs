@@ -102,12 +102,26 @@ function checkProductMedia() {
         addUsage(imageUsageByPath, imagePath, itemId, `additionalImages[${imageIndex}]`);
         images.push(imagePath);
       });
-
-      if (item.additionalImages.length === 0) {
-        addWarning(`${itemId}: add at least one supporting product image before public launch.`);
-      }
     }
 
+    if (item?.imagePortfolio !== undefined && !Array.isArray(item.imagePortfolio)) {
+      addError(`${itemId}: imagePortfolio must be an array.`);
+    } else {
+      (item.imagePortfolio || []).forEach((view, viewIndex) => {
+        const field = `imagePortfolio[${viewIndex}]`;
+        if (!view || typeof view !== 'object' || !view.image || !view.label) {
+          addError(`${itemId}.${field} must include both image and label.`);
+          return;
+        }
+        checkAssetExists(view.image, `${itemId}.${field}.image`);
+        addUsage(imageUsageByPath, view.image, itemId, `${field}.image`);
+        images.push(view.image);
+      });
+    }
+
+    if (images.length < 4) {
+      addWarning(`${itemId}: product portfolio has only ${images.length} image(s); aim for at least four distinct views (hero, profile, detail, and on-model/lifestyle).`);
+    }
     const uniqueImages = new Set(images);
     if (uniqueImages.size !== images.length) {
       addWarning(`${itemId}: product media list contains duplicate image paths.`);
