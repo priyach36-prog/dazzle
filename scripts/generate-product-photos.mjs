@@ -563,7 +563,7 @@ async function runGenerateMode(args, records) {
           ...generatedPortfolio,
         ];
       }
-      fs.writeFileSync(record.fullPath, `${JSON.stringify(record.data, null, 2)}\\n`, 'utf8');
+      fs.writeFileSync(record.fullPath, `${JSON.stringify(record.data, null, 2)}\n`, 'utf8');
       updatedAnyJson = true;
       console.log(`  Updated ${path.relative(repoRoot, record.fullPath)} with ${generatedPortfolio.length} portfolio view(s).`);
     }
