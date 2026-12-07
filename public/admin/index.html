@@ -9,5 +9,292 @@
   <body>
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <script>
+      (function () {
+        if (!window.CMS || !window.createClass || !window.h) return;
+
+        var LEGACY_OWNERS = {
+          '/images/products/solitaire-round-1.png': 'solitaire-round-ring',
+          '/images/products/solitaire-round-2.png': 'solitaire-round-ring',
+          '/images/products/solitaire-round-3.png': 'solitaire-round-ring',
+          '/images/products/solitaire-round-4.png': 'solitaire-round-ring',
+          '/images/products/cocktail-ring-1.png': 'cocktail-ring-floral',
+          '/images/products/cocktail-ring-2.png': 'cocktail-ring-floral',
+          '/images/products/cocktail-ring-3.png': 'cocktail-ring-floral',
+          '/images/products/emerald-pendant-1.png': 'emerald-cut-pendant',
+          '/images/products/emerald-pendant-2.png': 'emerald-cut-pendant',
+          '/images/products/bracelet1.png': 'classic-laboratory-grown-diamond-tennis-bracelet',
+          '/images/products/bracelet2.png': null
+        };
+
+        var ProductPreview = window.createClass({
+          render: function () {
+            var h = window.h;
+            var entry = this.props.entry;
+            var getAsset = this.props.getAsset;
+
+            var id = entry.getIn(['data', 'id']) || '';
+            var name = entry.getIn(['data', 'name']) || 'Untitled Product';
+            var category = entry.getIn(['data', 'category']) || '';
+            var price = entry.getIn(['data', 'price']) || '';
+            var style = entry.getIn(['data', 'style']) || '';
+            var description = entry.getIn(['data', 'description']) || '';
+            var mainImagePath = entry.getIn(['data', 'mainImage']) || '';
+            var imageAlt = entry.getIn(['data', 'imageAlt']) || name;
+            var rawGallery = entry.getIn(['data', 'additionalImages']);
+            var galleryPaths = rawGallery && rawGallery.toJS ? rawGallery.toJS().filter(Boolean) : [];
+            var details = entry.getIn(['data', 'details']);
+            var detailsObj = details && details.toJS ? details.toJS() : {};
+
+            var mainAsset = mainImagePath ? getAsset(mainImagePath) : null;
+            var mainSrc = mainAsset ? mainAsset.toString() : mainImagePath;
+
+            var alerts = [];
+            if (!mainImagePath) {
+              alerts.push('Missing primary product photograph.');
+            } else if (
+              Object.prototype.hasOwnProperty.call(LEGACY_OWNERS, mainImagePath) &&
+              LEGACY_OWNERS[mainImagePath] !== id
+            ) {
+              alerts.push(
+                'Shared legacy photo detected (' +
+                  mainImagePath +
+                  '). Replace with a unique studio photo matching ' +
+                  (detailsObj.metal || 'this metal') +
+                  ' and ' +
+                  (detailsObj.mainStone || 'this diamond cut') +
+                  ' (recommended: /images/products/' +
+                  (id || 'product-id') +
+                  '-main.jpg).'
+              );
+            }
+
+            if (galleryPaths.length === 0) {
+              alerts.push('No supporting gallery photos yet (add profile, detail, or on-model scale shots for this piece).');
+            }
+
+            var mismatchedGallery = galleryPaths.filter(function (p) {
+              return (
+                Object.prototype.hasOwnProperty.call(LEGACY_OWNERS, p) &&
+                LEGACY_OWNERS[p] !== id
+              );
+            });
+            if (mismatchedGallery.length > 0) {
+              alerts.push('Gallery contains photos belonging to another product: ' + mismatchedGallery.join(', '));
+            }
+
+            var allImages = [mainImagePath].concat(galleryPaths).filter(Boolean);
+            if (new Set(allImages).size !== allImages.length) {
+              alerts.push('Duplicate image paths found between Main Image and Gallery Images.');
+            }
+
+            return h(
+              'div',
+              {
+                style: {
+                  fontFamily: 'system-ui, -apple-system, sans-serif',
+                  color: '#2d241e',
+                  background: '#faf7f2',
+                  padding: '24px',
+                  maxWidth: '720px',
+                  margin: '0 auto'
+                }
+              },
+              [
+                h(
+                  'div',
+                  {
+                    key: 'header',
+                    style: {
+                      fontSize: '12px',
+                      letterSpacing: '0.08em',
+                      textTransform: 'uppercase',
+                      color: '#8c7356',
+                      fontWeight: 700,
+                      marginBottom: '6px'
+                    }
+                  },
+                  'Dazzle Photography & Spec Preview · ' + (category || 'product')
+                ),
+                h(
+                  'h1',
+                  {
+                    key: 'title',
+                    style: {
+                      fontFamily: 'Georgia, serif',
+                      fontSize: '26px',
+                      fontWeight: 500,
+                      margin: '0 0 6px'
+                    }
+                  },
+                  name
+                ),
+                h(
+                  'div',
+                  {
+                    key: 'price',
+                    style: {
+                      fontSize: '18px',
+                      fontWeight: 700,
+                      color: '#4a3b2e',
+                      marginBottom: '16px'
+                    }
+                  },
+                  price
+                ),
+                alerts.length > 0
+                  ? h(
+                      'div',
+                      {
+                        key: 'alerts',
+                        style: {
+                          background: '#fff4e5',
+                          border: '1px solid #d99b52',
+                          borderRadius: '10px',
+                          padding: '12px 14px',
+                          marginBottom: '18px',
+                          fontSize: '13px',
+                          lineHeight: 1.5,
+                          color: '#5c3a12'
+                        }
+                      },
+                      [
+                        h('strong', { key: 'a-title', style: { display: 'block', marginBottom: '4px' } }, 'Photography Verification Checks'),
+                        h(
+                          'ul',
+                          { key: 'a-list', style: { margin: 0, paddingLeft: '18px' } },
+                          alerts.map(function (msg, idx) {
+                            return h('li', { key: idx }, msg);
+                          })
+                        )
+                      ]
+                    )
+                  : h(
+                      'div',
+                      {
+                        key: 'ok',
+                        style: {
+                          background: '#edf7ed',
+                          border: '1px solid #7ab57a',
+                          borderRadius: '10px',
+                          padding: '10px 14px',
+                          marginBottom: '18px',
+                          fontSize: '13px',
+                          color: '#1f4f22'
+                        }
+                      },
+                      'Unique primary photo & gallery checks passed.'
+                    ),
+                h(
+                  'div',
+                  {
+                    key: 'media',
+                    style: {
+                      background: '#fff',
+                      border: '1px solid #e6ddd2',
+                      borderRadius: '14px',
+                      padding: '16px',
+                      marginBottom: '18px'
+                    }
+                  },
+                  [
+                    mainSrc
+                      ? h('img', {
+                          key: 'main-img',
+                          src: mainSrc,
+                          alt: imageAlt,
+                          style: {
+                            width: '100%',
+                            maxWidth: '420px',
+                            aspectRatio: '1 / 1',
+                            objectFit: 'cover',
+                            borderRadius: '10px',
+                            display: 'block',
+                            margin: '0 auto 12px',
+                            background: '#ece6dd'
+                          }
+                        })
+                      : null,
+                    h(
+                      'div',
+                      {
+                        key: 'main-path',
+                        style: { fontSize: '12px', color: '#7b7169', textAlign: 'center', marginBottom: galleryPaths.length ? '14px' : '0' }
+                      },
+                      'Main: ' + (mainImagePath || 'Not set')
+                    ),
+                    galleryPaths.length > 0
+                      ? h(
+                          'div',
+                          {
+                            key: 'gallery',
+                            style: {
+                              display: 'flex',
+                              flexWrap: 'wrap',
+                              gap: '10px',
+                              justifyContent: 'center'
+                            }
+                          },
+                          galleryPaths.map(function (gPath, idx) {
+                            var gAsset = getAsset(gPath);
+                            return h('img', {
+                              key: idx,
+                              src: gAsset ? gAsset.toString() : gPath,
+                              alt: name + ' view ' + (idx + 2),
+                              title: gPath,
+                              style: {
+                                width: '84px',
+                                height: '84px',
+                                objectFit: 'cover',
+                                borderRadius: '8px',
+                                border: '1px solid #ddd2c4'
+                              }
+                            });
+                          })
+                        )
+                      : null
+                  ]
+                ),
+                h(
+                  'div',
+                  {
+                    key: 'specs',
+                    style: {
+                      background: '#fff',
+                      border: '1px solid #e6ddd2',
+                      borderRadius: '14px',
+                      padding: '16px',
+                      marginBottom: '16px'
+                    }
+                  },
+                  [
+                    h(
+                      'div',
+                      { key: 's-head', style: { fontWeight: 700, fontSize: '13px', marginBottom: '10px', color: '#8c7356', textTransform: 'uppercase', letterSpacing: '0.06em' } },
+                      'Verify Photo Against Product Specifications'
+                    ),
+                    h(
+                      'div',
+                      { key: 's-grid', style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px 16px', fontSize: '13px' } },
+                      [
+                        h('div', { key: 'metal' }, [h('strong', {}, 'Metal: '), detailsObj.metal || '—']),
+                        h('div', { key: 'style' }, [h('strong', {}, 'Style: '), style || '—']),
+                        h('div', { key: 'stone' }, [h('strong', {}, 'Stone: '), detailsObj.mainStone || '—']),
+                        h('div', { key: 'cut' }, [h('strong', {}, 'Cut: '), detailsObj.cut || '—']),
+                        h('div', { key: 'color' }, [h('strong', {}, 'Color: '), detailsObj.color || '—']),
+                        h('div', { key: 'clarity' }, [h('strong', {}, 'Clarity: '), detailsObj.clarity || '—'])
+                      ]
+                    )
+                  ]
+                ),
+                h('p', { key: 'desc', style: { fontSize: '14px', lineHeight: 1.65, color: '#4a3f37' } }, description)
+              ]
+            );
+          }
+        });
+
+        window.CMS.registerPreviewTemplate('products', ProductPreview);
+      })();
+    </script>
   </body>
 </html>

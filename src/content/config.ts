@@ -29,6 +29,7 @@ const productsCollection = defineCollection({
     name: z.string(),
     category: z.enum(['rings', 'necklaces', 'bracelets', 'earrings', 'custom']),
     mainImage: z.string(),
+    imageAlt: z.string().optional(),
     additionalImages: z.array(z.string()).default([]),
     description: z.string(),
     details: z.object({

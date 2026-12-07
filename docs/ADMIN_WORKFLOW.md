@@ -55,21 +55,39 @@ From `/admin/`:
 
 After the product is committed, run the validation commands before deploying.
 
-## Product image rules
+## Product image rules & photography system
 
-Product images should be uploaded through the CMS. The current CMS media destination is:
+Product images in `/admin/` → **Products** now connect directly to the product media library:
 
 ```txt
-public/images/uploads
+public/images/products
 ```
 
 The public URL path will be:
 
 ```txt
-/images/uploads/<filename>
+/images/products/<filename>
 ```
 
-The launch audit checks whether referenced image paths exist. Do not publish a product with missing image paths.
+Use lowercase kebab-case filenames matching the product ID (for example `/images/products/oval-solitaire-laboratory-grown-diamond-ring-main.jpg` and supporting angles `-profile.jpg`, `-detail.jpg`, `-hand.jpg`).
+
+When editing a product in `/admin/`, the live preview pane displays the primary photo, gallery thumbnails, and metal/stone/cut specifications side by side—and automatically flags shared legacy placeholder images, mismatched gallery images, or missing supporting shots before you publish.
+
+To audit photography coverage or generate/import specification-matched studio images in bulk:
+
+```bash
+# Refresh the 53-product photography manifest and spec-matched studio prompts
+npm run photos:manifest
+
+# Generate specification-matched studio photos via Gemini or OpenAI API and sync JSONs
+GEMINI_API_KEY=... npm run photos:generate -- --generate --all --apply
+# (or target one category: --category rings | necklaces | earrings | bracelets | custom)
+
+# Import real photographer studio shoots (<product-id>-main.jpg, -detail.jpg, -model.jpg)
+npm run photos:import -- --dir ./studio-shoot --apply
+```
+
+The launch and media audits (`npm run check:product-media`, `npm run check:all`) verify that every referenced image exists, is non-empty, and flag cross-product reuse or metal/cut/category mismatches. Do not publish a product with missing image paths.
 
 ## Blog editing
 

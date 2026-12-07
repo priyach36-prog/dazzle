@@ -16,6 +16,9 @@
     "check:generated-content": "node scripts/check-generated-content.mjs",
     "check:product-media": "npm run sync:content && node scripts/check-product-media.mjs",
     "check:product-media:strict": "npm run sync:content && node scripts/check-product-media.mjs --strict",
+    "photos:manifest": "node scripts/generate-product-photos.mjs --manifest",
+    "photos:generate": "node scripts/generate-product-photos.mjs",
+    "photos:import": "node scripts/generate-product-photos.mjs --import",
     "check:release": "node scripts/check-release.mjs",
     "check:seo": "npm run sync:content && astro check",
     "check:all": "npm run check:generated-content && npm run check:launch && npm run check:product-media && npm run build"

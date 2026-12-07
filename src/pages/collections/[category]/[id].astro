@@ -51,7 +51,7 @@ const detailRows = Object.entries(item.details || {});
           <Image
             id="mainProductImage"
             src={allImages[0]}
-            alt={item.name}
+            alt={item.imageAlt || item.name}
             width={900}
             height={900}
             format="webp"

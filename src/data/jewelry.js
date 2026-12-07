@@ -1402,14 +1402,14 @@ export const jewelryItems = [
     category: "necklaces",
     mainImage: "/images/products/emerald-pendant-1.png",
     additionalImages: [],
-    description: "Handcrafted in 925 Sterling Silver, the Minimal Laboratory-Grown Diamond Silver Pendant features 0.10 Carat Round Laboratory-Grown Diamond set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified where applicable guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 925 Sterling Silver, the Minimal Laboratory-Grown Diamond Silver Pendant features 0.10 Carat Round Laboratory-Grown Diamond set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, certification details, where applicable, confirmed in writing before purchase, and a written INR quote before you pay.",
     details: {
       metal: "925 Sterling Silver",
       mainStone: "0.10 Carat Round Laboratory-Grown Diamond",
       cut: "Very Good to Excellent (verified on IGI report before billing)",
       color: "D–F / E–F range (exact grade verified on IGI report prior to confirmation)",
       clarity: "VVS–VS eye-clean range (exact grade verified on IGI report prior to confirmation)",
-      certification: "IGI Certified where applicable",
+      certification: "IGI certification where applicable; availability confirmed before purchase",
       growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
       metalHallmark: "925 Sterling Silver purity stamp"
     },
@@ -1428,7 +1428,7 @@ export const jewelryItems = [
     madeToOrder: false,
     leadTime: "7-21 days after design and payment confirmation",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI Certified where applicable",
+    certificationLab: "IGI certification where applicable; availability confirmed before purchase",
     metalPurity: "925 Sterling Silver",
     metalHallmark: "925 Sterling Silver purity stamp",
     tags: [
