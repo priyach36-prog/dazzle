@@ -1,22 +1,33 @@
 ---
+import { businessContact } from '../data/businessContact.js';
+
 interface Props {
   productTitle: string;
   productId: string;
 }
 
 const { productTitle, productId } = Astro.props;
+const productPath = `/collections/custom/${productId}/`;
+const whatsappNumber = businessContact.directMessageNumber || '919471499233';
 ---
 
 <section class="custom-inquiry" aria-labelledby="custom-inquiry-title">
   <p class="custom-inquiry-kicker">Custom design</p>
-  <h2 id="custom-inquiry-title">Start a custom ring inquiry</h2>
+  <h2 id="custom-inquiry-title">Start a custom jewellery inquiry</h2>
   <p class="custom-inquiry-copy">
     Share the design direction and contact details for this piece. The selected design is included with your request.
   </p>
 
-  <form class="custom-inquiry-form" method="POST" action="/thank-you/">
+  <form class="custom-inquiry-form" method="POST" action="/api/inquiry" data-custom-inquiry-form>
+    <input type="hidden" name="form-name" value="custom-inquiry" />
     <input type="hidden" name="productTitle" value={productTitle} />
+    <input type="hidden" name="productName" value={productTitle} />
     <input type="hidden" name="productId" value={productId} />
+    <input type="hidden" name="productPath" value={productPath} />
+    <input type="hidden" name="subject" value={`Custom Inquiry: ${productTitle}`} />
+    <p class="ci-hidden" aria-hidden="true">
+      <label>Leave this field blank: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </p>
 
     <label>
       <span>Name</span>
@@ -24,7 +35,7 @@ const { productTitle, productId } = Astro.props;
     </label>
 
     <label>
-      <span>Phone</span>
+      <span>Phone / WhatsApp (+91)</span>
       <input name="phone" type="tel" autocomplete="tel" required />
     </label>
 
@@ -33,9 +44,111 @@ const { productTitle, productId } = Astro.props;
       <textarea name="message" rows="5" required></textarea>
     </label>
 
+    <div class="ci-status wide-field" role="status" aria-live="polite" hidden></div>
+
     <button class="btn wide-field" type="submit">Request Consultation</button>
   </form>
 </section>
+
+<script is:inline define:vars={{ whatsappNumber }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-custom-inquiry-form]').forEach((form) => {
+      if (form.dataset.bound === 'true') return;
+      form.dataset.bound = 'true';
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const statusBox = form.querySelector('.ci-status');
+
+      const showError = (msg, waUrl) => {
+        if (!statusBox) return;
+        statusBox.hidden = false;
+        statusBox.textContent = msg;
+        if (waUrl) {
+          const link = document.createElement('a');
+          link.href = waUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'ci-wa-link';
+          link.textContent = 'Send Brief on WhatsApp →';
+          statusBox.appendChild(document.createTextNode(' '));
+          statusBox.appendChild(link);
+        }
+      };
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending Request…';
+        }
+        if (statusBox) statusBox.hidden = true;
+
+        const fallbackWa = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+          [
+            `Hello Dazzle desk, I would like a custom consultation for ${payload.productTitle || 'a bespoke piece'}.`,
+            `Name: ${payload.name || ''}`,
+            `Phone: ${payload.phone || ''}`,
+            '',
+            payload.message || '',
+          ].join('\n')
+        )}`;
+
+        try {
+          const response = await fetch('/api/inquiry', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await response.json().catch(() => null);
+          if (!response.ok || !data?.ok) {
+            if (response.status >= 400 && response.status < 500 && data?.error) {
+              showError(data.error);
+              return;
+            }
+            throw new Error(data?.error || `HTTP ${response.status}`);
+          }
+
+          try {
+            sessionStorage.setItem(
+              'dazzle_last_inquiry',
+              JSON.stringify({
+                referenceId: data.referenceId,
+                delivered: Boolean(data.delivered),
+                name: payload.name,
+                subject: payload.subject,
+                productName: payload.productTitle || '',
+                whatsappUrl: data.whatsappUrl || fallbackWa,
+              })
+            );
+          } catch {
+            // Ignore storage errors.
+          }
+
+          const nextUrl = new URL('/thank-you/', window.location.origin);
+          if (data.referenceId) nextUrl.searchParams.set('ref', data.referenceId);
+          window.location.href = nextUrl.toString();
+        } catch {
+          showError(
+            'Could not reach the inquiry service right now. Send your brief directly on WhatsApp:',
+            fallbackWa
+          );
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Request Consultation';
+          }
+        }
+      });
+    });
+  });
+</script>
 
 <style>
   .custom-inquiry {
@@ -107,6 +220,26 @@ const { productTitle, productId } = Astro.props;
     width: 100%;
     padding: 1rem 1.25rem;
     font-size: 1.05rem;
+  }
+
+  .ci-status {
+    padding: 0.8rem 0.95rem;
+    border-radius: 8px;
+    background: #fff4e5;
+    border: 1px solid #d99b52;
+    color: #5c3a12;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .ci-wa-link {
+    font-weight: 800;
+    color: #177547;
+    text-decoration: underline;
+  }
+
+  .ci-hidden {
+    display: none;
   }
 
   @media (min-width: 720px) {

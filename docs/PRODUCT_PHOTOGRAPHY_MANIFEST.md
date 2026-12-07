@@ -25,13 +25,14 @@ Every photography prompt and target filename is derived directly from each produ
 - **Framing:** centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece
 - **Exclusions:** no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot
 
-## Admin & Pipeline Workflow
+## Admin & Pipeline Workflow (Free Tier)
 
-1. Generate specification-accurate photos in batch:
+1. Generate specification-accurate photos for **$0** using Cloudflare Workers AI (10,000 free Neurons/day, no card required) or zero-key Pollinations:
    ```bash
-   GEMINI_API_KEY=... npm run photos:generate -- --generate --all --apply
-   # or by category:
-   GEMINI_API_KEY=... npm run photos:generate -- --generate --category earrings --apply
+   # Cloudflare Workers AI (FLUX.1-schnell — free 10k Neurons/day):
+   CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... npm run photos:generate -- --generate --all --limit 5 --apply
+   # Or zero-key Pollinations (great for 1–2 products/day):
+   npm run photos:generate -- --generate --all --limit 2 --provider pollinations --apply
    ```
 2. Or import real studio/jeweller photography dropped into a local folder (`<product-id>-main.jpg`, `<product-id>-detail.jpg`, etc.):
    ```bash
@@ -135,7 +136,7 @@ Used automatically by `scripts/generate-product-photos.mjs --generate` or as a p
 - **Specs:** 18K White Gold | 0.75 Carat Total Weight Laboratory-Grown Diamonds | Style: Chain
 - **Prompt:** Macro luxury fine jewellery studio photograph showcasing 18K white gold fine diamond chain bracelet featuring 0.75 carat total weight of spaced round brilliant laboratory-grown diamonds in gleaming white gold bezel-and-prong links along a delicate polished 18K white gold cable chain. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.
 
-### `classic-laboratory-grown-diamond-stud-earrings` — Classic Laboratory-Grown Diamond Stud Earrings
+### `classic-laboratory-grown-diamond-stud-earrings` — Classic 1.00 Carat Laboratory-Grown Diamond Stud Earrings
 - **Target File:** `public/images/products/classic-laboratory-grown-diamond-stud-earrings-main.jpg`
 - **Specs:** 18K White Gold | 1.00 Carat Total Laboratory-Grown Diamonds | Style: Stud
 - **Prompt:** Macro luxury fine jewellery studio photograph showcasing matched pair of 18K white gold classic diamond stud earrings totaling 1.00 carat (0.50 carat each), crisp round brilliant laboratory-grown diamonds set in four-prong martini basket white gold settings arranged cleanly side by side. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.
@@ -205,7 +206,7 @@ Used automatically by `scripts/generate-product-photos.mjs --generate` or as a p
 - **Specs:** 14K Yellow Gold | 0.20 Carat Total Laboratory-Grown Diamonds | Style: Daily Wear
 - **Prompt:** Macro luxury fine jewellery studio photograph showcasing 14K yellow gold dainty low-profile daily-wear diamond ring featuring 0.20 carat total weight of petite flush-set sparkling round laboratory-grown diamonds across a slim smooth polished 14K yellow gold band. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.
 
-### `diamond-stud-earrings` — Classic Laboratory-Grown Diamond Stud Earrings
+### `diamond-stud-earrings` — Petite 0.50 Carat Yellow Gold Laboratory-Grown Diamond Stud Earrings
 - **Target File:** `public/images/products/diamond-stud-earrings-main.jpg`
 - **Specs:** 14K Yellow Gold | 0.50 Carat Total Weight Laboratory-Grown Diamonds | Style: Stud
 - **Prompt:** Macro luxury fine jewellery studio photograph showcasing matched pair of warm 14K yellow gold petite everyday diamond stud earrings totaling 0.50 carat (0.25 carat each), sparkling round brilliant laboratory-grown diamonds in refined four-prong 14K yellow gold basket settings arranged cleanly side by side. Centered on a soft warm taupe-grey matte stone suede surface with subtle fine micro-texture and gentle natural depth-of-field falloff. Diffused luxury softbox studio lighting with controlled specular highlights, crisp realistic diamond facets with natural white brilliance and subtle fire, no harsh glare or color cast. Photorealistic editorial jewellery catalog photography, centered product composition with generous breathing room around edges so square (1:1) and portrait (4:5) responsive cards never clip the piece, no text, no watermark, no brand logo overlay, no price tags, no hands unless explicitly specified for a lifestyle/model supporting shot.

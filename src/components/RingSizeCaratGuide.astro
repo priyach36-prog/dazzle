@@ -1,0 +1,350 @@
+---
+// src/components/RingSizeCaratGuide.astro
+// Interactive Indian Ring Size Converter (6-24) and Visual Diamond Carat Spread Guide.
+interface Props {
+  defaultCut?: string;
+}
+
+const { defaultCut = 'round' } = Astro.props;
+---
+
+<details class="ring-guide-card" data-ring-guide data-default-cut={defaultCut}>
+  <summary class="ring-guide-summary">
+    <span>Interactive Indian Ring Size (6–24) &amp; Carat Proportion Guide</span>
+    <span class="ring-guide-pill">Open Guide</span>
+  </summary>
+
+  <div class="ring-guide-body">
+    <div class="rg-tabs" role="tablist" aria-label="Ring guide tabs">
+      <button type="button" class="rg-tab is-active" role="tab" aria-selected="true" data-rg-tab="carat">
+        Carat Spread (mm)
+      </button>
+      <button type="button" class="rg-tab" role="tab" aria-selected="false" data-rg-tab="size">
+        Indian Ring Size (6–24)
+      </button>
+    </div>
+
+    <div class="rg-pane" data-rg-pane="carat">
+      <div class="rg-controls">
+        <label>
+          <span>Diamond Cut</span>
+          <select data-rg-cut>
+            <option value="round">Round Brilliant</option>
+            <option value="oval">Oval</option>
+            <option value="emerald">Emerald Cut</option>
+            <option value="pear">Pear</option>
+            <option value="cushion">Cushion</option>
+            <option value="marquise">Marquise</option>
+          </select>
+        </label>
+        <label>
+          <span>Carat Weight</span>
+          <select data-rg-carat>
+            <option value="0.50">0.50 ct</option>
+            <option value="0.75">0.75 ct</option>
+            <option value="1.00" selected>1.00 ct</option>
+            <option value="1.25">1.25 ct</option>
+            <option value="1.50">1.50 ct</option>
+            <option value="2.00">2.00 ct</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="rg-stage">
+        <div class="rg-finger-band" aria-hidden="true">
+          <div class="rg-stone-visual" data-rg-stone></div>
+        </div>
+        <div class="rg-metrics">
+          <strong data-rg-dim>6.5 × 6.5 mm</strong>
+          <span data-rg-note>Shown proportionally against an average 16 mm finger width.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rg-pane" data-rg-pane="size" hidden>
+      <label class="rg-slider-label">
+        <span>Indian Ring Size: <strong data-rg-size-val>12</strong></span>
+        <input type="range" min="6" max="24" step="1" value="12" data-rg-size-slider />
+      </label>
+
+      <dl class="rg-size-grid">
+        <div>
+          <dt>Inside Diameter</dt>
+          <dd data-rg-diam>16.5 mm</dd>
+        </div>
+        <div>
+          <dt>Circumference</dt>
+          <dd data-rg-circ>51.9 mm</dd>
+        </div>
+        <div>
+          <dt>Approx. US Size</dt>
+          <dd data-rg-us>6</dd>
+        </div>
+      </dl>
+
+      <p class="rg-tip">
+        Tip: Measure the inside diameter of an existing comfortable ring (excluding the metal rim) or wrap a paper strip snugly around the knuckle. We confirm your exact Indian size in writing before crafting.
+      </p>
+    </div>
+  </div>
+</details>
+
+<script is:inline>
+  (() => {
+    const SPREADS = {
+      round: { '0.50': [5.1, 5.1], '0.75': [5.8, 5.8], '1.00': [6.5, 6.5], '1.25': [6.9, 6.9], '1.50': [7.4, 7.4], '2.00': [8.1, 8.1] },
+      oval: { '0.50': [6.0, 4.2], '0.75': [7.0, 5.0], '1.00': [7.7, 5.7], '1.25': [8.3, 6.0], '1.50': [8.8, 6.4], '2.00': [9.6, 7.0] },
+      emerald: { '0.50': [5.5, 3.8], '0.75': [6.3, 4.5], '1.00': [6.8, 4.9], '1.25': [7.3, 5.3], '1.50': [7.8, 5.7], '2.00': [8.5, 6.2] },
+      pear: { '0.50': [6.5, 4.3], '0.75': [7.5, 5.0], '1.00': [8.2, 5.5], '1.25': [8.8, 5.9], '1.50': [9.4, 6.3], '2.00': [10.4, 6.9] },
+      cushion: { '0.50': [4.8, 4.8], '0.75': [5.4, 5.4], '1.00': [6.0, 6.0], '1.25': [6.4, 6.4], '1.50': [6.8, 6.8], '2.00': [7.5, 7.5] },
+      marquise: { '0.50': [7.8, 3.9], '0.75': [9.0, 4.5], '1.00': [10.0, 5.0], '1.25': [10.8, 5.4], '1.50': [11.5, 5.8], '2.00': [12.5, 6.3] },
+    };
+
+    const INDIAN_SIZES = {
+      6: { d: 14.6, c: 45.9, us: '3.5' },
+      7: { d: 14.9, c: 46.8, us: '4' },
+      8: { d: 15.3, c: 48.1, us: '4.5' },
+      9: { d: 15.6, c: 49.0, us: '5' },
+      10: { d: 15.9, c: 50.0, us: '5.25' },
+      11: { d: 16.2, c: 50.9, us: '5.75' },
+      12: { d: 16.5, c: 51.9, us: '6' },
+      13: { d: 16.8, c: 52.8, us: '6.5' },
+      14: { d: 17.2, c: 54.0, us: '7' },
+      15: { d: 17.5, c: 55.0, us: '7.25' },
+      16: { d: 17.8, c: 55.9, us: '7.75' },
+      17: { d: 18.1, c: 56.9, us: '8' },
+      18: { d: 18.4, c: 57.8, us: '8.5' },
+      19: { d: 18.8, c: 59.1, us: '9' },
+      20: { d: 19.1, c: 60.0, us: '9.25' },
+      21: { d: 19.4, c: 60.9, us: '9.75' },
+      22: { d: 19.7, c: 61.9, us: '10' },
+      23: { d: 20.0, c: 62.8, us: '10.25' },
+      24: { d: 20.3, c: 63.8, us: '10.75' },
+    };
+
+    document.querySelectorAll('[data-ring-guide]').forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const cutSelect = root.querySelector('[data-rg-cut]');
+      const caratSelect = root.querySelector('[data-rg-carat]');
+      const stoneEl = root.querySelector('[data-rg-stone]');
+      const dimEl = root.querySelector('[data-rg-dim]');
+
+      const defaultCut = (root.getAttribute('data-default-cut') || 'round').toLowerCase();
+      if (cutSelect && SPREADS[defaultCut]) cutSelect.value = defaultCut;
+
+      const updateStone = () => {
+        const cut = cutSelect?.value || 'round';
+        const carat = caratSelect?.value || '1.00';
+        const [len, wid] = (SPREADS[cut] && SPREADS[cut][carat]) || [6.5, 6.5];
+        // Scale: 16mm finger band = 112px (7px per mm)
+        const pxPerMm = 7;
+        if (stoneEl) {
+          stoneEl.style.width = `${Math.round(wid * pxPerMm)}px`;
+          stoneEl.style.height = `${Math.round(len * pxPerMm)}px`;
+          stoneEl.dataset.cut = cut;
+        }
+        if (dimEl) {
+          dimEl.textContent = `${len.toFixed(1)} × ${wid.toFixed(1)} mm (${carat} ct ${cut.charAt(0).toUpperCase() + cut.slice(1)})`;
+        }
+      };
+
+      cutSelect?.addEventListener('change', updateStone);
+      caratSelect?.addEventListener('change', updateStone);
+      updateStone();
+
+      const slider = root.querySelector('[data-rg-size-slider]');
+      const sizeVal = root.querySelector('[data-rg-size-val]');
+      const diamEl = root.querySelector('[data-rg-diam]');
+      const circEl = root.querySelector('[data-rg-circ]');
+      const usEl = root.querySelector('[data-rg-us]');
+
+      const updateSize = () => {
+        const size = Number(slider?.value || 12);
+        const info = INDIAN_SIZES[size] || INDIAN_SIZES[12];
+        if (sizeVal) sizeVal.textContent = String(size);
+        if (diamEl) diamEl.textContent = `${info.d.toFixed(1)} mm`;
+        if (circEl) circEl.textContent = `${info.c.toFixed(1)} mm`;
+        if (usEl) usEl.textContent = `US ${info.us}`;
+      };
+
+      slider?.addEventListener('input', updateSize);
+      updateSize();
+
+      const tabs = root.querySelectorAll('[data-rg-tab]');
+      const panes = root.querySelectorAll('[data-rg-pane]');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-rg-tab');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          panes.forEach((pane) => {
+            pane.hidden = pane.getAttribute('data-rg-pane') !== target;
+          });
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .ring-guide-card {
+    margin: 1.5rem 0;
+    border-radius: 14px;
+    border: 1px solid rgba(140, 115, 86, 0.28);
+    background: #faf6f0;
+    overflow: hidden;
+  }
+  .ring-guide-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.95rem 1.15rem;
+    cursor: pointer;
+    font-weight: 700;
+    color: #2b2624;
+    list-style: none;
+  }
+  .ring-guide-summary::-webkit-details-marker { display: none; }
+  .ring-guide-pill {
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #d7c7b3;
+    color: #7c664c;
+    white-space: nowrap;
+  }
+
+  .ring-guide-body {
+    padding: 0 1.15rem 1.2rem;
+    border-top: 1px solid #ece1d3;
+  }
+
+  .rg-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.9rem 0 1rem;
+  }
+  .rg-tab {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid #d8c9b6;
+    background: #fff;
+    color: #5b4834;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+  .rg-tab.is-active {
+    background: #2b2624;
+    color: #fffaf4;
+    border-color: #2b2624;
+  }
+
+  .rg-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .rg-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #5f564f;
+  }
+  .rg-controls select {
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid #d5c7b7;
+    background: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    color: #2b2624;
+  }
+
+  .rg-stage {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #eadfd2;
+  }
+  .rg-finger-band {
+    width: 112px;
+    height: 112px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #ead8c6 0%, #f5e6d7 50%, #ead8c6 100%);
+    display: grid;
+    place-items: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .rg-finger-band::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: linear-gradient(180deg, #e7c998, #c79e61, #e7c998);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  }
+  .rg-stone-visual {
+    position: relative;
+    z-index: 1;
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f1f5f9 48%, #cbd5e1 100%);
+    border: 1.5px solid #94a3b8;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22), inset 0 0 8px rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    transition: width 0.2s ease, height 0.2s ease, border-radius 0.2s ease;
+  }
+  .rg-stone-visual[data-cut='emerald'] { border-radius: 5px; }
+  .rg-stone-visual[data-cut='cushion'] { border-radius: 26%; }
+  .rg-stone-visual[data-cut='pear'] { border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; }
+  .rg-stone-visual[data-cut='marquise'] { border-radius: 50% / 50%; clip-path: ellipse(48% 50% at 50% 50%); }
+
+  .rg-metrics { display: flex; flex-direction: column; gap: 0.25rem; }
+  .rg-metrics strong { font-size: 1rem; color: #2b2624; }
+  .rg-metrics span { font-size: 0.82rem; color: #6e655e; line-height: 1.5; }
+
+  .rg-slider-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #473f39;
+    margin-bottom: 1rem;
+  }
+  .rg-slider-label input[type='range'] { width: 100%; accent-color: #8c7356; }
+
+  .rg-size-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+    margin: 0 0 0.85rem;
+  }
+  .rg-size-grid div {
+    background: #fff;
+    border: 1px solid #eadfd2;
+    border-radius: 10px;
+    padding: 0.65rem;
+    text-align: center;
+  }
+  .rg-size-grid dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #8c7356; font-weight: 700; }
+  .rg-size-grid dd { margin: 0.25rem 0 0; font-size: 1rem; font-weight: 700; color: #2b2624; }
+
+  .rg-tip { margin: 0; font-size: 0.82rem; color: #6b625b; line-height: 1.55; }
+</style>

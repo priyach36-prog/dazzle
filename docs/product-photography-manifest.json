@@ -90,7 +90,7 @@
     },
     {
       "id": "classic-laboratory-grown-diamond-stud-earrings",
-      "name": "Classic Laboratory-Grown Diamond Stud Earrings",
+      "name": "Classic 1.00 Carat Laboratory-Grown Diamond Stud Earrings",
       "category": "earrings",
       "style": "Stud",
       "metal": "18K White Gold",
@@ -228,6 +228,14 @@
         {
           "path": "/images/products/cocktail-ring-floral-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/cocktail-ring-floral-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/cocktail-ring-floral-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -268,6 +276,14 @@
         {
           "path": "/images/products/cushion-halo-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/cushion-halo-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/cushion-halo-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -308,6 +324,14 @@
         {
           "path": "/images/products/cushion-pave-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/cushion-pave-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/cushion-pave-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -627,12 +651,20 @@
         {
           "path": "/images/products/daily-wear-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/daily-wear-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/daily-wear-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
     {
       "id": "diamond-stud-earrings",
-      "name": "Classic Laboratory-Grown Diamond Stud Earrings",
+      "name": "Petite 0.50 Carat Yellow Gold Laboratory-Grown Diamond Stud Earrings",
       "category": "earrings",
       "style": "Stud",
       "metal": "14K Yellow Gold",
@@ -745,6 +777,14 @@
         {
           "path": "/images/products/east-west-marquise-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/east-west-marquise-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/east-west-marquise-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -818,6 +858,14 @@
         {
           "path": "/images/products/emerald-cut-halo-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/emerald-cut-halo-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/emerald-cut-halo-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -927,6 +975,14 @@
         {
           "path": "/images/products/emerald-solitaire-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/emerald-solitaire-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/emerald-solitaire-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -1190,6 +1246,14 @@
         {
           "path": "/images/products/marquise-east-west-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/marquise-east-west-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/marquise-east-west-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -1300,6 +1364,14 @@
         {
           "path": "/images/products/oval-hidden-halo-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/oval-hidden-halo-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/oval-hidden-halo-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -1381,6 +1453,14 @@
         {
           "path": "/images/products/oval-solitaire-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/oval-solitaire-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/oval-solitaire-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -1501,6 +1581,14 @@
         {
           "path": "/images/products/pear-three-stone-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/pear-three-stone-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/pear-three-stone-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -1538,6 +1626,14 @@
         {
           "path": "/images/products/petite-six-prong-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/petite-six-prong-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/petite-six-prong-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -1579,6 +1675,14 @@
         {
           "path": "/images/products/princess-channel-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/princess-channel-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/princess-channel-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -1619,6 +1723,14 @@
         {
           "path": "/images/products/radiant-cathedral-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/radiant-cathedral-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/radiant-cathedral-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -1730,6 +1842,14 @@
         {
           "path": "/images/products/round-laboratory-grown-diamond-band-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/round-laboratory-grown-diamond-band-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/round-laboratory-grown-diamond-band-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -1769,6 +1889,14 @@
         {
           "path": "/images/products/round-solitaire-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/round-solitaire-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/round-solitaire-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -1839,6 +1967,14 @@
         {
           "path": "/images/products/solitaire-round-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/solitaire-round-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/solitaire-round-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -1910,6 +2046,14 @@
         {
           "path": "/images/products/three-stone-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/three-stone-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/three-stone-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     },
@@ -1948,6 +2092,14 @@
         {
           "path": "/images/products/toi-et-moi-laboratory-grown-diamond-ring-hand.jpg",
           "shot": "On-hand scale view showing natural finger proportion"
+        },
+        {
+          "path": "/images/products/toi-et-moi-laboratory-grown-diamond-ring-top.jpg",
+          "shot": "Clean top-down three-quarter view showing oval stone outline and prong symmetry"
+        },
+        {
+          "path": "/images/products/toi-et-moi-laboratory-grown-diamond-ring-lifestyle.jpg",
+          "shot": "Editorial lifestyle still life on softly folded ivory silk with the complete ring clearly visible"
         }
       ]
     }

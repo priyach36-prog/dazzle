@@ -3,7 +3,7 @@ title: "The Evolution of Bridal Jewellery Trends in India"
 description: "Trace how Indian bridal jewellery has evolved from heavy 22K gold and uncut polki sets to modular diamond trousseaus, warm rose gold silhouettes, and IGI-certified laboratory-grown diamonds."
 pubDate: 2024-07-29T13:00:00Z
 author: "Dazzle Gemological Desk"
-image: "/images/blog/bridal jewellery.png"
+image: "/images/blog/bridal-jewellery-hero.webp"
 tags: ["bridal-jewellery", "indian-weddings", "wedding-trends", "engagement-rings", "laboratory-grown-diamonds", "gold"]
 ---
 

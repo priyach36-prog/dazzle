@@ -3,7 +3,7 @@ title: "Are Natural Diamonds Truly Rare?"
 description: "A clear, honest guide for Indian jewellery buyers exploring geological diamond formation, gem-quality scarcity, historical supply control, laboratory-grown diamonds, and how rarity shapes price in INR."
 pubDate: 2024-07-20T10:00:00Z
 author: "Dazzle Gemological Desk"
-image: "/images/blog/diamond-rarity-hero.png"
+image: "/images/blog/diamond-rarity-hero.webp"
 tags: ["diamonds", "natural-diamonds", "rarity", "market-dynamics"]
 ---
 <p>Walk into almost any jewellery showroom in Mumbai, Delhi, Surat, or Bhagalpur, and within five minutes you are likely to hear a familiar line: diamonds are among the rarest treasures on Earth. Generations of Indian families have grown up treating that statement as settled fact. When you hold a bright solitaire under warm showroom lamps, it certainly feels extraordinary. Yet once you step back and look closely at geology, global mining data, and twentieth-century marketing history, a far more interesting picture emerges.</p>

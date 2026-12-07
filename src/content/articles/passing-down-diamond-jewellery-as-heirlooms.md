@@ -3,7 +3,7 @@ title: "Passing Down Diamond Jewellery as Heirlooms in Indian Families"
 description: "Explore the enduring Indian tradition of diamond heirlooms, how to care for or thoughtfully re-set ancestral pieces in practical INR budgets, and how to choose today’s jewellery for tomorrow’s generations."
 pubDate: 2024-07-27T10:30:00Z
 author: "Dazzle Gemological Desk"
-image: "/images/blog/heirloom-hero.png"
+image: "/images/blog/heirloom-hero.webp"
 tags: ["heirlooms", "family-jewellery", "indian-traditions", "re-setting", "anniversary", "diamonds"]
 ---
 

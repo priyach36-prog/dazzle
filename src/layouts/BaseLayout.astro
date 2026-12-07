@@ -3,6 +3,8 @@ import SiteIdentityData from '../components/BusinessStructuredData.astro';
 import FloatingConcierge from '../components/FloatingConcierge.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import SearchModal from '../components/SearchModal.astro';
+import ShortlistDrawer from '../components/ShortlistDrawer.astro';
 import { siteConfig } from '../data/siteConfig.js';
 import '../styles/global.css';
 
@@ -80,5 +82,7 @@ const robotsContent = noindex
   <main id="main-content"><slot /></main>
   <Footer />
   <FloatingConcierge />
+  <SearchModal />
+  <ShortlistDrawer />
 </body>
 </html>

@@ -3,7 +3,7 @@ title: "What Are Laboratory-Grown Diamonds?"
 description: "A clear, science-backed Indian guide to laboratory-grown diamonds: how CVD and HPHT growth work, how they compare with mined diamonds and simulants, IGI grading, and practical INR pricing."
 pubDate: 2024-07-25T10:00:00Z
 author: "Dazzle Gemological Desk"
-image: "/images/blog/lab-grown-hero.png"
+image: "/images/blog/lab-grown-hero.webp"
 tags: ["laboratory-grown-diamonds", "diamonds", "igi-certified", "buyers-guide"]
 ---
 

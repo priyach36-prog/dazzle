@@ -61,7 +61,7 @@ export const jewelryItems = [
       "/images/products/cocktail-ring-2.png",
       "/images/products/cocktail-ring-3.png"
     ],
-    description: "Handcrafted in Rose Gold (14K or 18K confirmed at consultation), the Cushion Halo Laboratory-Grown Diamond Ring features 1.25 Carat Cushion Laboratory-Grown Diamond set in a pillow-soft cushion shape that pairs vintage warmth with lively sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K Rose Gold, the Cushion Halo Laboratory-Grown Diamond Ring features 1.25 Carat Cushion Laboratory-Grown Diamond set in a pillow-soft cushion shape that pairs vintage warmth with lively sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Rose Gold",
       mainStone: "1.25 Carat Cushion Laboratory-Grown Diamond",
@@ -80,7 +80,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "Rose Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K Rose Gold",
     style: "Halo",
     productType: "Ring > Engagement > Halo",
     dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for halo structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
@@ -159,7 +159,7 @@ export const jewelryItems = [
     category: "rings",
     mainImage: "/images/products/cocktail-ring-2.png",
     additionalImages: [],
-    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Daily Wear Laboratory-Grown Diamond Ring features 0.20 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, Certificate guidance on request guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 14K Yellow Gold, the Daily Wear Laboratory-Grown Diamond Ring features 0.20 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, Certificate guidance on request guidance, and a written INR quote before you pay.",
     details: {
       metal: "14K Yellow Gold",
       mainStone: "0.20 Carat Total Laboratory-Grown Diamonds",
@@ -178,7 +178,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "Certificate guidance on request",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "14K Yellow Gold",
     style: "Daily Wear",
     productType: "Ring > Daily Wear",
     dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for daily wear structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
@@ -206,7 +206,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/cocktail-ring-1.png"
     ],
-    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the East West Marquise Laboratory-Grown Diamond Ring features 1.00 Carat Marquise Laboratory-Grown Diamond set in a sleek east-west marquise shape that sits low, feels modern, and stands out effortlessly. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K Yellow Gold, the East West Marquise Laboratory-Grown Diamond Ring features 1.00 Carat Marquise Laboratory-Grown Diamond set in a sleek east-west marquise shape that sits low, feels modern, and stands out effortlessly. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "1.00 Carat Marquise Laboratory-Grown Diamond",
@@ -225,7 +225,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K Yellow Gold",
     style: "Modern",
     productType: "Ring > Fashion > Marquise",
     dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for modern structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
@@ -306,7 +306,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-2.png"
     ],
-    description: "Handcrafted in Pt 950 Platinum, the Emerald Solitaire Laboratory-Grown Diamond Ring features 1.20 Carat Emerald-Cut Laboratory-Grown Diamond set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in Pt 950 Platinum, the Emerald Solitaire Laboratory-Grown Diamond Ring features 1.20 Carat Emerald-Cut Laboratory-Grown Diamond set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "Platinum",
       mainStone: "1.20 Carat Emerald-Cut Laboratory-Grown Diamond",
@@ -405,7 +405,7 @@ export const jewelryItems = [
       "/images/products/solitaire-round-2.png",
       "/images/products/solitaire-round-3.png"
     ],
-    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Oval Hidden Halo Laboratory-Grown Diamond Ring features 1.50 Carat Oval Laboratory-Grown Diamond set in a soft, elongated oval shape that looks generous on the hand and catches light smoothly. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K Yellow Gold, the Oval Hidden Halo Laboratory-Grown Diamond Ring features 1.50 Carat Oval Laboratory-Grown Diamond set in a soft, elongated oval shape that looks generous on the hand and catches light smoothly. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "1.50 Carat Oval Laboratory-Grown Diamond",
@@ -424,7 +424,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K Yellow Gold",
     style: "Hidden Halo",
     productType: "Ring > Engagement > Hidden Halo",
     dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for hidden halo structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
@@ -560,7 +560,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-1.png"
     ],
-    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Petite Six Prong Laboratory-Grown Diamond Ring features 0.90 Carat Round Laboratory-Grown Diamond set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 14K White Gold, the Petite Six Prong Laboratory-Grown Diamond Ring features 0.90 Carat Round Laboratory-Grown Diamond set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "14K White Gold",
       mainStone: "0.90 Carat Round Laboratory-Grown Diamond",
@@ -579,7 +579,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "14K White Gold",
     style: "Solitaire",
     productType: "Ring > Engagement > Petite",
     dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for solitaire structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
@@ -708,7 +708,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/cocktail-ring-1.png"
     ],
-    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Round Laboratory-Grown Diamond Band features 0.80 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K White Gold, the Round Laboratory-Grown Diamond Band features 0.80 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "0.80 Carat Total Laboratory-Grown Diamonds",
@@ -727,7 +727,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K White Gold",
     style: "Band",
     productType: "Ring > Band > Half Eternity",
     dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for band structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
@@ -856,7 +856,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-4.png"
     ],
-    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Three Stone Laboratory-Grown Diamond Ring features 1.75 Carat Total Laboratory-Grown Diamonds set in a balanced three-stone layout representing past, present, and future. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K White Gold, the Three Stone Laboratory-Grown Diamond Ring features 1.75 Carat Total Laboratory-Grown Diamonds set in a balanced three-stone layout representing past, present, and future. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "1.75 Carat Total Laboratory-Grown Diamonds",
@@ -875,7 +875,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K White Gold",
     style: "Three Stone",
     productType: "Ring > Engagement > Three Stone",
     dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for three stone structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
@@ -906,7 +906,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-2.png"
     ],
-    description: "Handcrafted in Rose Gold (14K or 18K confirmed at consultation), the Toi Et Moi Laboratory-Grown Diamond Ring features 1.60 Carat Total Laboratory-Grown Diamonds set in a romantic two-stone toi et moi pairing designed to symbolise two lives coming together. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K Rose Gold, the Toi Et Moi Laboratory-Grown Diamond Ring features 1.60 Carat Total Laboratory-Grown Diamonds set in a romantic two-stone toi et moi pairing designed to symbolise two lives coming together. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Rose Gold",
       mainStone: "1.60 Carat Total Laboratory-Grown Diamonds",
@@ -925,7 +925,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "Rose Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K Rose Gold",
     style: "Toi Et Moi",
     productType: "Ring > Custom > Two Stone",
     dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for toi et moi structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
@@ -953,7 +953,7 @@ export const jewelryItems = [
     category: "necklaces",
     mainImage: "/images/products/emerald-pendant-2.png",
     additionalImages: [],
-    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Bezel Set Laboratory-Grown Diamond Pendant features 0.50 Carat Round Laboratory-Grown Diamond set in a smooth full-rim bezel setting that wraps around the diamond edge so it never snags on clothes. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K Yellow Gold, the Bezel Set Laboratory-Grown Diamond Pendant features 0.50 Carat Round Laboratory-Grown Diamond set in a smooth full-rim bezel setting that wraps around the diamond edge so it never snags on clothes. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "0.50 Carat Round Laboratory-Grown Diamond",
@@ -972,7 +972,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K Yellow Gold",
     style: "Bezel Pendant",
     productType: "Pendant > Bezel",
     dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.50 Carat Round Laboratory-Grown Diamond; exact pendant drop dimensions are confirmed in writing before dispatch.",
@@ -1004,7 +1004,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-2.png"
     ],
-    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Classic Solitaire Laboratory-Grown Diamond Pendant features 0.75 Carat Round Laboratory-Grown Diamond set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K White Gold, the Classic Solitaire Laboratory-Grown Diamond Pendant features 0.75 Carat Round Laboratory-Grown Diamond set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "0.75 Carat Round Laboratory-Grown Diamond",
@@ -1023,7 +1023,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K White Gold",
     style: "Pendant",
     productType: "Pendant > Solitaire",
     dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.75 Carat Round Laboratory-Grown Diamond; exact pendant drop dimensions are confirmed in writing before dispatch.",
@@ -1052,7 +1052,7 @@ export const jewelryItems = [
     category: "necklaces",
     mainImage: "/images/products/emerald-pendant-1.png",
     additionalImages: [],
-    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Emerald Bar Laboratory-Grown Diamond Necklace features 0.65 Carat Total Emerald-Cut Laboratory-Grown Diamonds set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K White Gold, the Emerald Bar Laboratory-Grown Diamond Necklace features 0.65 Carat Total Emerald-Cut Laboratory-Grown Diamonds set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "0.65 Carat Total Emerald-Cut Laboratory-Grown Diamonds",
@@ -1071,7 +1071,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K White Gold",
     style: "Bar Necklace",
     productType: "Necklace > Bar",
     dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.65 Carat Total Emerald-Cut Laboratory-Grown Diamonds; exact pendant drop dimensions are confirmed in writing before dispatch.",
@@ -1251,7 +1251,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-1.png"
     ],
-    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Halo Pear Laboratory-Grown Diamond Pendant features 0.90 Carat Pear Laboratory-Grown Diamond set in a graceful teardrop pear shape that blends slimming length with bright sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K Yellow Gold, the Halo Pear Laboratory-Grown Diamond Pendant features 0.90 Carat Pear Laboratory-Grown Diamond set in a graceful teardrop pear shape that blends slimming length with bright sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "0.90 Carat Pear Laboratory-Grown Diamond",
@@ -1270,7 +1270,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K Yellow Gold",
     style: "Halo Pendant",
     productType: "Pendant > Halo",
     dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.90 Carat Pear Laboratory-Grown Diamond; exact pendant drop dimensions are confirmed in writing before dispatch.",
@@ -1546,7 +1546,7 @@ export const jewelryItems = [
     category: "bracelets",
     mainImage: "/images/products/bracelet1.png",
     additionalImages: [],
-    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Graduated Laboratory-Grown Diamond Tennis Bracelet features 3.00 Carat Total Laboratory-Grown Diamonds set in a continuous, smoothly linked diamond line designed to stay flat on the wrist without flipping. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K White Gold, the Graduated Laboratory-Grown Diamond Tennis Bracelet features 3.00 Carat Total Laboratory-Grown Diamonds set in a continuous, smoothly linked diamond line designed to stay flat on the wrist without flipping. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "3.00 Carat Total Laboratory-Grown Diamonds",
@@ -1565,7 +1565,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K White Gold",
     style: "Tennis",
     productType: "Bracelet > Tennis",
     dimensions: "Tailored to your exact wrist circumference (typically 6.25 to 7.25 inches) with double-safety box clasp engineering suited for 3.00 Carat Total Laboratory-Grown Diamonds.",
@@ -1643,7 +1643,7 @@ export const jewelryItems = [
     category: "bracelets",
     mainImage: "/images/products/bracelet1.png",
     additionalImages: [],
-    description: "Handcrafted in Rose Gold (14K or 18K confirmed at consultation), the Rose Gold Laboratory-Grown Diamond Bracelet features 0.50 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K Rose Gold, the Rose Gold Laboratory-Grown Diamond Bracelet features 0.50 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Rose Gold",
       mainStone: "0.50 Carat Total Laboratory-Grown Diamonds",
@@ -1662,7 +1662,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "Rose Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K Rose Gold",
     style: "Chain",
     productType: "Bracelet > Chain",
     dimensions: "Tailored to your exact wrist circumference (typically 6.25 to 7.25 inches) with double-safety box clasp engineering suited for 0.50 Carat Total Laboratory-Grown Diamonds.",
@@ -1689,7 +1689,7 @@ export const jewelryItems = [
     category: "bracelets",
     mainImage: "/images/products/bracelet1.png",
     additionalImages: [],
-    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Station Laboratory-Grown Diamond Bracelet features 0.75 Carat Total Laboratory-Grown Diamonds set in evenly spaced diamond stations that feel light and effortless for everyday layering. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K Yellow Gold, the Station Laboratory-Grown Diamond Bracelet features 0.75 Carat Total Laboratory-Grown Diamonds set in evenly spaced diamond stations that feel light and effortless for everyday layering. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "0.75 Carat Total Laboratory-Grown Diamonds",
@@ -1708,7 +1708,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K Yellow Gold",
     style: "Station",
     productType: "Bracelet > Station",
     dimensions: "Tailored to your exact wrist circumference (typically 6.25 to 7.25 inches) with double-safety box clasp engineering suited for 0.75 Carat Total Laboratory-Grown Diamonds.",
@@ -1732,13 +1732,13 @@ export const jewelryItems = [
   },
   {
     id: "classic-laboratory-grown-diamond-stud-earrings",
-    name: "Classic Laboratory-Grown Diamond Stud Earrings",
+    name: "Classic 1.00 Carat Laboratory-Grown Diamond Stud Earrings",
     category: "earrings",
     mainImage: "/images/products/solitaire-round-1.png",
     additionalImages: [
       "/images/products/solitaire-round-2.png"
     ],
-    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Classic Laboratory-Grown Diamond Stud Earrings features 1.00 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K White Gold, the Classic Laboratory-Grown Diamond Stud Earrings features 1.00 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "1.00 Carat Total Laboratory-Grown Diamonds",
@@ -1757,7 +1757,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K White Gold",
     style: "Stud",
     productType: "Earrings > Stud",
     dimensions: "Pair-matched diameter and balanced post geometry calibrated for 1.00 Carat Total Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
@@ -1782,7 +1782,7 @@ export const jewelryItems = [
   },
   {
     id: "diamond-stud-earrings",
-    name: "Classic Laboratory-Grown Diamond Stud Earrings",
+    name: "Petite 0.50 Carat Yellow Gold Laboratory-Grown Diamond Stud Earrings",
     category: "earrings",
     mainImage: "/images/products/solitaire-round-1.png",
     additionalImages: [
@@ -1840,7 +1840,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-2.png"
     ],
-    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Drop Laboratory-Grown Diamond Earrings features 1.10 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K White Gold, the Drop Laboratory-Grown Diamond Earrings features 1.10 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "1.10 Carat Total Laboratory-Grown Diamonds",
@@ -1859,7 +1859,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K White Gold",
     style: "Drop",
     productType: "Earrings > Drop",
     dimensions: "Pair-matched diameter and balanced post geometry calibrated for 1.10 Carat Total Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
@@ -1939,7 +1939,7 @@ export const jewelryItems = [
     category: "earrings",
     mainImage: "/images/products/cocktail-ring-1.png",
     additionalImages: [],
-    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Huggie Laboratory-Grown Diamond Earrings features 0.35 Carat Total Laboratory-Grown Diamonds set in a close-fitting hinged hoop that clicks shut cleanly and stays comfortable all day. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 14K Yellow Gold, the Huggie Laboratory-Grown Diamond Earrings features 0.35 Carat Total Laboratory-Grown Diamonds set in a close-fitting hinged hoop that clicks shut cleanly and stays comfortable all day. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "14K Yellow Gold",
       mainStone: "0.35 Carat Total Laboratory-Grown Diamonds",
@@ -1958,7 +1958,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "14K Yellow Gold",
     style: "Huggie",
     productType: "Earrings > Huggie",
     dimensions: "Pair-matched diameter and balanced post geometry calibrated for 0.35 Carat Total Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
@@ -2038,7 +2038,7 @@ export const jewelryItems = [
     category: "earrings",
     mainImage: "/images/products/solitaire-round-3.png",
     additionalImages: [],
-    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Minimal Laboratory-Grown Diamond Nose Pin features 0.08 Carat Laboratory-Grown Diamond set in a minimal, low-profile diamond nose pin designed to stay comfortable through Indian daily wear. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, Certificate guidance on request guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K Yellow Gold, the Minimal Laboratory-Grown Diamond Nose Pin features 0.08 Carat Laboratory-Grown Diamond set in a minimal, low-profile diamond nose pin designed to stay comfortable through Indian daily wear. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, Certificate guidance on request guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "0.08 Carat Laboratory-Grown Diamond",
@@ -2057,7 +2057,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "Certificate guidance on request",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K Yellow Gold",
     style: "Nose Pin",
     productType: "Jewellery > Nose Pin",
     dimensions: "Compact low-profile setting calibrated around 0.08 Carat Laboratory-Grown Diamond with secure Indian wire or screw-post fit confirmed during consultation.",
@@ -2086,7 +2086,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-3.png"
     ],
-    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Oval Laboratory-Grown Diamond Stud Earrings features 1.20 Carat Total Laboratory-Grown Diamonds set in a soft, elongated oval shape that looks generous on the hand and catches light smoothly. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
+    description: "Handcrafted in 18K Yellow Gold, the Oval Laboratory-Grown Diamond Stud Earrings features 1.20 Carat Total Laboratory-Grown Diamonds set in a soft, elongated oval shape that looks generous on the hand and catches light smoothly. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "1.20 Carat Total Laboratory-Grown Diamonds",
@@ -2105,7 +2105,7 @@ export const jewelryItems = [
     diamondOrigin: "Laboratory-grown diamond",
     certificationLab: "IGI report guidance",
     metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
-    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
+    metalPurity: "18K Yellow Gold",
     style: "Stud",
     productType: "Earrings > Oval Stud",
     dimensions: "Pair-matched diameter and balanced post geometry calibrated for 1.20 Carat Total Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",

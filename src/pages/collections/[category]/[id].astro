@@ -7,6 +7,7 @@ import ProductContactActions from '../../../components/ProductContactActions.ast
 import ProductFaq from '../../../components/ProductFaq.astro';
 import ProductStructuredData from '../../../components/ProductStructuredData.astro';
 import ProductTrustPanel from '../../../components/ProductTrustPanel.astro';
+import RingSizeCaratGuide from '../../../components/RingSizeCaratGuide.astro';
 import TagChips from '../../../components/TagChips.astro';
 import TrustLedger from '../../../components/TrustLedger.astro';
 import { jewelryItems } from '../../../data/jewelry.js';
@@ -20,6 +21,7 @@ export async function getStaticPaths() {
 
 const { item } = Astro.props;
 const isCustomProduct = item.category === 'custom';
+const isRingProduct = item.category === 'rings';
 const portfolioImages = [
   {
     src: item.mainImage,
@@ -42,6 +44,19 @@ const portfolioImages = [
 ].filter((view, index, all) => view.src && all.findIndex((candidate) => candidate.src === view.src) === index);
 const formatLabel = (value) => value.replace(/-/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
 
+const cutSource = `${item.name} ${item.details?.mainStone || ''} ${(item.tags || []).join(' ')}`.toLowerCase();
+const inferredCut = cutSource.includes('oval')
+  ? 'oval'
+  : cutSource.includes('emerald')
+    ? 'emerald'
+    : cutSource.includes('pear')
+      ? 'pear'
+      : cutSource.includes('cushion')
+        ? 'cushion'
+        : cutSource.includes('marquise')
+          ? 'marquise'
+          : 'round';
+
 const breadcrumbs = [
   { name: 'Home', path: '/' },
   { name: 'Collections', path: '/collections/' },
@@ -50,6 +65,18 @@ const breadcrumbs = [
 ];
 
 const detailRows = Object.entries(item.details || {});
+
+const shortlistPayload = {
+  id: item.id,
+  name: item.name,
+  category: item.category,
+  price: item.price,
+  material: item.material || '',
+  metal: item.details?.metal || item.material || '',
+  mainStone: item.details?.mainStone || '',
+  mainImage: item.mainImage,
+  url: `/collections/${item.category}/${item.id}/`,
+};
 ---
 
 <BaseLayout
@@ -138,7 +165,20 @@ const detailRows = Object.entries(item.details || {});
       <div class="product-info">
         <p class="product-kicker">{isCustomProduct ? 'Dazzle Custom Design' : 'Dazzle India · Certified Diamond Jewellery'}</p>
         <h1>{item.name}</h1>
-        <p class="product-price">{item.price}</p>
+
+        <div class="price-shortlist-row">
+          <p class="product-price">{item.price}</p>
+          <button
+            type="button"
+            class="shortlist-toggle-btn"
+            data-shortlist-toggle
+            data-product-id={item.id}
+            aria-pressed="false"
+          >
+            <span class="shortlist-heart" aria-hidden="true">♡</span>
+            <span data-shortlist-label>Save to Shortlist</span>
+          </button>
+        </div>
 
         <div class="product-reassurance" aria-label="Purchase reassurance">
           <span>{item.diamondOrigin || 'Laboratory-grown diamond'}</span>
@@ -154,6 +194,8 @@ const detailRows = Object.entries(item.details || {});
           <h2>About This Piece</h2>
           <p>{item.description}</p>
         </section>
+
+        {isRingProduct && <RingSizeCaratGuide defaultCut={inferredCut} />}
 
         {detailRows.length > 0 && (
           <section class="product-section">
@@ -208,9 +250,10 @@ const detailRows = Object.entries(item.details || {});
 
     <TrustLedger compact={true} />
   </div>
+
 </BaseLayout>
 
-<script is:inline>
+<script is:inline define:vars={{ shortlistPayload }}>
   document.addEventListener('DOMContentLoaded', () => {
     const mainImage = document.getElementById('mainProductImage');
     const thumbnails = Array.from(document.querySelectorAll('.thumbnail-button'));
@@ -223,8 +266,15 @@ const detailRows = Object.entries(item.details || {});
     const lightboxCaption = document.getElementById('lightboxCaption');
     let activeIndex = 0;
 
-    if (!mainImage || !dialog) return;
+    const shortlistBtn = document.querySelector('[data-shortlist-toggle]');
+    shortlistBtn?.addEventListener('click', () => {
+      if (window.DazzleShortlist) {
+        const added = window.DazzleShortlist.toggle(shortlistPayload);
+        if (added) window.DazzleShortlist.open();
+      }
+    });
 
+    if (!mainImage || !dialog) return;
     const getView = (index) => thumbnails[index];
 
     const updateView = (nextIndex) => {
@@ -256,6 +306,7 @@ const detailRows = Object.entries(item.details || {});
       if (dialog.open) {
         lightboxImage.src = fullSrc;
         lightboxImage.alt = mainImage.alt;
+        lightboxImage.classList.remove('is-zoomed');
         lightboxLabel.textContent = label || 'Product view';
         lightboxCaption.textContent = caption || '';
         lightboxCaption.hidden = !caption;
@@ -271,6 +322,7 @@ const detailRows = Object.entries(item.details || {});
       if (typeof dialog.showModal === 'function') dialog.showModal();
     });
 
+    lightboxImage?.addEventListener('click', () => lightboxImage.classList.toggle('is-zoomed'));
     dialog.querySelector('.lightbox-close')?.addEventListener('click', () => dialog.close());
     dialog.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => updateView(activeIndex - 1));
     dialog.querySelector('[data-lightbox-next]')?.addEventListener('click', () => updateView(activeIndex + 1));
@@ -289,36 +341,11 @@ const detailRows = Object.entries(item.details || {});
 </script>
 
 <style>
-  .product-detail-page {
-    padding-bottom: 4rem;
-  }
-
-  .breadcrumbs {
-    margin: 1.5rem 0;
-    color: #7b7169;
-    font-size: 0.9rem;
-  }
-
-  .breadcrumbs ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .separator {
-    color: #b7aaa0;
-    margin-left: 0.35rem;
-  }
-
-  .product-layout {
-    display: grid;
-    gap: 2rem;
-    align-items: start;
-  }
-
+  .product-detail-page { padding-bottom: 4rem; }
+  .breadcrumbs { margin: 1.5rem 0; color: #7b7169; font-size: 0.9rem; }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .separator { color: #b7aaa0; margin-left: 0.35rem; }
+  .product-layout { display: grid; gap: 2rem; align-items: start; }
   .product-images { display: grid; gap: 1rem; min-width: 0; }
   .product-gallery { display: grid; gap: 0.85rem; min-width: 0; }
   .gallery-stage { overflow: hidden; border: 1px solid rgba(176,160,140,.24); border-radius: 22px; background: #f6f1e9; box-shadow: 0 18px 42px rgba(0,0,0,.07); }
@@ -328,18 +355,18 @@ const detailRows = Object.entries(item.details || {});
   .gallery-stage-meta { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 1rem .2rem; color: #8a7258; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
   .gallery-caption { min-height: 1.4em; margin: .2rem 1rem .9rem; color: #74685d; font-size: .88rem; line-height: 1.5; }
   .gallery-caption[hidden] { display: none; }
-  .thumbnail-gallery { display: grid; grid-template-columns: repeat(auto-fill,minmax(82px,1fr)); gap: .65rem; }
-  .thumbnail-button { display: grid; gap: .4rem; min-width: 0; padding: .35rem; border: 1px solid rgba(176,160,140,.28); border-radius: 12px; background: #fff; color: #75685c; cursor: pointer; text-align: center; }
-  .thumbnail-button img { display: block; width: 100%; aspect-ratio: 1; border-radius: 8px; object-fit: cover; background: #f6f1e9; }
-  .thumbnail-button span { overflow: hidden; font-size: .68rem; font-weight: 700; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
-  .thumbnail-button.active { border-color: #8c7356; box-shadow: 0 0 0 2px rgba(140,115,86,.22); background: #fbf7f1; }
-  .thumbnail-button:focus-visible,.main-image-trigger:focus-visible,.lightbox-close:focus-visible,.lightbox-nav:focus-visible { outline: 2px solid #8c7356; outline-offset: 3px; }
-  .product-lightbox { width: min(96vw,1100px); max-width: none; max-height: 94dvh; padding: 1rem; border: 1px solid rgba(255,255,255,.25); border-radius: 18px; background: #211d1a; color: #fffaf4; }
-  .product-lightbox::backdrop { background: rgba(18,15,13,.86); backdrop-filter: blur(5px); }
+  .thumbnail-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .55rem; }
+  .thumbnail-button { display: grid; gap: .35rem; padding: .35rem; border: 1px solid rgba(176,160,140,.28); border-radius: 12px; background: #fff; color: #5b5148; cursor: pointer; text-align: center; }
+  .thumbnail-button img { width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; object-fit: cover; display: block; }
+  .thumbnail-button span { font-size: .68rem; font-weight: 700; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .thumbnail-button.active, .thumbnail-button:hover { border-color: #9b7b56; box-shadow: 0 0 0 2px rgba(155,123,86,.24); }
+  .product-lightbox { width: min(94vw, 960px); max-height: 92dvh; padding: 1rem; border: 1px solid rgba(255,255,255,.18); border-radius: 18px; background: #1a1613; color: #fffaf4; }
+  .product-lightbox::backdrop { background: rgba(15,12,10,.86); backdrop-filter: blur(5px); }
   .lightbox-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; color: #e6d8c7; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
   .lightbox-close { padding: .55rem .8rem; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
-  .lightbox-content { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: .5rem; }
-  .lightbox-content img { display: block; width: 100%; max-height: 76dvh; object-fit: contain; }
+  .lightbox-content { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: .5rem; overflow: auto; }
+  .lightbox-content img { display: block; width: 100%; max-height: 76dvh; object-fit: contain; cursor: zoom-in; transition: transform .25s ease; }
+  .lightbox-content img.is-zoomed { transform: scale(1.8); cursor: zoom-out; }
   .lightbox-nav { width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; font-size: 2rem; cursor: pointer; }
   .product-lightbox > p { margin: .75rem 3rem 0; color: #d6c8b8; text-align: center; font-size: .9rem; }
   .product-lightbox > p[hidden] { display: none; }
@@ -369,11 +396,44 @@ const detailRows = Object.entries(item.details || {});
     line-height: 1;
   }
 
-  .product-price {
+  .price-shortlist-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     margin: 0 0 1rem;
+  }
+
+  .product-price {
+    margin: 0;
     color: #B0A08C;
     font-size: 1.6rem;
     font-weight: 800;
+  }
+
+  .shortlist-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid #cbb99f;
+    background: #fffaf4;
+    color: #4a3b2e;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+  }
+  .shortlist-toggle-btn:hover,
+  .shortlist-toggle-btn.is-saved {
+    background: #2b2624;
+    color: #fffaf4;
+    border-color: #2b2624;
+  }
+  .shortlist-toggle-btn.is-saved .shortlist-heart {
+    color: #e4c9a4;
   }
 
   .product-reassurance {
@@ -441,6 +501,66 @@ const detailRows = Object.entries(item.details || {});
     margin: 0;
     padding-left: 1.2rem;
   }
+
+  .dz-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 140;
+    background: rgba(15, 12, 10, 0.92);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  .dz-lightbox[hidden] { display: none; }
+
+  .dz-lb-figure {
+    margin: 0;
+    max-width: min(92vw, 900px);
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    overflow: auto;
+  }
+  .dz-lb-figure img {
+    max-width: 100%;
+    max-height: 76vh;
+    border-radius: 16px;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.25s ease;
+  }
+  .dz-lb-figure img.is-zoomed {
+    transform: scale(1.85);
+    cursor: zoom-out;
+  }
+  .dz-lb-figure figcaption {
+    color: rgba(255, 250, 244, 0.78);
+    font-size: 0.84rem;
+    text-align: center;
+  }
+
+  .dz-lb-btn {
+    position: fixed;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 250, 244, 0.25);
+    background: rgba(30, 24, 20, 0.85);
+    color: #fffaf4;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .dz-lb-btn:hover { background: #8c7356; border-color: #8c7356; }
+  .dz-lb-close { top: 1.25rem; right: 1.25rem; font-size: 1rem; }
+  .dz-lb-nav { top: 50%; transform: translateY(-50%); }
+  .dz-lb-prev { left: 1rem; }
+  .dz-lb-next { right: 1rem; }
 
   @media (min-width: 900px) {
     .product-layout {

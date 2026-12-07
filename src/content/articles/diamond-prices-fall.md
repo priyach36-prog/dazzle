@@ -3,7 +3,7 @@ title: "Fall of the Prices of Natural Mined Diamonds: What’s Behind the Declin
 description: "An in-depth analysis for Indian buyers explaining why natural mined diamond prices have fallen—covering laboratory-grown diamonds, Surat's cutting hubs, global demand shifts, resale realities, and smart buying strategies in INR."
 pubDate: 2024-07-23T11:00:00Z
 author: "Dazzle Gemological Desk"
-image: "/images/blog/diamond-prices-fall-hero.png"
+image: "/images/blog/diamond-prices-fall-hero.webp"
 tags: ["diamond-prices", "market-trends", "laboratory-grown-diamonds", "value"]
 ---
 <p>For decades, Indian families viewed gold and diamonds through a similar lens of quiet permanence. Everyone watched 24K gold climb steadily from ₹4,500 per 10 grams at the turn of the century to well past ₹75,000–₹95,000+ in recent market cycles, and many naturally assumed natural mined diamonds followed the same dependable upward trajectory. Over the past few years, however, headlines from Surat's polishing hubs, Antwerp's bourses, and Mumbai's Bharat Diamond Bourse have told a very different story: <strong>polished natural diamond prices have experienced their steepest sustained decline in decades.</strong></p>

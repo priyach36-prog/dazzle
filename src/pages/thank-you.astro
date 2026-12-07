@@ -8,6 +8,10 @@ const breadcrumbs = [
   { name: 'Contact', path: '/contact/' },
   { name: 'Request Received', path: '/thank-you/' },
 ];
+
+const defaultWhatsAppHref = `https://wa.me/${businessContact.directMessageNumber}?text=${encodeURIComponent(
+  'Hello Dazzle desk, I just submitted a consultation request on mydazzle.in and would love to continue on WhatsApp.'
+)}`;
 ---
 <BaseLayout
   title="Consultation Request Received"
@@ -20,9 +24,17 @@ const breadcrumbs = [
   <section class="container text-center p-4 mt-2 mb-4 thank-you-section">
     <p class="ty-kicker">Dazzle India · Private Concierge Desk</p>
     <h1 class="mb-2">Your Consultation Request Has Been Received</h1>
+    <p id="tyRefBadge" class="ty-ref-badge" hidden></p>
     <p class="mb-4 ty-lead">
       Our gemological desk reviews every brief personally and responds within one business day with curated options, IGI verification details, and transparent INR guidance. For immediate assistance, reach us directly at <a href={`tel:${businessContact.telHref}`}>{businessContact.displayPhone}</a>.
     </p>
+
+    <div id="tyHandoffBox" class="ty-handoff" hidden>
+      <p id="tyHandoffText"></p>
+      <a id="tyWhatsAppBtn" href={defaultWhatsAppHref} target="_blank" rel="noopener noreferrer" class="btn ty-wa-btn">
+        Continue on WhatsApp With This Brief
+      </a>
+    </div>
 
     <div class="thank-you-actions">
       <a href="/collections/" class="btn">Explore the Catalogue</a>
@@ -32,10 +44,51 @@ const breadcrumbs = [
   </section>
 </BaseLayout>
 
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const refParam = (params.get('ref') || '').trim();
+    const refBadge = document.getElementById('tyRefBadge');
+    const handoffBox = document.getElementById('tyHandoffBox');
+    const handoffText = document.getElementById('tyHandoffText');
+    const waBtn = document.getElementById('tyWhatsAppBtn');
+
+    let stored = null;
+    try {
+      const raw = sessionStorage.getItem('dazzle_last_inquiry');
+      if (raw) stored = JSON.parse(raw);
+    } catch {
+      stored = null;
+    }
+
+    const referenceId = refParam || stored?.referenceId || '';
+    if (referenceId && refBadge) {
+      refBadge.textContent = `Reference ID: ${referenceId}`;
+      refBadge.hidden = false;
+    }
+
+    if (stored && handoffBox && handoffText && waBtn) {
+      const topic = stored.productName || stored.subject || 'your consultation brief';
+      handoffText.textContent = stored.delivered
+        ? `Want an immediate response on ${topic}? Tap below to open WhatsApp with your submitted brief prefilled.`
+        : `Your brief for ${topic} is logged (Ref: ${referenceId || 'confirmed'}). For fastest confirmation, tap below to share it directly with our WhatsApp desk.`;
+      if (stored.whatsappUrl) {
+        waBtn.href = stored.whatsappUrl;
+      }
+      handoffBox.hidden = false;
+    }
+  });
+</script>
+
 <style>
   .thank-you-section { min-height: 380px; background: #fff; border-radius: 18px; border: 1px solid rgba(176,160,140,.22); padding: clamp(2rem, 5vw, 3.5rem); }
   .ty-kicker { margin: 0 0 0.45rem; color: #8c7356; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-  .ty-lead { max-width: 680px; margin: 0 auto 2rem; color: #554c45; line-height: 1.75; }
+  .ty-ref-badge { display: inline-block; margin: 0.25rem auto 1rem; padding: 0.35rem 0.9rem; border-radius: 999px; background: #f5efe7; border: 1px solid rgba(140,115,86,.35); color: #4a3b2e; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.04em; }
+  .ty-lead { max-width: 680px; margin: 0 auto 1.75rem; color: #554c45; line-height: 1.75; }
+  .ty-handoff { max-width: 580px; margin: 0 auto 2rem; padding: 1.25rem 1.4rem; border-radius: 14px; background: #faf6f0; border: 1px solid rgba(176,160,140,.35); }
+  .ty-handoff p { margin: 0 0 0.95rem; color: #4a3f37; line-height: 1.6; font-size: 0.95rem; }
+  .ty-wa-btn { background: #1f8f56; color: #fff; }
+  .ty-wa-btn:hover { background: #177547; color: #fff; }
   .thank-you-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center; }
   .secondary-link { color: #7c664c; font-weight: 700; }
 </style>

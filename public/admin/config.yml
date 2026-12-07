@@ -1,6 +1,9 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: priyach36-prog/dazzle
   branch: main
+  base_url: https://mydazzle.in
+  auth_endpoint: api/auth
 
 local_backend: true
 

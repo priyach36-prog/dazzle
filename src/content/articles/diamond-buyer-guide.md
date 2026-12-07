@@ -3,7 +3,7 @@ title: "Diamonds: A Buyer's Guide & Understanding the 4 Cs (Indian Perspective)"
 description: "A practical, in-depth guide for Indian diamond buyers covering the 4Cs, IGI and GIA certificates, BIS HUID hallmarking, INR budget planning, natural vs. laboratory-grown choices, and showroom checks."
 pubDate: 2024-07-22T09:30:00Z
 author: "Dazzle Gemological Desk"
-image: "/images/blog/diamond-buyer-hero.png"
+image: "/images/blog/diamond-buyer-hero.webp"
 tags: ["diamonds", "buyers-guide", "4Cs", "india", "grading"]
 ---
 <p>Buying diamond jewellery in India is rarely a casual transaction. Whether you are selecting a solitaire engagement ring, building a bridal trousseau, choosing a delicate diamond mangalsutra for daily wear, or celebrating a milestone anniversary, a diamond purchase carries both emotion and serious rupees. Yet walk into a busy jewellery market—from Mumbai's Zaveri Bazaar to Kolkata's Bowbazar, Delhi's Karol Bagh, or a neighbourhood showroom in Bihar—and even well-read buyers can feel overwhelmed by flashing discount banners, unfamiliar grading letters, and opaque invoices.</p>
