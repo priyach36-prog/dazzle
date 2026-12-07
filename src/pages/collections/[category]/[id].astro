@@ -223,11 +223,18 @@ const detailRows = Object.entries(item.details || {});
     const lightboxCaption = document.getElementById('lightboxCaption');
     let activeIndex = 0;
 
-    if (!mainImage || thumbnails.length === 0) return;
+    if (!mainImage || !dialog) return;
 
     const getView = (index) => thumbnails[index];
 
     const updateView = (nextIndex) => {
+      if (thumbnails.length === 0) {
+        if (dialog.open) {
+          lightboxImage.src = mainImage.currentSrc || mainImage.src;
+          lightboxImage.alt = mainImage.alt;
+        }
+        return;
+      }
       activeIndex = (nextIndex + thumbnails.length) % thumbnails.length;
       const selected = getView(activeIndex);
       const { fullSrc, alt, caption, label } = selected.dataset;
