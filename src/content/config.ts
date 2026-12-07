@@ -31,6 +31,12 @@ const productsCollection = defineCollection({
     mainImage: z.string(),
     imageAlt: z.string().optional(),
     additionalImages: z.array(z.string()).default([]),
+    imagePortfolio: z.array(z.object({
+      label: z.string(),
+      image: z.string(),
+      altText: z.string().optional(),
+      caption: z.string().optional(),
+    })).optional(),
     description: z.string(),
     details: z.object({
       metal: z.string(),
