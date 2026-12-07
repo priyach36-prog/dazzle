@@ -5,6 +5,7 @@ import ComplianceNote from '../components/ComplianceNote.astro';
 import ConsultationPath from '../components/ConsultationPath.astro';
 import FaqStructuredData from '../components/FaqStructuredData.astro';
 import LeadCapturePanel from '../components/LeadCapturePanel.astro';
+import HomepageVisualIntro from '../components/HomepageVisualIntro.astro';
 import ProductTreeNav from '../components/ProductTreeNav.astro';
 import ShoppingBenefitsBar from '../components/ShoppingBenefitsBar.astro';
 import TagBrowseBar from '../components/TagBrowseBar.astro';
@@ -17,7 +18,7 @@ const featured = jewelryItems
   .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0))
   .slice(0, 8);
 
-const heroHighlightImage = featured[0]?.mainImage || '/images/products/solitaire-round-1.png';
+const heroHighlightImage = '/images/collection-rings.png';
 
 const formatInr = (value) => `₹${Number(value).toLocaleString('en-IN')}`;
 
@@ -216,217 +217,7 @@ const homeDescription =
     products={featured}
   />
 
-  <section class="home-hero">
-    <div class="container home-hero-grid">
-      <div class="home-hero-copy">
-        <p class="hero-kicker">Dazzle India · IGI &amp; GIA Certified (1 ct+) • BIS HUID Hallmarked Gold + Certificates</p>
-        <h1>Certified Laboratory-Grown Diamond Jewellery in India</h1>
-        <p>
-          Identical carbon crystal brilliance (Mohs 10 hardness, 2.417 refractive index) at <strong>60–85% lower INR pricing</strong> than comparable mined stones. Based in Bhagalpur, Bihar and serving families across India, <strong>Dazzle (mydazzle.in)</strong> certifies <strong>every diamond above 1.00 carat with IGI or GIA</strong> and crafts all gold jewellery in <strong>BIS HUID hallmarked gold with certificates</strong>—with clear written INR quotes before you pay.
-        </p>
-        <div class="hero-actions">
-          <a href="/collections/" class="btn">Shop All {jewelryItems.length} Designs</a>
-          <a href={heroWhatsappHref} class="btn btn-outline" target="_blank" rel="noopener noreferrer">Chat with an Expert</a>
-          <a href="/contact/" class="btn btn-outline">Book Consultation</a>
-        </div>
-        <dl class="hero-metrics" aria-label="Dazzle India credentials">
-          <div>
-            <dt>Certification &amp; Hallmark</dt>
-            <dd>IGI / GIA (1 ct+) · BIS HUID Gold + Certs</dd>
-          </div>
-          <div>
-            <dt>Transparent INR Value</dt>
-            <dd>Designs From ₹18,000 · 60–85% Less</dd>
-          </div>
-          <div>
-            <dt>Buyer Protection</dt>
-            <dd>7-Day Returns · Free Insured Delivery</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="hero-card-stack" aria-label="Featured Dazzle pieces">
-        {featured.slice(0, 3).map((item, index) => (
-          <a class="mini-product-card" href={`/collections/${item.category}/${item.id}/`}>
-            <img
-              src={item.mainImage}
-              alt={item.name}
-              width="88"
-              height="76"
-              loading="eager"
-              fetchpriority={index === 0 ? 'high' : 'auto'}
-              decoding="async"
-            />
-            <span class="mini-product-name">{item.name}</span>
-            <strong class="mini-product-price">{item.price} · {item.material}</strong>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="container category-showcase-section" aria-labelledby="shop-by-category-title">
-    <p class="section-kicker">Shop by Category · Transparent INR Starting Prices</p>
-    <h2 id="shop-by-category-title">Explore Certified Laboratory-Grown Diamond Collections</h2>
-    <p class="section-lead">
-      Compare ready silhouettes in Indian Rupees or commission a custom piece with 3D CAD approval. Every category is crafted in BIS HUID hallmarked 14K/18K gold or Pt 950 platinum.
-    </p>
-    <div class="category-showcase-grid">
-      {categoryShowcase.map((cat) => (
-        <a class="category-tile" href={cat.href}>
-          <img
-            src={cat.image}
-            alt={`${cat.name} — certified laboratory-grown diamond jewellery`}
-            width="360"
-            height="220"
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="category-tile-body">
-            <p class="category-tile-meta">{cat.count} designs · {cat.priceNote}</p>
-            <h3>{cat.name}</h3>
-            <p class="category-tile-caption">{cat.caption}</p>
-          </div>
-        </a>
-      ))}
-    </div>
-
-    <div class="quick-discovery-grid">
-      <div class="discovery-box" aria-labelledby="budget-discovery-title">
-        <p class="discovery-kicker">Shop by INR Budget</p>
-        <h3 id="budget-discovery-title">Filter Fine Diamond Jewellery by Price Range</h3>
-        <div class="budget-pill-grid">
-          {budgetRanges.map((range) => (
-            <a href={range.href} class="budget-pill">
-              <strong>{range.label}</strong>
-              <span>{range.sub}</span>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div class="discovery-box" aria-labelledby="shape-discovery-title">
-        <p class="discovery-kicker">Shop by Diamond Shape</p>
-        <h3 id="shape-discovery-title">Compare Classic &amp; Elongated Diamond Cuts</h3>
-        <div class="shape-pill-grid">
-          {diamondShapes.map((shape) => (
-            <a href={shape.href} class="shape-pill">{shape.label} →</a>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="container">
-    <ComplianceNote />
-    <ShoppingBenefitsBar />
-  </section>
-
-  <section class="container featured-section" aria-labelledby="featured-catalogue-title">
-    <p class="section-kicker">Popular Certified Picks</p>
-    <h2 id="featured-catalogue-title">Curated Laboratory-Grown Diamond Designs in INR</h2>
-    <p class="section-lead">
-      Begin with a signature solitaire ring, halo setting, architectural pendant, matched stud pair, or tennis bracelet—then tailor carat weight, colour, clarity, and metal purity during consultation.
-    </p>
-    <div class="featured-grid">
-      {featured.map((item) => (
-        <article class="featured-card">
-          <a href={`/collections/${item.category}/${item.id}/`}>
-            <img
-              src={item.mainImage}
-              alt={item.name}
-              width="360"
-              height="220"
-              loading="lazy"
-              decoding="async"
-            />
-            <div>
-              <p>{item.category} · {item.material}</p>
-              <h3>{item.name}</h3>
-              <strong>{item.price}</strong>
-            </div>
-          </a>
-        </article>
-      ))}
-    </div>
-    <div class="section-cta-row">
-      <a href="/collections/" class="btn">View All {jewelryItems.length} Designs</a>
-      <a href="/custom-laboratory-grown-diamond-jewellery/" class="btn btn-outline">Commission a Bespoke Design</a>
-    </div>
-  </section>
-
-  <section class="container education-section" aria-labelledby="what-are-laboratory-diamonds-title">
-    <div class="education-intro-card">
-      <div>
-        <p class="section-kicker text-left">Plain-English Gemology</p>
-        <h2 id="what-are-laboratory-diamonds-title">What Are Laboratory-Grown Diamonds?</h2>
-        <p>
-          A <strong>laboratory-grown diamond</strong> is crystallised pure carbon arranged in the exact same cubic crystal lattice as a diamond mined underground. Grown above ground from a microscopic diamond seed via <strong>Chemical Vapor Deposition (CVD)</strong> or <strong>High Pressure High Temperature (HPHT)</strong>, it delivers identical Mohs 10 hardness, 2.417 refractive index, and lifelong fire—never to be confused with simulants such as cubic zirconia or moissanite.
-        </p>
-        <p>
-          Every certified stone is graded on the exact same <strong>4Cs scale (Cut, Colour, Clarity, Carat)</strong> by independent gemological institutes like IGI and laser-inscribed on the microscopic girdle so you can verify authenticity online before your setting is even cast.
-        </p>
-        <div class="education-links">
-          <a href="/laboratory-grown-diamonds/">Read Complete Guide →</a>
-          <a href="/laboratory-grown-vs-natural-diamonds/">Laboratory-Grown vs. Natural →</a>
-          <a href="/igi-certified-laboratory-grown-diamonds/">How to Verify IGI Reports →</a>
-        </div>
-      </div>
-
-      <div class="comparison-wrap" aria-label="Laboratory-grown vs natural mined diamond comparison">
-        <table>
-          <thead>
-            <tr>
-              <th>Property</th>
-              <th>Laboratory-Grown</th>
-              <th>Natural Mined</th>
-              <th>Simulants (CZ / Moissanite)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {comparisonRows.map(([prop, labVal, natVal, simVal]) => (
-              <tr>
-                <td><strong>{prop}</strong></td>
-                <td>{labVal}</td>
-                <td>{natVal}</td>
-                <td>{simVal}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="why-choose-block" aria-labelledby="why-choose-laboratory-diamonds-title">
-      <p class="section-kicker">Why Indian Families Switch</p>
-      <h2 id="why-choose-laboratory-diamonds-title">Why Choose Laboratory-Grown Diamonds?</h2>
-      <div class="trust-grid">
-        {whyChooseBenefits.map((benefit) => (
-          <article>
-            <p class="benefit-kicker">{benefit.kicker}</p>
-            <h3>{benefit.title}</h3>
-            <p>{benefit.text}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="container trust-grid-section" aria-labelledby="verification-standard-title">
-    <p class="section-kicker">How Dazzle Works</p>
-    <h2 id="verification-standard-title">Clear Facts First, Zero Sales Pressure</h2>
-    <p class="section-lead">
-      Buying diamond jewellery should feel reassuring, never rushed. Every piece you shortlist with Dazzle is backed by four straightforward promises before you confirm your order.
-    </p>
-    <div class="trust-grid">
-      {trustPillars.map((pillar) => (
-        <article>
-          <h3>{pillar.title}</h3>
-          <p>{pillar.text}</p>
-        </article>
-      ))}
-    </div>
-  </section>
+  <HomepageVisualIntro />
 
   <section class="container">
     <ConsultationPath />
