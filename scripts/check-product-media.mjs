@@ -5,6 +5,7 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
 import { jewelryItems } from '../src/data/jewelry.js';
+import { buildCatalogPhotographyManifest } from './lib/product-photo-specs.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
@@ -41,6 +42,12 @@ function checkAssetExists(assetPath, context) {
 
   if (!fs.existsSync(fullPath)) {
     addError(`${context}: missing asset ${assetPath}`);
+    return false;
+  }
+
+  const stat = fs.statSync(fullPath);
+  if (!stat.isFile() || stat.size === 0) {
+    addError(`${context}: asset ${assetPath} is empty or not a regular file`);
     return false;
   }
 
@@ -108,6 +115,17 @@ function checkProductMedia() {
   });
 
   checkRepeatedImageUsage(imageUsageByPath);
+
+  const manifest = buildCatalogPhotographyManifest(jewelryItems);
+  const { summary } = manifest;
+  if (summary.needsUniquePhotoCount > 0) {
+    addWarning(
+      `Photography coverage: ${summary.distinctPrimaryImages} distinct primary images across ${summary.totalProducts} products (${summary.verifiedUniqueCount} verified unique, ${summary.authenticOwnerSharedCount} authentic primary owners currently shared, ${summary.needsUniquePhotoCount} need new product-specific photography; ${summary.categoryMismatchCount} category mismatches, ${summary.metalMismatchCount} metal mismatches, ${summary.cutMismatchCount} cut mismatches). Run 'npm run photos:manifest' for the spec-matched shot list.`
+    );
+  } else {
+    addPass(`Photography coverage: all ${summary.totalProducts} products have verified unique primary images.`);
+  }
+
   addPass(`Checked product media for ${jewelryItems.length} products.`);
 }
 

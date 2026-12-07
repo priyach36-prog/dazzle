@@ -18,13 +18,21 @@ collections:
     label: "Products"
     label_singular: "Product"
     folder: "src/content/products"
+    media_folder: "/public/images/products"
+    public_folder: "/images/products"
     extension: "json"
     format: "json"
     create: true
     slug: "{{id}}"
     identifier_field: "name"
-    summary: "{{name}} — {{category}}"
+    summary: "{{name}} — {{category}} ({{price}})"
     sortable_fields: ["name", "category", "priceValue", "popularityScore", "dateAdded"]
+    view_filters:
+      - { label: "Rings", field: "category", pattern: "^rings$" }
+      - { label: "Necklaces", field: "category", pattern: "^necklaces$" }
+      - { label: "Earrings", field: "category", pattern: "^earrings$" }
+      - { label: "Bracelets", field: "category", pattern: "^bracelets$" }
+      - { label: "Custom Consultations", field: "category", pattern: "^custom$" }
     fields:
       - label: "Product ID"
         name: "id"
@@ -37,20 +45,31 @@ collections:
       - label: "Category"
         name: "category"
         widget: "select"
-        options: ["rings", "necklaces", "pendants", "bracelets", "earrings", "custom"]
+        options: ["rings", "necklaces", "bracelets", "earrings", "custom"]
       - label: "Main Image"
         name: "mainImage"
         widget: "image"
         choose_url: false
+        media_folder: "/public/images/products"
+        public_folder: "/images/products"
+        hint: "Upload or pick a unique square (1:1) studio photo for THIS design in public/images/products/ (e.g. <product-id>-main.jpg). Verify metal tone, stone cut, and setting match the specs below."
+      - label: "Main Image Alt Text"
+        name: "imageAlt"
+        widget: "string"
+        required: false
+        hint: "Optional descriptive alt text for SEO & accessibility (metal, diamond cut, and style). Defaults to the product name when left blank."
       - label: "Gallery Images"
         name: "additionalImages"
         widget: "list"
         required: false
+        hint: "Supporting shots for THIS exact design only (side profile, setting/clasp close-up, on-model scale). Avoid reusing another product's photos."
         field:
           label: "Image"
           name: "image"
           widget: "image"
           choose_url: false
+          media_folder: "/public/images/products"
+          public_folder: "/images/products"
       - { label: "Short Description", name: "description", widget: "text" }
       - { label: "Display Price", name: "price", widget: "string" }
       - { label: "Numeric Price", name: "priceValue", widget: "number", value_type: "int", min: 0 }
@@ -84,10 +103,13 @@ collections:
           - { label: "Certification", name: "certification", widget: "string" }
           - { label: "Growth Method", name: "growthMethod", widget: "string", required: false }
           - { label: "Certificate Number", name: "certificateNumber", widget: "string", required: false }
+          - { label: "Metal Hallmark Note", name: "metalHallmark", widget: "string", required: false }
 
   - name: "articles"
     label: "Blog Articles"
     folder: "src/content/articles"
+    media_folder: "/public/images/blog"
+    public_folder: "/images/blog"
     create: true
     slug: "{{slug}}"
     extension: "md"
@@ -98,7 +120,7 @@ collections:
       - { label: "Description", name: "description", widget: "text" }
       - { label: "Publish Date", name: "pubDate", widget: "datetime" }
       - { label: "Author", name: "author", widget: "string", default: "Our Team" }
-      - { label: "Hero Image", name: "image", widget: "image", required: false, choose_url: false }
+      - { label: "Hero Image", name: "image", widget: "image", required: false, choose_url: false, media_folder: "/public/images/blog", public_folder: "/images/blog" }
       - { label: "Tags", name: "tags", widget: "list", required: false }
       - { label: "Body", name: "body", widget: "markdown" }
 
@@ -129,14 +151,23 @@ collections:
         label: "Business Contact"
         file: "src/content/settings/business-contact.json"
         fields:
+          - { label: "Display Phone", name: "displayPhone", widget: "string", required: false }
+          - { label: "Tel Href (+91...)", name: "telHref", widget: "string", required: false }
+          - { label: "WhatsApp / Direct Message Digits", name: "directMessageNumber", widget: "string", required: false, hint: "Digits only, international format (e.g. 919471499233)." }
           - { label: "Email", name: "email", widget: "string" }
           - { label: "Address", name: "address", widget: "string" }
           - { label: "Service Area", name: "serviceArea", widget: "string" }
           - { label: "Business Hours", name: "businessHours", widget: "string" }
+          - label: "Social Links"
+            name: "socials"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "URL", name: "href", widget: "string" }
       - name: "site_config"
         label: "Site Config"
         file: "src/content/settings/site-config.json"
         fields:
           - { label: "Site Name", name: "name", widget: "string" }
           - { label: "Site URL", name: "url", widget: "string" }
-
