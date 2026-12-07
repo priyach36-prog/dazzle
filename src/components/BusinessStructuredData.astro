@@ -4,27 +4,106 @@ import { businessContact } from '../data/businessContact.js';
 import { siteConfig } from '../data/siteConfig.js';
 import { getUsableSocials, isUsableContactValue } from '../utils/businessContactReadiness.js';
 
+interface Props {
+  includeWebSite?: boolean;
+}
+
+const { includeWebSite = false } = Astro.props;
 const siteUrl = siteConfig.url.replace(/\/$/, '');
+const homeUrl = `${siteUrl}/`;
 const logoUrl = `${siteUrl}/images/logo-diamond.png`;
 
 const socials = getUsableSocials(businessContact.socials)
-  .map((social) => social.href);
+  .map((social) => social.href)
+  .filter((href) => !href.startsWith('https://wa.me/'));
+
+const organizationNode = {
+  '@type': ['JewelryStore', 'Organization'],
+  '@id': `${siteUrl}/#organization`,
+  name: siteConfig.name,
+  alternateName: [
+    'Dazzle India',
+    'Dazzle Laboratory-Grown Diamond Jewellery',
+    'mydazzle.in',
+  ],
+  url: homeUrl,
+  logo: {
+    '@type': 'ImageObject',
+    '@id': `${siteUrl}/#logo`,
+    url: logoUrl,
+    contentUrl: logoUrl,
+    width: 1046,
+    height: 287,
+    caption: 'Dazzle — Certified Laboratory-Grown Diamond Jewellery India',
+  },
+  image: logoUrl,
+  description:
+    'Independent Indian consultation-led house specialising in IGI-certified laboratory-grown diamond rings, pendants, earrings, bracelets, and bespoke fine jewellery crafted in BIS-hallmarked gold and platinum, serving Bhagalpur, Bihar, and pan-India buyers with insured delivery.',
+  priceRange: '₹₹₹',
+  currenciesAccepted: 'INR',
+  paymentAccepted: 'Bank Transfer, UPI, Card',
+  ...(isUsableContactValue(businessContact.displayPhone)
+    ? { telephone: businessContact.displayPhone }
+    : {}),
+  ...(isUsableContactValue(businessContact.email)
+    ? { email: businessContact.email }
+    : {}),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Consultation-first jewellery studio, Bhagalpur',
+    addressLocality: 'Bhagalpur',
+    addressRegion: 'Bihar',
+    addressCountry: 'IN',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Bhagalpur' },
+    { '@type': 'State', name: 'Bihar' },
+    { '@type': 'Country', name: 'India' },
+  ],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: businessContact.displayPhone,
+      email: businessContact.email,
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi'],
+    },
+  ],
+  hasMerchantReturnPolicy: {
+    '@type': 'MerchantReturnPolicy',
+    '@id': `${siteUrl}/#return-policy`,
+    applicableCountry: 'IN',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 7,
+    returnMethod: 'https://schema.org/ReturnByMail',
+    returnFees: 'https://schema.org/FreeReturn',
+    merchantReturnLink: `${siteUrl}/return-exchange-policy/`,
+  },
+  ...(socials.length > 0 ? { sameAs: socials } : {}),
+};
+
+const websiteNode = {
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  url: homeUrl,
+  name: siteConfig.name,
+  alternateName: [
+    'Dazzle India',
+    'Dazzle Laboratory-Grown Diamond Jewellery',
+    'mydazzle.in',
+  ],
+  description:
+    'Certified laboratory-grown diamond jewellery in India — solitaire rings, pendants, earrings, tennis bracelets, and bespoke designs with IGI certification and BIS-hallmarked gold.',
+  inLanguage: 'en-IN',
+  publisher: {
+    '@id': `${siteUrl}/#organization`,
+  },
+};
 
 const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'JewelryStore',
-  '@id': `${siteUrl}/#business`,
-  name: siteConfig.name,
-  url: siteUrl,
-  logo: logoUrl,
-  image: logoUrl,
-  description: 'Consultation-first diamond jewelry guidance for considered purchases.',
-  ...(isUsableContactValue(businessContact.displayPhone) ? { telephone: businessContact.displayPhone } : {}),
-  ...(isUsableContactValue(businessContact.email) ? { email: businessContact.email } : {}),
-  ...(isUsableContactValue(businessContact.address) ? { address: businessContact.address } : {}),
-  ...(isUsableContactValue(businessContact.serviceArea) ? { areaServed: businessContact.serviceArea } : {}),
-  ...(isUsableContactValue(businessContact.businessHours) ? { openingHours: businessContact.businessHours } : {}),
-  ...(socials.length > 0 ? { sameAs: socials } : {}),
+  '@graph': includeWebSite ? [organizationNode, websiteNode] : [organizationNode],
 };
 ---
 

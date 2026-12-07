@@ -6,7 +6,7 @@
   "additionalImages": [
     "/images/products/solitaire-round-2.png"
   ],
-  "description": "A consultation-led huggie laboratory-grown diamond hoop earrings designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+  "description": "Handcrafted in 18K Yellow Gold, the Huggie Laboratory-Grown Diamond Hoop Earrings features 0.60 Carat Total Weight Laboratory-Grown Diamonds set in a close-fitting hinged hoop that clicks shut cleanly and stays comfortable all day. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
   "details": {
     "metal": "18K Yellow Gold",
     "mainStone": "0.60 Carat Total Weight Laboratory-Grown Diamonds",
@@ -14,21 +14,38 @@
     "color": "G-H",
     "clarity": "VS2-SI1",
     "certification": "IGI Certified",
-    "growthMethod": "CVD or HPHT to be confirmed before purchase",
-    "metalHallmark": "BIS hallmarking to be confirmed for gold settings"
+    "growthMethod": "CVD or HPHT (disclosed on grading report prior to billing)",
+    "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)"
   },
-  "price": "\u20b91,05,000",
+  "price": "₹1,05,000",
   "priceValue": 105000,
   "material": "18K Yellow Gold",
   "stoneType": "Laboratory-grown diamond",
   "style": "Hoop",
-  "dimensions": "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-  "careInstructions": "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-  "uniqueFeatures": "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+  "dimensions": "Pair-matched diameter and balanced post geometry calibrated for 0.60 Carat Total Weight Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
+  "careInstructions": "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+  "uniqueFeatures": "Thoughtful hoop design featuring a close-fitting hinged hoop that clicks shut cleanly and stays comfortable all day, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
   "dateAdded": "2026-06-14T12:00:00Z",
   "popularityScore": 7,
   "family": "diamond",
   "subcategory": "earrings",
   "madeToOrder": false,
-  "leadTime": "7-21 days after design and payment confirmation"
+  "leadTime": "7-21 days after design and payment confirmation",
+  "diamondOrigin": "Laboratory-grown diamond",
+  "certificationLab": "IGI Certified",
+  "metalPurity": "18K Yellow Gold",
+  "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)",
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "earrings",
+    "gold",
+    "yellow-gold",
+    "18k-gold",
+    "huggie-hoops",
+    "daily-wear",
+    "gifting",
+    "igi-certified",
+    "bis-hallmarked"
+  ]
 }

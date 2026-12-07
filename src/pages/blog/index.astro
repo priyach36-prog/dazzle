@@ -2,53 +2,90 @@
 // src/pages/blog/index.astro
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TagBrowseBar from '../../components/TagBrowseBar.astro';
 
 const allArticles = await getCollection('articles');
 const sortedArticles = allArticles.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 const featuredArticle = sortedArticles[0];
 const remainingArticles = sortedArticles.slice(1);
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Diamond Journal', path: '/blog/' },
+];
 ---
-<BaseLayout title="Diamond Journal" description="Explore diamond jewelry guidance, grading explainers, lab-grown diamond insights, and boutique buying advice from Dazzle.">
+<BaseLayout
+  title="Dazzle Diamond Journal — Plain-English Diamond Guides & Indian Jewellery Insights"
+  description="Read comprehensive 2,000+ word gemological guides on laboratory-grown diamonds, 4Cs grading, bridal jewellery, mangalsutras, heirlooms, and Indian buying advice from Dazzle (mydazzle.in)."
+  preloadImage={featuredArticle?.data.image}
+>
   <section class="container page-section blog-listing">
+    <Breadcrumbs items={breadcrumbs} />
+
     <div class="blog-hero">
-      <p class="blog-kicker">Dazzle Journal</p>
-      <h1>Diamond insights for considered jewelry decisions</h1>
-      <p>Read practical guidance on certification, design, trends, lab-grown diamonds, heirloom pieces, and buying with confidence.</p>
+      <p class="blog-kicker">Dazzle India · Diamond Journal</p>
+      <h1>Clear, Honest Diamond Guides Written for Real Buyers</h1>
+      <p>
+        Every article in our journal is written in plain, everyday English—giving Indian couples and families practical, in-depth guidance on laboratory-grown diamonds, 4Cs grading, gold purity, bridal traditions, and caring for heirlooms.
+      </p>
     </div>
+
+    <TagBrowseBar
+      title="Jump Straight to Jewellery by Tag"
+      subtitle="Reading up before you shop? Click any tag to see matching diamond rings, gold neckpieces, earrings, or bracelets."
+    />
 
     {featuredArticle && (
       <a href={`/blog/${featuredArticle.slug}/`} class="featured-article-card">
         {featuredArticle.data.image && (
-          <img src={featuredArticle.data.image} alt={featuredArticle.data.title} loading="eager" />
+          <img
+            src={featuredArticle.data.image}
+            alt={featuredArticle.data.title}
+            width="640"
+            height="420"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
         )}
         <div class="featured-copy">
-          <p class="blog-kicker">Featured guide</p>
+          <p class="blog-kicker">Featured Reference</p>
           <h2>{featuredArticle.data.title}</h2>
           <p>{featuredArticle.data.description}</p>
           <span class="article-meta">
-            {featuredArticle.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+            {featuredArticle.data.pubDate.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}
           </span>
-          <span class="read-more">Read the guide →</span>
+          <span class="read-more">Read the full guide →</span>
         </div>
       </a>
     )}
 
     <div class="article-section-heading">
-      <p class="blog-kicker">More from the journal</p>
-      <h2>Education, trends, and buying notes</h2>
+      <p class="blog-kicker">Editorial Archive</p>
+      <h2>Education, Grading &amp; Indian Fine-Jewellery Perspectives</h2>
     </div>
 
     <div class="articles-grid">
-      {remainingArticles.map(article => (
+      {remainingArticles.map((article) => (
         <a href={`/blog/${article.slug}/`} class="article-card">
           {article.data.image && (
-            <img src={article.data.image} alt={article.data.title} loading="lazy" />
+            <img
+              src={article.data.image}
+              alt={article.data.title}
+              width="380"
+              height="210"
+              loading="lazy"
+              decoding="async"
+            />
           )}
           <div class="card-content">
-            <p class="article-date">{article.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</p>
+            <p class="article-date">
+              {article.data.pubDate.toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })}
+            </p>
             <h3>{article.data.title}</h3>
             <p class="description">{article.data.description}</p>
-            <span class="read-more">Read More →</span>
+            <span class="read-more">Read Article →</span>
           </div>
         </a>
       ))}
@@ -57,9 +94,10 @@ const remainingArticles = sortedArticles.slice(1);
 </BaseLayout>
 
 <style>
-  .blog-listing {
-    padding: 3rem 1rem;
-  }
+  .blog-listing { padding: 2rem clamp(1rem, 3vw, 2rem) 3rem; }
+  .breadcrumbs { margin: 0 0 1.25rem; color: #7b7169; font-size: 0.9rem; }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .separator { color: #b7aaa0; margin-left: 0.35rem; }
 
   .blog-hero,
   .article-section-heading {
@@ -70,25 +108,25 @@ const remainingArticles = sortedArticles.slice(1);
 
   .blog-kicker {
     margin: 0 0 0.35rem;
-    color: #A0907C;
+    color: #8c7356;
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
   .blog-hero h1 {
     margin: 0 auto 0.85rem;
-    max-width: 760px;
-    color: #555;
-    font-size: clamp(2.3rem, 5vw, 3.6rem);
+    max-width: 780px;
+    color: #3b332e;
+    font-size: clamp(2.1rem, 4.8vw, 3.4rem);
     line-height: 1.08;
   }
 
   .blog-hero p:last-child {
     margin: 0 auto;
-    max-width: 720px;
-    color: #666;
+    max-width: 740px;
+    color: #554c45;
     font-size: 1.05rem;
     line-height: 1.75;
   }
@@ -106,61 +144,29 @@ const remainingArticles = sortedArticles.slice(1);
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
   }
 
-  .featured-article-card img {
-    width: 100%;
-    height: 320px;
-    object-fit: cover;
-  }
-
-  .featured-copy {
-    padding: 2rem;
-  }
-
-  .featured-copy h2 {
-    margin: 0 0 0.9rem;
-    color: #fffaf4;
-    font-size: clamp(1.9rem, 4vw, 3rem);
-    line-height: 1.12;
-  }
-
-  .featured-copy p:not(.blog-kicker) {
-    margin: 0 0 1rem;
-    color: rgba(255, 250, 244, 0.84);
-    line-height: 1.7;
-  }
+  .featured-article-card img { width: 100%; height: 320px; object-fit: cover; }
+  .featured-copy { padding: 2rem; }
+  .featured-copy .blog-kicker { color: #f4dfbd; }
+  .featured-copy h2 { margin: 0 0 0.9rem; color: #fffaf4; font-size: clamp(1.8rem, 3.8vw, 2.7rem); line-height: 1.14; }
+  .featured-copy p:not(.blog-kicker) { margin: 0 0 1rem; color: rgba(255, 250, 244, 0.88); line-height: 1.72; }
 
   .article-meta,
   .article-date {
     display: block;
     margin-bottom: 0.8rem;
     color: #8a7663;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  .featured-copy .article-meta {
-    color: #f4dfbd;
-  }
+  .featured-copy .article-meta { color: #f4dfbd; }
+  .read-more { color: #7c664c; font-weight: 700; }
+  .featured-copy .read-more { color: #f4dfbd; }
 
-  .read-more {
-    color: #B0A08C;
-    font-weight: 700;
-  }
-
-  .featured-copy .read-more {
-    color: #f4dfbd;
-  }
-
-  .article-section-heading {
-    margin-bottom: 1.5rem;
-  }
-
-  .article-section-heading h2 {
-    margin: 0;
-    color: #555;
-  }
+  .article-section-heading { margin-bottom: 1.5rem; }
+  .article-section-heading h2 { margin: 0; color: #3b332e; }
 
   .articles-grid {
     display: grid;
@@ -175,63 +181,23 @@ const remainingArticles = sortedArticles.slice(1);
     overflow: hidden;
     border: 1px solid rgba(176, 160, 140, 0.2);
     border-radius: 14px;
-    background-color: white;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    background-color: #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
     color: #333;
     text-decoration: none;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
   .article-card:hover,
-  .article-card:focus-visible {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
-  }
-
-  .article-card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-  }
-
-  .article-card .card-content {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    padding: 1.25rem;
-  }
-
-  .article-card h3 {
-    margin: 0 0 0.75rem;
-    color: #555;
-    font-size: 1.35rem;
-    line-height: 1.25;
-  }
-
-  .article-card .description {
-    flex-grow: 1;
-    margin: 0 0 1rem;
-    color: #555;
-    font-size: 0.96rem;
-    line-height: 1.65;
-  }
+  .article-card:focus-visible { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+  .article-card img { width: 100%; height: 210px; object-fit: cover; }
+  .article-card .card-content { display: flex; flex: 1; flex-direction: column; padding: 1.25rem; }
+  .article-card h3 { margin: 0 0 0.75rem; color: #3b332e; font-size: 1.28rem; line-height: 1.28; }
+  .article-card .description { flex-grow: 1; margin: 0 0 1rem; color: #554c45; font-size: 0.96rem; line-height: 1.65; }
 
   @media (min-width: 820px) {
-    .featured-article-card {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      align-items: stretch;
-    }
-
-    .featured-article-card img {
-      height: 100%;
-      min-height: 420px;
-    }
-
-    .featured-copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 3rem;
-    }
+    .featured-article-card { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: stretch; }
+    .featured-article-card img { height: 100%; min-height: 400px; }
+    .featured-copy { display: flex; flex-direction: column; justify-content: center; padding: 2.75rem; }
   }
 </style>

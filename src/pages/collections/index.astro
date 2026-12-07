@@ -2,53 +2,103 @@
 // src/pages/collections/index.astro
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CollectionStructuredData from '../../components/CollectionStructuredData.astro';
 import CollectionGrid from '../../components/CollectionGrid.astro';
 import FilterSidebar from '../../components/FilterSidebar.astro';
 import { jewelryItems } from '../../data/jewelry.js';
+import { tagGroups, getProductsByTag } from '../../data/tagTaxonomy.js';
 
 const collections = [
   { name: 'Rings', image: '/images/collection-rings.png', link: '/collections/rings/' },
-  { name: 'Necklaces', image: '/images/collection-necklaces.png', link: '/collections/necklaces/' },
+  { name: 'Neckpieces & Pendants', image: '/images/collection-necklaces.png', link: '/collections/necklaces/' },
   { name: 'Earrings', image: '/images/collection-earrings.png', link: '/collections/earrings/' },
   { name: 'Bracelets', image: '/images/collection-bracelets.png', link: '/collections/bracelets/' },
   { name: 'Custom Designs', image: '/images/collection-custom.webp', link: '/collections/custom/' },
 ];
 
 const formatLabel = (value) => value.replace(/-/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
-const buildOptions = (key, formatter = formatLabel) => Object.entries(
-  jewelryItems.reduce((counts, item) => {
-    const value = item[key];
-    if (!value) return counts;
-    counts[value] = (counts[value] || 0) + 1;
-    return counts;
-  }, {})
-)
-  .sort(([a], [b]) => formatter(a).localeCompare(formatter(b)))
-  .map(([value, count]) => ({ value, label: formatter(value), count }));
+const buildOptions = (key, formatter = formatLabel) =>
+  Object.entries(
+    jewelryItems.reduce((counts, item) => {
+      const value = item[key];
+      if (!value) return counts;
+      counts[value] = (counts[value] || 0) + 1;
+      return counts;
+    }, {})
+  )
+    .sort(([a], [b]) => formatter(a).localeCompare(formatter(b)))
+    .map(([value, count]) => ({ value, label: formatter(value), count }));
 
 const categories = buildOptions('category');
 const materials = buildOptions('material', (value) => value);
 const styles = buildOptions('style', (value) => value);
+
+const interactiveTagPills = tagGroups
+  .flatMap((g) => g.tags)
+  .map((t) => ({ ...t, count: getProductsByTag(jewelryItems, t.slug).length }))
+  .filter((t) => t.count > 0);
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Collections', path: '/collections/' },
+];
+
+const pageDescription = `Explore ${jewelryItems.length} IGI-certified laboratory-grown diamond rings, neckpieces, earrings, bracelets, and custom designs. Filter easily by gold, platinum, diamond shape, style, and occasion.`;
 ---
-<BaseLayout title="Collections" description="Browse our exquisite diamond jewelry collections by type, material, and design style.">
-  <section class="container mt-4 mb-4 collections-page">
+<BaseLayout title="Laboratory-Grown Diamond Jewellery Collections" description={pageDescription}>
+  <CollectionStructuredData
+    name="Dazzle Laboratory-Grown Diamond Jewellery Collections"
+    description={pageDescription}
+    products={jewelryItems}
+  />
+
+  <section class="container mt-2 mb-4 collections-page">
+    <Breadcrumbs items={breadcrumbs} />
+
     <div class="collections-heading">
-      <p class="collections-kicker">Boutique catalogue</p>
-      <h1>Our Jewelry Collections</h1>
-      <p>Browse by collection, or refine the full catalogue by category, material, and design style.</p>
+      <p class="collections-kicker">Dazzle India · Complete Catalogue</p>
+      <h1>Certified Laboratory-Grown Diamond Jewellery</h1>
+      <p>
+        Browse all {jewelryItems.length} designs in Indian Rupees (INR). Pick any combination of tags below—such as <strong>Gold + Bracelets</strong>, <strong>Yellow Gold + Neckpieces</strong>, or <strong>Platinum + Solitaire</strong>—to narrow down your favourites in seconds.
+      </p>
     </div>
 
     <CollectionGrid collections={collections} />
 
+    <div class="tag-selector-panel" aria-labelledby="tag-selector-title">
+      <div class="tag-selector-top">
+        <div>
+          <p class="collections-kicker">Instant Multi-Tag Selector</p>
+          <h2 id="tag-selector-title">Select by Diamonds, Jewellery, Gold, Bracelet, Neckpiece &amp; More</h2>
+        </div>
+        <a href="/tags/" class="all-tags-link">Open Full Tag Directory →</a>
+      </div>
+      <div class="tag-toggle-grid" role="group" aria-label="Filter catalogue by tags">
+        {interactiveTagPills.map((tag) => (
+          <button
+            type="button"
+            class="tag-toggle-btn"
+            data-tag-toggle={tag.slug}
+            data-tag-label={tag.label}
+            aria-pressed="false"
+          >
+            <span>{tag.label}</span>
+            <small>{tag.count}</small>
+          </button>
+        ))}
+      </div>
+    </div>
+
     <div class="browse-section" id="browse-all-pieces">
       <div class="browse-heading">
-        <p class="collections-kicker">All pieces</p>
-        <h2>Browse every design</h2>
+        <p class="collections-kicker">All Designs</p>
+        <h2>Refine by Category, Metal, Style &amp; Tags</h2>
         <p id="collectionResultCount">Showing {jewelryItems.length} pieces</p>
       </div>
 
       <div class="active-filter-row" id="activeFilterRow" hidden>
-        <span>Active filters</span>
+        <span>Active selections:</span>
         <div id="activeFilterChips" class="active-filter-chips"></div>
       </div>
 
@@ -66,6 +116,7 @@ const styles = buildOptions('style', (value) => value);
               data-material-label={item.material}
               data-style={item.style}
               data-style-label={item.style}
+              data-tags={(item.tags || []).join(',')}
             >
               <a href={`/collections/${item.category}/${item.id}/`}>
                 <Image
@@ -91,11 +142,11 @@ const styles = buildOptions('style', (value) => value);
 
       <div id="emptyCollectionState" class="empty-state" hidden>
         <p class="empty-kicker">No exact match</p>
-        <h3>No pieces match the selected filters</h3>
-        <p>Clear the filters to return to the full catalogue, or contact us for a custom recommendation based on your preference.</p>
+        <h3>No ready pieces match that exact combination</h3>
+        <p>Clear your filters to see all designs again, or tell us what you are imagining—we make custom gold and platinum pieces to order.</p>
         <div class="empty-actions">
-          <button type="button" id="clearEmptyStateFilters" class="btn">Clear filters</button>
-          <a href="/contact/" class="empty-link">Request guidance</a>
+          <button type="button" id="clearEmptyStateFilters" class="btn">Clear All Filters</button>
+          <a href="/contact/" class="empty-link">Request a Custom Design →</a>
         </div>
       </div>
     </div>
@@ -105,6 +156,7 @@ const styles = buildOptions('style', (value) => value);
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
     const filterInputs = Array.from(document.querySelectorAll('[data-collection-filter]'));
+    const tagButtons = Array.from(document.querySelectorAll('[data-tag-toggle]'));
     const cards = Array.from(document.querySelectorAll('[data-product-card]'));
     const clearButton = document.getElementById('clearCollectionFilters');
     const emptyClearButton = document.getElementById('clearEmptyStateFilters');
@@ -114,24 +166,47 @@ const styles = buildOptions('style', (value) => value);
     const activeFilterChips = document.getElementById('activeFilterChips');
 
     const filterTypes = ['category', 'material', 'style'];
+    const selectedTags = new Set();
 
-    const getCheckedValues = (type) => new Set(
-      filterInputs
-        .filter((input) => input.dataset.collectionFilter === type && input.checked)
-        .map((input) => input.value)
-    );
+    const getCheckedValues = (type) =>
+      new Set(
+        filterInputs
+          .filter((input) => input.dataset.collectionFilter === type && input.checked)
+          .map((input) => input.value)
+      );
 
-    const getActiveFilters = () => filterInputs
-      .filter((input) => input.checked)
-      .map((input) => ({
-        type: input.dataset.collectionFilter,
-        value: input.value,
-        label: input.nextElementSibling?.textContent || input.value,
-      }));
+    const getActiveFilters = () => {
+      const sidebar = filterInputs
+        .filter((input) => input.checked)
+        .map((input) => ({
+          kind: 'sidebar',
+          type: input.dataset.collectionFilter,
+          value: input.value,
+          label: input.nextElementSibling?.textContent || input.value,
+        }));
+
+      const tags = Array.from(selectedTags).map((slug) => {
+        const btn = tagButtons.find((b) => b.dataset.tagToggle === slug);
+        return {
+          kind: 'tag',
+          value: slug,
+          label: btn?.dataset.tagLabel || slug,
+        };
+      });
+
+      return [...tags, ...sidebar];
+    };
+
+    const syncTagButtonStates = () => {
+      tagButtons.forEach((btn) => {
+        const isActive = selectedTags.has(btn.dataset.tagToggle);
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+    };
 
     const updateActiveChips = () => {
       const activeFilters = getActiveFilters();
-
       if (!activeFilterRow || !activeFilterChips) return;
 
       activeFilterRow.hidden = activeFilters.length === 0;
@@ -143,10 +218,16 @@ const styles = buildOptions('style', (value) => value);
         chip.className = 'active-filter-chip';
         chip.textContent = `${filter.label} ×`;
         chip.addEventListener('click', () => {
-          const input = filterInputs.find((candidate) => (
-            candidate.dataset.collectionFilter === filter.type && candidate.value === filter.value
-          ));
-          if (input) input.checked = false;
+          if (filter.kind === 'tag') {
+            selectedTags.delete(filter.value);
+            syncTagButtonStates();
+          } else {
+            const input = filterInputs.find(
+              (candidate) =>
+                candidate.dataset.collectionFilter === filter.type && candidate.value === filter.value
+            );
+            if (input) input.checked = false;
+          }
           applyFilters();
         });
         activeFilterChips.appendChild(chip);
@@ -160,10 +241,14 @@ const styles = buildOptions('style', (value) => value);
       let visibleCount = 0;
 
       cards.forEach((card) => {
-        const isVisible = filterTypes.every((type) => (
-          selectedValues[type].size === 0 || selectedValues[type].has(card.dataset[type])
-        ));
+        const sidebarMatch = filterTypes.every(
+          (type) => selectedValues[type].size === 0 || selectedValues[type].has(card.dataset[type])
+        );
+        const cardTags = new Set((card.dataset.tags || '').split(',').filter(Boolean));
+        const tagMatch =
+          selectedTags.size === 0 || Array.from(selectedTags).every((slug) => cardTags.has(slug));
 
+        const isVisible = sidebarMatch && tagMatch;
         card.hidden = !isVisible;
         if (isVisible) visibleCount += 1;
       });
@@ -171,11 +256,9 @@ const styles = buildOptions('style', (value) => value);
       if (resultCount) {
         resultCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'piece' : 'pieces'}`;
       }
-
       if (emptyState) {
         emptyState.hidden = visibleCount > 0;
       }
-
       updateActiveChips();
     };
 
@@ -183,8 +266,20 @@ const styles = buildOptions('style', (value) => value);
       filterInputs.forEach((input) => {
         input.checked = false;
       });
+      selectedTags.clear();
+      syncTagButtonStates();
       applyFilters();
     };
+
+    tagButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.tagToggle;
+        if (selectedTags.has(slug)) selectedTags.delete(slug);
+        else selectedTags.add(slug);
+        syncTagButtonStates();
+        applyFilters();
+      });
+    });
 
     filterInputs.forEach((input) => input.addEventListener('change', applyFilters));
     clearButton?.addEventListener('click', clearFilters);
@@ -195,202 +290,91 @@ const styles = buildOptions('style', (value) => value);
 </script>
 
 <style>
-  .collections-page {
-    padding-bottom: 3rem;
-  }
+  .collections-page { padding-bottom: 3rem; }
+  .collections-heading, .browse-heading { max-width: 780px; margin: 0 auto 2rem; text-align: center; }
+  .collections-heading h1, .browse-heading h2 { margin: 0 0 0.75rem; color: #3b332e; }
+  .collections-heading p:last-child, .browse-heading p:last-child { margin: 0; color: #5e534a; line-height: 1.72; }
+  .collections-kicker { margin: 0 0 0.35rem; color: #8c7356; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
 
-  .collections-heading,
-  .browse-heading {
-    max-width: 760px;
-    margin: 0 auto 2rem;
-    text-align: center;
-  }
-
-  .collections-heading h1,
-  .browse-heading h2 {
-    margin: 0 0 0.75rem;
-    color: #555;
-  }
-
-  .collections-heading p:last-child,
-  .browse-heading p:last-child {
-    margin: 0;
-    color: #666;
-    line-height: 1.65;
-  }
-
-  .collections-kicker {
-    margin: 0 0 0.35rem;
-    color: #A0907C;
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .browse-section {
-    margin-top: 4rem;
-  }
-
-  .active-filter-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    align-items: center;
-    justify-content: center;
-    margin: -0.75rem auto 1.5rem;
-    color: #666;
-    font-size: 0.92rem;
-    font-weight: 700;
-  }
-
-  .active-filter-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    justify-content: center;
-  }
-
-  .active-filter-chip {
-    border: 1px solid rgba(176, 160, 140, 0.4);
-    border-radius: 999px;
-    background: #fffaf4;
-    color: #7d6d5b;
-    cursor: pointer;
-    font: inherit;
-    font-size: 0.85rem;
-    font-weight: 700;
-    padding: 0.35rem 0.75rem;
-  }
-
-  .active-filter-chip:hover,
-  .active-filter-chip:focus-visible {
-    background: #B0A08C;
-    color: #fff;
-  }
-
-  .browse-layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    align-items: start;
-  }
-
-  .product-results {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 1.4rem;
-  }
-
-  .collection-product-card {
-    overflow: hidden;
-    border-radius: 12px;
+  .tag-selector-panel {
+    margin: 2.5rem 0 1rem;
+    padding: clamp(1.25rem, 3vw, 1.85rem);
+    border-radius: 20px;
     background: #fff;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border: 1px solid rgba(176, 160, 140, 0.28);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
   }
-
-  .collection-product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
-  }
-
-  .collection-product-card a {
-    display: flex;
-    min-height: 100%;
-    flex-direction: column;
-    color: #333;
-    text-decoration: none;
-  }
-
-  .collection-product-image {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-  }
-
-  .collection-product-copy {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    padding: 1rem;
-  }
-
-  .collection-product-meta {
-    margin: 0 0 0.4rem;
-    color: #A0907C;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .collection-product-copy h3 {
-    margin: 0 0 0.75rem;
-    color: #555;
-    font-size: 1.1rem;
-    line-height: 1.35;
-  }
-
-  .collection-product-price {
-    margin: auto 0 0;
-    color: #B0A08C;
-    font-weight: 700;
-  }
-
-  .empty-state {
-    margin: 2rem auto 0;
-    max-width: 720px;
-    padding: 2rem;
-    border: 1px solid rgba(176, 160, 140, 0.4);
-    border-radius: 16px;
-    color: #666;
-    text-align: center;
-    background: #fffaf4;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-  }
-
-  .empty-kicker {
-    margin: 0 0 0.35rem;
-    color: #A0907C;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .empty-state h3 {
-    margin: 0 0 0.6rem;
-    color: #555;
-  }
-
-  .empty-state p:not(.empty-kicker) {
-    max-width: 560px;
-    margin: 0 auto 1.25rem;
-    line-height: 1.65;
-  }
-
-  .empty-actions {
+  .tag-selector-top {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.85rem;
+    margin-bottom: 1.15rem;
+  }
+  .tag-selector-top h2 { margin: 0; color: #3b332e; font-size: clamp(1.25rem, 2.5vw, 1.6rem); }
+  .all-tags-link { color: #7c664c; font-weight: 700; font-size: 0.92rem; }
+  .tag-toggle-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag-toggle-btn {
+    display: inline-flex;
     align-items: center;
-  }
-
-  .empty-actions .btn {
-    border: 0;
-    cursor: pointer;
-  }
-
-  .empty-link {
-    color: #A0907C;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(140, 115, 86, 0.35);
+    background: #fffaf4;
+    color: #3b332e;
+    font: inherit;
+    font-size: 0.86rem;
     font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
+  .tag-toggle-btn small {
+    background: rgba(140, 115, 86, 0.14);
+    color: #6b5b49;
+    padding: 0.05rem 0.42rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+  }
+  .tag-toggle-btn:hover,
+  .tag-toggle-btn.is-active {
+    background: #2b2624;
+    border-color: #2b2624;
+    color: #f4dfbd;
+  }
+  .tag-toggle-btn:hover small,
+  .tag-toggle-btn.is-active small {
+    background: rgba(244, 223, 189, 0.22);
+    color: #f4dfbd;
+  }
+
+  .browse-section { margin-top: 2.5rem; }
+  .active-filter-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: center; margin: -0.75rem auto 1.5rem; color: #5e534a; font-size: 0.92rem; font-weight: 700; }
+  .active-filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+  .active-filter-chip { border: 1px solid rgba(176, 160, 140, 0.4); border-radius: 999px; background: #fffaf4; color: #7d6d5b; cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: 700; padding: 0.35rem 0.75rem; }
+  .active-filter-chip:hover { background: #8c7356; color: #fff; }
+
+  .browse-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: start; }
+  .product-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.4rem; }
+  .collection-product-card { overflow: hidden; border-radius: 14px; background: #fff; border: 1px solid rgba(176, 160, 140, 0.18); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .collection-product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1); }
+  .collection-product-card a { display: flex; min-height: 100%; flex-direction: column; color: #333; text-decoration: none; }
+  .collection-product-image { width: 100%; height: 230px; object-fit: cover; }
+  .collection-product-copy { display: flex; flex: 1; flex-direction: column; padding: 1rem; }
+  .collection-product-meta { margin: 0 0 0.4rem; color: #8c7356; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .collection-product-copy h3 { margin: 0 0 0.75rem; color: #3b332e; font-size: 1.08rem; line-height: 1.35; }
+  .collection-product-price { margin: auto 0 0; color: #7c664c; font-weight: 800; }
+
+  .empty-state { margin: 2rem auto 0; max-width: 720px; padding: 2rem; border: 1px solid rgba(176, 160, 140, 0.4); border-radius: 16px; color: #5e534a; text-align: center; background: #fffaf4; }
+  .empty-kicker { margin: 0 0 0.35rem; color: #8c7356; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .empty-state h3 { margin: 0 0 0.6rem; color: #3b332e; }
+  .empty-state p:not(.empty-kicker) { max-width: 560px; margin: 0 auto 1.25rem; line-height: 1.65; }
+  .empty-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center; }
+  .empty-actions .btn { border: 0; cursor: pointer; }
+  .empty-link { color: #7c664c; font-weight: 700; }
 
   @media (min-width: 900px) {
-    .browse-layout {
-      grid-template-columns: minmax(220px, 270px) 1fr;
-    }
+    .browse-layout { grid-template-columns: minmax(220px, 270px) 1fr; }
   }
 </style>

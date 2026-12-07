@@ -21,3 +21,11 @@
 
 /collections/custom/engagement-ring/ /collections/custom/custom-engagement-ring/ 301
 /collections/custom/custom-ring/ /collections/custom/custom-engagement-ring/ 301
+
+# Canonical consolidation redirects (eliminate duplicate indexing)
+/privacy/ /privacy-policy/ 301
+/what-are-lab-grown-diamonds/ /blog/what-are-lab-grown-diamonds/ 301
+/diamond-grading/ /blog/diamond-grading/ 301
+/diamond-buyer-guide/ /blog/diamond-buyer-guide/ 301
+/diamond-rarity/ /blog/are-diamond-rare/ 301
+/diamond-prices-fall/ /blog/diamond-prices-fall/ 301

@@ -1,15 +1,28 @@
 ---
 import { siteConfig } from '../data/siteConfig.js';
+
 const { name, description, urlPath = Astro.url.pathname, products = [] } = Astro.props;
 const baseUrl = siteConfig.url.replace(/\/$/, '');
+const normalizedPath = urlPath.endsWith('/') ? urlPath : `${urlPath}/`;
+const pageUrl = `${baseUrl}${normalizedPath}`;
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
+  '@id': `${pageUrl}#collection`,
   name,
   description,
-  url: `${baseUrl}${urlPath}`,
+  url: pageUrl,
+  inLanguage: 'en-IN',
+  isPartOf: {
+    '@id': `${baseUrl}/#website`,
+  },
+  publisher: {
+    '@id': `${baseUrl}/#organization`,
+  },
   mainEntity: {
     '@type': 'ItemList',
+    numberOfItems: products.length,
     itemListElement: products.slice(0, 24).map((product, index) => ({
       '@type': 'ListItem',
       position: index + 1,

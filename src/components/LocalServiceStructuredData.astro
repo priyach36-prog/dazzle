@@ -1,18 +1,46 @@
 ---
 import { siteConfig } from '../data/siteConfig.js';
 import { businessContact } from '../data/businessContact.js';
-const { name = "Dazzle laboratory-grown diamond consultation", areaServed = businessContact.serviceArea || "India", pagePath = Astro.url.pathname } = Astro.props;
+
+const {
+  name = 'Dazzle Laboratory-Grown Diamond Jewellery Consultation',
+  description = 'Private gemological consultation for IGI-certified laboratory-grown diamond rings, pendants, earrings, bracelets, and bespoke commissions in Bhagalpur, Bihar, and across India.',
+  areaServed = businessContact.serviceArea || 'Bhagalpur, Bihar, and pan-India insured delivery',
+  pagePath = Astro.url.pathname,
+} = Astro.props;
+
 const baseUrl = siteConfig.url.replace(/\/$/, '');
+const pageUrl = `${baseUrl}${pagePath.endsWith('/') ? pagePath : `${pagePath}/`}`;
+
 const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'JewelryStore',
-  name: siteConfig.name,
-  url: `${baseUrl}${pagePath}`,
-  telephone: businessContact.telHref,
-  email: businessContact.email || undefined,
-  address: businessContact.address || undefined,
-  areaServed,
-  makesOffer: { '@type': 'Offer', itemOffered: { '@type': 'Service', name, serviceType: "Laboratory-grown diamond jewellery consultation" } },
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name,
+  serviceType: 'Laboratory-grown diamond jewellery consultation',
+  description,
+  url: pageUrl,
+  provider: {
+    '@id': `${baseUrl}/#organization`,
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Bhagalpur' },
+    { '@type': 'State', name: 'Bihar' },
+    { '@type': 'Country', name: 'India' },
+  ],
+  availableChannel: {
+    '@type': 'ServiceChannel',
+    servicePhone: {
+      '@type': 'ContactPoint',
+      telephone: businessContact.displayPhone,
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi'],
+    },
+    serviceUrl: `${baseUrl}/contact/`,
+  },
+  termsOfService: `${baseUrl}/terms/`,
+  ...(areaServed ? { audience: { '@type': 'Audience', geographicArea: areaServed } } : {}),
 };
 ---
 <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

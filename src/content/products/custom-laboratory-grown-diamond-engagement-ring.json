@@ -6,7 +6,7 @@
   "additionalImages": [
     "/images/products/solitaire-round-2.png"
   ],
-  "description": "A consultation-led custom laboratory-grown diamond engagement ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+  "description": "Design your own Custom Laboratory-Grown Diamond Engagement Ring with Dazzle India. Set with Client-selected Laboratory-Grown Diamond in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
   "details": {
     "metal": "Customizable: Platinum or 18K Gold",
     "mainStone": "Client-selected Laboratory-Grown Diamond",
@@ -14,21 +14,38 @@
     "color": "Client Choice",
     "clarity": "Client Choice",
     "certification": "IGI Certified where applicable",
-    "growthMethod": "CVD or HPHT to be confirmed before purchase",
-    "metalHallmark": "BIS hallmarking to be confirmed for gold settings"
+    "growthMethod": "CVD or HPHT (disclosed on grading report prior to billing)",
+    "metalHallmark": "Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum"
   },
   "price": "Price Upon Request",
   "priceValue": 0,
   "material": "Customizable: Platinum or 18K Gold",
   "stoneType": "Laboratory-grown diamond",
   "style": "Custom Ring",
-  "dimensions": "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-  "careInstructions": "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-  "uniqueFeatures": "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+  "dimensions": "Bespoke proportions—carat dimensions, band profile, chain length, or wrist fit—are engineered to your brief and verified via 3D CAD drawings prior to casting.",
+  "careInstructions": "Clean with lukewarm water and mild soap; schedule annual prong inspection at our studio.",
+  "uniqueFeatures": "One-on-one help choosing your certified stone, a 3D design preview to approve before casting, Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum, and insured delivery anywhere in India.",
   "dateAdded": "2026-06-14T12:00:00Z",
   "popularityScore": 10,
   "family": "diamond",
   "subcategory": "custom",
   "madeToOrder": true,
-  "leadTime": "7-21 days after design and payment confirmation"
+  "leadTime": "7-21 days after design and payment confirmation",
+  "diamondOrigin": "Laboratory-grown diamond",
+  "certificationLab": "IGI Certified where applicable",
+  "metalPurity": "Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum",
+  "metalHallmark": "Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum",
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "custom-jewellery",
+    "rings",
+    "gold",
+    "18k-gold",
+    "platinum",
+    "engagement",
+    "bridal",
+    "igi-certified",
+    "bis-hallmarked"
+  ]
 }

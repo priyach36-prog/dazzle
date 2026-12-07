@@ -2,21 +2,21 @@
 const { product } = Astro.props;
 
 const trustRows = [
-  ['Stone origin', product.diamondOrigin || product.stoneType || 'Laboratory-grown diamond origin confirmed during consultation'],
-  ['Certificate path', product.certificationLab || product.details?.certification || 'Certificate details shared before order confirmation'],
-  ['Growth method', product.details?.growthMethod || 'CVD or HPHT confirmed when the selected stone is reserved'],
-  ['Main stone', product.details?.mainStone],
+  ['Stone origin', product.diamondOrigin || product.stoneType || 'Laboratory-grown diamond (explicitly disclosed)'],
+  ['Grading report', product.certificationLab || product.details?.certification || 'Independent IGI grading report verified prior to confirmation'],
+  ['Growth method', product.details?.growthMethod || 'CVD or HPHT documented on the grading certificate'],
+  ['Centre stone', product.details?.mainStone],
   ['Metal purity', product.metalPurity || product.details?.metal || product.material],
-  ['Hallmarking', product.metalHallmark || 'BIS hallmarking guidance for eligible gold jewellery'],
-  ['Lead time', product.leadTime || 'Confirmed during consultation'],
-  ['Order type', product.madeToOrder ? 'Made-to-order / availability-confirmed' : 'Availability confirmed before payment'],
+  ['Hallmarking', product.metalHallmark || 'BIS HUID hallmarking on eligible 14K/18K gold mountings; Pt 950 for platinum'],
+  ['Crafting timeline', product.leadTime || '7–21 days from written specification approval'],
+  ['Fulfilment', product.madeToOrder ? 'Crafted to order with insured pan-India delivery' : 'Availability confirmed in writing with insured pan-India delivery'],
 ].filter(([, value]) => Boolean(value));
 ---
 
 <section class="product-trust-panel" aria-labelledby="product-trust-title">
   <div class="trust-panel-heading">
-    <p>Verification before payment</p>
-    <h2 id="product-trust-title">Trust and specification check</h2>
+    <p>Documented Verification Standard</p>
+    <h2 id="product-trust-title">Gemological &amp; Hallmarking Assurance</h2>
   </div>
 
   <dl class="trust-panel-grid">
@@ -28,22 +28,22 @@ const trustRows = [
     ))}
   </dl>
 
-  <div class="trust-policy-links" aria-label="Policy links">
-    <a href="/certification-policy/">Certification policy</a>
-    <a href="/custom-order-policy/">Custom order policy</a>
-    <a href="/return-exchange-policy/">Return and exchange policy</a>
-    <a href="/shipping-policy/">Shipping policy</a>
+  <div class="trust-policy-links" aria-label="Buyer protection policies">
+    <a href="/certification-policy/">Certification &amp; Hallmarking</a>
+    <a href="/custom-order-policy/">Bespoke Orders</a>
+    <a href="/return-exchange-policy/">Returns, Exchange &amp; Resizing</a>
+    <a href="/shipping-policy/">Insured Pan-India Shipping</a>
   </div>
 
   <p class="trust-panel-note">
-    Dazzle should confirm certificate details, final stone specification, metal purity, final price, and timeline in writing before advance payment.
+    Prior to advance payment, Dazzle issues a written specification sheet confirming the IGI report number, growth method, BIS HUID hallmarking or platinum purity, final INR quotation, and insured delivery schedule.
   </p>
 </section>
 
 <style>
   .product-trust-panel {
     margin: 1.5rem 0;
-    padding: 1.25rem;
+    padding: 1.35rem;
     border: 1px solid rgba(176, 160, 140, 0.28);
     border-radius: 18px;
     background: #fffaf4;
@@ -51,7 +51,7 @@ const trustRows = [
 
   .trust-panel-heading p {
     margin: 0 0 0.35rem;
-    color: #a0907c;
+    color: #8c7356;
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -73,7 +73,7 @@ const trustRows = [
   .trust-panel-grid div {
     display: grid;
     gap: 0.15rem;
-    padding: 0.75rem;
+    padding: 0.8rem;
     border: 1px solid rgba(176, 160, 140, 0.18);
     border-radius: 14px;
     background: #fff;
@@ -90,7 +90,7 @@ const trustRows = [
   .trust-panel-grid dd {
     margin: 0;
     color: #3f3832;
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   .trust-policy-links {
@@ -104,18 +104,18 @@ const trustRows = [
     display: inline-flex;
     border: 1px solid rgba(176, 160, 140, 0.35);
     border-radius: 999px;
-    padding: 0.38rem 0.7rem;
+    padding: 0.4rem 0.78rem;
     background: #fff;
-    color: #7d6d5b;
+    color: #6b5b49;
     font-size: 0.82rem;
     font-weight: 800;
   }
 
   .trust-panel-note {
     margin: 1rem 0 0;
-    color: #665b52;
+    color: #5e534a;
     font-size: 0.92rem;
-    line-height: 1.6;
+    line-height: 1.65;
   }
 
   @media (min-width: 760px) {

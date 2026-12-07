@@ -11,31 +11,46 @@ export const jewelryItems = [
       "/images/products/cocktail-ring-2.png",
       "/images/products/cocktail-ring-3.png"
     ],
-    description: "A Dazzle floral laboratory-grown diamond cocktail ring with clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity discussion before purchase.",
+    description: "Handcrafted in 18K Rose Gold, the Floral Laboratory-Grown Diamond Cocktail Ring features 2.00 Carat Total Weight Laboratory-Grown Diamonds set in a sculpted floral statement layout made to shine at weddings, receptions, and evening celebrations. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified where applicable guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Rose Gold",
       mainStone: "2.00 Carat Total Weight Laboratory-Grown Diamonds",
-      cut: "Very Good to Excellent, confirm before purchase",
-      color: "Confirm from certificate before purchase",
-      clarity: "Confirm from certificate before purchase",
+      cut: "Very Good to Excellent (verified on IGI report before billing)",
+      color: "D–F / E–F range (exact grade verified on IGI report prior to confirmation)",
+      clarity: "VVS–VS eye-clean range (exact grade verified on IGI report prior to confirmation)",
       certification: "IGI Certified where applicable",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹2,95,000",
     priceValue: 295000,
     material: "18K Rose Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Cocktail",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals and impact. Store separately and request professional cleaning or inspection for prongs, clasps, and settings.",
-    uniqueFeatures: "Updated for transparent buying: full laboratory-grown diamond language, certificate discussion, metal clarity, and consultation-first quoting.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for cocktail structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful cocktail design featuring a sculpted floral statement layout made to shine at weddings, receptions, and evening celebrations, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 9,
     family: "diamond",
     subcategory: "rings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified where applicable",
+    metalPurity: "18K Rose Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "rose-gold",
+      "18k-gold",
+      "cocktail-statement",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "cushion-halo-laboratory-grown-diamond-ring",
@@ -46,7 +61,7 @@ export const jewelryItems = [
       "/images/products/cocktail-ring-2.png",
       "/images/products/cocktail-ring-3.png"
     ],
-    description: "Cushion laboratory-grown diamond ring with a fine halo and pavé shoulders in 18K rose gold. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in Rose Gold (14K or 18K confirmed at consultation), the Cushion Halo Laboratory-Grown Diamond Ring features 1.25 Carat Cushion Laboratory-Grown Diamond set in a pillow-soft cushion shape that pairs vintage warmth with lively sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Rose Gold",
       mainStone: "1.25 Carat Cushion Laboratory-Grown Diamond",
@@ -55,25 +70,38 @@ export const jewelryItems = [
       clarity: "VS2",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹2,45,000",
     priceValue: 245000,
     material: "Rose Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "Rose Gold (14K or 18K confirmed at consultation)",
     style: "Halo",
     productType: "Ring > Engagement > Halo",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for halo structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful halo design featuring a pillow-soft cushion shape that pairs vintage warmth with lively sparkle, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-03T10:00:00.000Z"),
-    popularityScore: 8
+    popularityScore: 8,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "rose-gold",
+      "cushion-cut",
+      "halo",
+      "engagement",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "cushion-pave-laboratory-grown-diamond-ring",
@@ -84,7 +112,7 @@ export const jewelryItems = [
       "/images/products/solitaire-round-2.png",
       "/images/products/solitaire-round-3.png"
     ],
-    description: "A consultation-led cushion pavé laboratory-grown diamond ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K White Gold, the Cushion Pavé Laboratory-Grown Diamond Ring features 1.10 Carat Cushion Laboratory-Grown Diamond set in a pillow-soft cushion shape that pairs vintage warmth with lively sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "1.10 Carat Cushion Laboratory-Grown Diamond",
@@ -92,23 +120,38 @@ export const jewelryItems = [
       color: "E-F",
       clarity: "VS1",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹2,25,000",
     priceValue: 225000,
     material: "18K White Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Pavé",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for pavé structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful pavé design featuring a pillow-soft cushion shape that pairs vintage warmth with lively sparkle, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 7,
     family: "diamond",
     subcategory: "rings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K White Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "white-gold",
+      "18k-gold",
+      "cushion-cut",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "daily-wear-laboratory-grown-diamond-ring",
@@ -116,7 +159,7 @@ export const jewelryItems = [
     category: "rings",
     mainImage: "/images/products/cocktail-ring-2.png",
     additionalImages: [],
-    description: "Low-profile daily wear ring with small laboratory-grown diamond accents in 14K gold. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Daily Wear Laboratory-Grown Diamond Ring features 0.20 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, Certificate guidance on request guidance, and a written INR quote before you pay.",
     details: {
       metal: "14K Yellow Gold",
       mainStone: "0.20 Carat Total Laboratory-Grown Diamonds",
@@ -125,25 +168,35 @@ export const jewelryItems = [
       clarity: "VS2-SI1",
       certification: "Certificate guidance on request",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹48,000",
     priceValue: 48000,
     material: "Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "14K",
+    certificationLab: "Certificate guidance on request",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
     style: "Daily Wear",
     productType: "Ring > Daily Wear",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for daily wear structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful daily wear design featuring a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-11T10:00:00.000Z"),
-    popularityScore: 6
+    popularityScore: 6,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "yellow-gold",
+      "daily-wear",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "east-west-marquise-laboratory-grown-diamond-ring",
@@ -153,7 +206,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/cocktail-ring-1.png"
     ],
-    description: "East-west marquise laboratory-grown diamond ring for a modern low-profile silhouette. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the East West Marquise Laboratory-Grown Diamond Ring features 1.00 Carat Marquise Laboratory-Grown Diamond set in a sleek east-west marquise shape that sits low, feels modern, and stands out effortlessly. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "1.00 Carat Marquise Laboratory-Grown Diamond",
@@ -162,25 +215,36 @@ export const jewelryItems = [
       clarity: "VS2",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹1,95,000",
     priceValue: 195000,
     material: "Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
     style: "Modern",
     productType: "Ring > Fashion > Marquise",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for modern structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful modern design featuring a sleek east-west marquise shape that sits low, feels modern, and stands out effortlessly, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-06T10:00:00.000Z"),
-    popularityScore: 7
+    popularityScore: 7,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "yellow-gold",
+      "marquise-cut",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "emerald-cut-halo-laboratory-grown-diamond-ring",
@@ -191,7 +255,7 @@ export const jewelryItems = [
       "/images/products/solitaire-round-2.png",
       "/images/products/solitaire-round-3.png"
     ],
-    description: "A consultation-led emerald cut halo laboratory-grown diamond ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K White Gold, the Emerald Cut Halo Laboratory-Grown Diamond Ring features 1.50 Carat Emerald Cut Laboratory-Grown Diamond set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "1.50 Carat Emerald Cut Laboratory-Grown Diamond",
@@ -199,23 +263,40 @@ export const jewelryItems = [
       color: "E-F",
       clarity: "VVS2-VS1",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹2,65,000",
     priceValue: 265000,
     material: "18K White Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Halo",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for halo structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful halo design featuring a crisp step-cut emerald shape known for clean, mirror-like flashes of light, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 8,
     family: "diamond",
     subcategory: "rings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K White Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "white-gold",
+      "18k-gold",
+      "emerald-cut",
+      "halo",
+      "engagement",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "emerald-solitaire-laboratory-grown-diamond-ring",
@@ -225,7 +306,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-2.png"
     ],
-    description: "1.20 carat emerald-cut laboratory-grown diamond solitaire ring in platinum. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in Pt 950 Platinum, the Emerald Solitaire Laboratory-Grown Diamond Ring features 1.20 Carat Emerald-Cut Laboratory-Grown Diamond set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "Platinum",
       mainStone: "1.20 Carat Emerald-Cut Laboratory-Grown Diamond",
@@ -234,25 +315,36 @@ export const jewelryItems = [
       clarity: "VS1",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "Pt 950 platinum purity mark confirmed on invoice"
     },
     price: "₹2,65,000",
     priceValue: 265000,
     material: "Platinum",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "Platinum",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "Pt 950 platinum purity mark confirmed on invoice",
+    metalPurity: "Pt 950 Platinum",
     style: "Solitaire",
     productType: "Ring > Engagement > Solitaire",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for solitaire structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Platinum develops a natural satin patina over time; clean gently with warm soapy water and soft brush, and schedule annual prong checks.",
+    uniqueFeatures: "Thoughtful solitaire design featuring a crisp step-cut emerald shape known for clean, mirror-like flashes of light, backed by Pt 950 platinum purity mark confirmed on invoice, clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-02T10:00:00.000Z"),
-    popularityScore: 8
+    popularityScore: 8,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "platinum",
+      "emerald-cut",
+      "solitaire",
+      "engagement",
+      "igi-certified"
+    ]
   },
   {
     id: "marquise-east-west-laboratory-grown-diamond-ring",
@@ -263,7 +355,7 @@ export const jewelryItems = [
       "/images/products/solitaire-round-2.png",
       "/images/products/solitaire-round-3.png"
     ],
-    description: "A consultation-led marquise east-west laboratory-grown diamond ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K Rose Gold, the Marquise East-West Laboratory-Grown Diamond Ring features 0.90 Carat Marquise Laboratory-Grown Diamond set in a sleek east-west marquise shape that sits low, feels modern, and stands out effortlessly. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Rose Gold",
       mainStone: "0.90 Carat Marquise Laboratory-Grown Diamond",
@@ -271,23 +363,38 @@ export const jewelryItems = [
       color: "G",
       clarity: "VS2",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹1,70,000",
     priceValue: 170000,
     material: "18K Rose Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Modern",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for modern structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful modern design featuring a sleek east-west marquise shape that sits low, feels modern, and stands out effortlessly, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 5,
     family: "diamond",
     subcategory: "rings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K Rose Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "rose-gold",
+      "18k-gold",
+      "marquise-cut",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "oval-hidden-halo-laboratory-grown-diamond-ring",
@@ -298,7 +405,7 @@ export const jewelryItems = [
       "/images/products/solitaire-round-2.png",
       "/images/products/solitaire-round-3.png"
     ],
-    description: "1.50 carat oval laboratory-grown diamond with hidden halo detail in 18K yellow gold. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Oval Hidden Halo Laboratory-Grown Diamond Ring features 1.50 Carat Oval Laboratory-Grown Diamond set in a soft, elongated oval shape that looks generous on the hand and catches light smoothly. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "1.50 Carat Oval Laboratory-Grown Diamond",
@@ -307,25 +414,38 @@ export const jewelryItems = [
       clarity: "VS1-VS2",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹2,85,000",
     priceValue: 285000,
     material: "Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
     style: "Hidden Halo",
     productType: "Ring > Engagement > Hidden Halo",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for hidden halo structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful hidden halo design featuring a soft, elongated oval shape that looks generous on the hand and catches light smoothly, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-01T10:00:00.000Z"),
-    popularityScore: 9
+    popularityScore: 9,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "yellow-gold",
+      "oval-cut",
+      "halo",
+      "engagement",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "oval-solitaire-laboratory-grown-diamond-ring",
@@ -336,7 +456,7 @@ export const jewelryItems = [
       "/images/products/solitaire-round-2.png",
       "/images/products/solitaire-round-3.png"
     ],
-    description: "A consultation-led oval solitaire laboratory-grown diamond ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K Yellow Gold, the Oval Solitaire Laboratory-Grown Diamond Ring features 1.25 Carat Oval Laboratory-Grown Diamond set in a soft, elongated oval shape that looks generous on the hand and catches light smoothly. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "1.25 Carat Oval Laboratory-Grown Diamond",
@@ -344,23 +464,40 @@ export const jewelryItems = [
       color: "F-G",
       clarity: "VS1-VS2",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹2,10,000",
     priceValue: 210000,
     material: "18K Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Solitaire",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for solitaire structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful solitaire design featuring a soft, elongated oval shape that looks generous on the hand and catches light smoothly, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 9,
     family: "diamond",
     subcategory: "rings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K Yellow Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "yellow-gold",
+      "18k-gold",
+      "oval-cut",
+      "solitaire",
+      "engagement",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "pear-three-stone-laboratory-grown-diamond-ring",
@@ -371,7 +508,7 @@ export const jewelryItems = [
       "/images/products/solitaire-round-2.png",
       "/images/products/solitaire-round-3.png"
     ],
-    description: "A consultation-led pear three-stone laboratory-grown diamond ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K Rose Gold, the Pear Three-Stone Laboratory-Grown Diamond Ring features 1.20 Carat Pear Laboratory-Grown Diamond with Side Stones set in a graceful teardrop pear shape that blends slimming length with bright sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Rose Gold",
       mainStone: "1.20 Carat Pear Laboratory-Grown Diamond with Side Stones",
@@ -379,23 +516,41 @@ export const jewelryItems = [
       color: "F-G",
       clarity: "VS2",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹2,35,000",
     priceValue: 235000,
     material: "18K Rose Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Three-Stone",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for three-stone structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful three-stone design featuring a graceful teardrop pear shape that blends slimming length with bright sparkle, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 7,
     family: "diamond",
     subcategory: "rings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K Rose Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "rose-gold",
+      "18k-gold",
+      "pear-cut",
+      "three-stone",
+      "bridal",
+      "anniversary",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "petite-six-prong-laboratory-grown-diamond-ring",
@@ -405,7 +560,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-1.png"
     ],
-    description: "Petite six-prong laboratory-grown diamond solitaire ring for clean everyday engagement styling. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Petite Six Prong Laboratory-Grown Diamond Ring features 0.90 Carat Round Laboratory-Grown Diamond set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "14K White Gold",
       mainStone: "0.90 Carat Round Laboratory-Grown Diamond",
@@ -414,25 +569,38 @@ export const jewelryItems = [
       clarity: "VS1",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹1,55,000",
     priceValue: 155000,
     material: "White Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "14K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
     style: "Solitaire",
     productType: "Ring > Engagement > Petite",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for solitaire structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful solitaire design featuring a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-05T10:00:00.000Z"),
-    popularityScore: 7
+    popularityScore: 7,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "white-gold",
+      "round-cut",
+      "solitaire",
+      "engagement",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "princess-channel-laboratory-grown-diamond-ring",
@@ -443,7 +611,7 @@ export const jewelryItems = [
       "/images/products/solitaire-round-2.png",
       "/images/products/solitaire-round-3.png"
     ],
-    description: "A consultation-led princess channel laboratory-grown diamond ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K Yellow Gold, the Princess Channel Laboratory-Grown Diamond Ring features 1.00 Carat Princess Laboratory-Grown Diamond set in a crisp square princess cut with clean corners and bright, modern fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "1.00 Carat Princess Laboratory-Grown Diamond",
@@ -451,23 +619,38 @@ export const jewelryItems = [
       color: "F-G",
       clarity: "VS2",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹1,95,000",
     priceValue: 195000,
     material: "18K Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Channel",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for channel structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful channel design featuring a crisp square princess cut with clean corners and bright, modern fire, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 6,
     family: "diamond",
     subcategory: "rings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K Yellow Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "yellow-gold",
+      "18k-gold",
+      "princess-cut",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "radiant-cathedral-laboratory-grown-diamond-ring",
@@ -478,7 +661,7 @@ export const jewelryItems = [
       "/images/products/solitaire-round-2.png",
       "/images/products/solitaire-round-3.png"
     ],
-    description: "A consultation-led radiant cathedral laboratory-grown diamond ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in Pt 950 Platinum, the Radiant Cathedral Laboratory-Grown Diamond Ring features 1.40 Carat Radiant Laboratory-Grown Diamond set in a trimmed-corner radiant cut combining rectangular elegance with full brilliant sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "Platinum",
       mainStone: "1.40 Carat Radiant Laboratory-Grown Diamond",
@@ -486,23 +669,36 @@ export const jewelryItems = [
       color: "F",
       clarity: "VS1",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "Pt 950 platinum purity mark confirmed on invoice"
     },
     price: "₹2,80,000",
     priceValue: 280000,
     material: "Platinum",
     stoneType: "Laboratory-grown diamond",
     style: "Cathedral",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for cathedral structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Platinum develops a natural satin patina over time; clean gently with warm soapy water and soft brush, and schedule annual prong checks.",
+    uniqueFeatures: "Thoughtful cathedral design featuring a trimmed-corner radiant cut combining rectangular elegance with full brilliant sparkle, backed by Pt 950 platinum purity mark confirmed on invoice, clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 6,
     family: "diamond",
     subcategory: "rings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "Pt 950 Platinum",
+    metalHallmark: "Pt 950 platinum purity mark confirmed on invoice",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "platinum",
+      "radiant-cut",
+      "engagement",
+      "igi-certified"
+    ]
   },
   {
     id: "round-laboratory-grown-diamond-band",
@@ -512,7 +708,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/cocktail-ring-1.png"
     ],
-    description: "Half-eternity band with round laboratory-grown diamonds set in 18K white gold. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Round Laboratory-Grown Diamond Band features 0.80 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "0.80 Carat Total Laboratory-Grown Diamonds",
@@ -521,25 +717,37 @@ export const jewelryItems = [
       clarity: "VS2",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹1,35,000",
     priceValue: 135000,
     material: "White Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
     style: "Band",
     productType: "Ring > Band > Half Eternity",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for band structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful band design featuring a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-07T10:00:00.000Z"),
-    popularityScore: 7
+    popularityScore: 7,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "white-gold",
+      "round-cut",
+      "anniversary",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "round-solitaire-laboratory-grown-diamond-ring",
@@ -550,7 +758,7 @@ export const jewelryItems = [
       "/images/products/solitaire-round-2.png",
       "/images/products/solitaire-round-3.png"
     ],
-    description: "A consultation-led round solitaire laboratory-grown diamond ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in Pt 950 Platinum, the Round Solitaire Laboratory-Grown Diamond Ring features 1.00 Carat Round Laboratory-Grown Diamond set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "Platinum",
       mainStone: "1.00 Carat Round Laboratory-Grown Diamond",
@@ -558,23 +766,37 @@ export const jewelryItems = [
       color: "E-F",
       clarity: "VS1",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "Pt 950 platinum purity mark confirmed on invoice"
     },
     price: "₹1,85,000",
     priceValue: 185000,
     material: "Platinum",
     stoneType: "Laboratory-grown diamond",
     style: "Solitaire",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for solitaire structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Platinum develops a natural satin patina over time; clean gently with warm soapy water and soft brush, and schedule annual prong checks.",
+    uniqueFeatures: "Thoughtful solitaire design featuring a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, backed by Pt 950 platinum purity mark confirmed on invoice, clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 10,
     family: "diamond",
     subcategory: "rings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "Pt 950 Platinum",
+    metalHallmark: "Pt 950 platinum purity mark confirmed on invoice",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "platinum",
+      "round-cut",
+      "solitaire",
+      "engagement",
+      "igi-certified"
+    ]
   },
   {
     id: "solitaire-round-ring",
@@ -586,31 +808,45 @@ export const jewelryItems = [
       "/images/products/solitaire-round-3.png",
       "/images/products/solitaire-round-4.png"
     ],
-    description: "A Dazzle classic round laboratory-grown diamond solitaire ring with clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity discussion before purchase.",
+    description: "Handcrafted in Pt 950 Platinum, the Classic Round Laboratory-Grown Diamond Solitaire Ring features 1.00 Carat Round Laboratory-Grown Diamond set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified where applicable guidance, and a written INR quote before you pay.",
     details: {
       metal: "Platinum",
       mainStone: "1.00 Carat Round Laboratory-Grown Diamond",
-      cut: "Very Good to Excellent, confirm before purchase",
-      color: "Confirm from certificate before purchase",
-      clarity: "Confirm from certificate before purchase",
+      cut: "Very Good to Excellent (verified on IGI report before billing)",
+      color: "D–F / E–F range (exact grade verified on IGI report prior to confirmation)",
+      clarity: "VVS–VS eye-clean range (exact grade verified on IGI report prior to confirmation)",
       certification: "IGI Certified where applicable",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "Pt 950 platinum purity mark confirmed on invoice"
     },
     price: "₹1,85,000",
     priceValue: 185000,
     material: "Platinum",
     stoneType: "Laboratory-grown diamond",
     style: "Solitaire",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals and impact. Store separately and request professional cleaning or inspection for prongs, clasps, and settings.",
-    uniqueFeatures: "Updated for transparent buying: full laboratory-grown diamond language, certificate discussion, metal clarity, and consultation-first quoting.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for solitaire structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Platinum develops a natural satin patina over time; clean gently with warm soapy water and soft brush, and schedule annual prong checks.",
+    uniqueFeatures: "Thoughtful solitaire design featuring a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, backed by Pt 950 platinum purity mark confirmed on invoice, clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 8,
     family: "diamond",
     subcategory: "rings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified where applicable",
+    metalPurity: "Pt 950 Platinum",
+    metalHallmark: "Pt 950 platinum purity mark confirmed on invoice",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "platinum",
+      "round-cut",
+      "solitaire",
+      "engagement",
+      "igi-certified"
+    ]
   },
   {
     id: "three-stone-laboratory-grown-diamond-ring",
@@ -620,7 +856,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-4.png"
     ],
-    description: "Three-stone laboratory-grown diamond ring designed for milestone gifting and engagement consultation. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Three Stone Laboratory-Grown Diamond Ring features 1.75 Carat Total Laboratory-Grown Diamonds set in a balanced three-stone layout representing past, present, and future. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "1.75 Carat Total Laboratory-Grown Diamonds",
@@ -629,25 +865,38 @@ export const jewelryItems = [
       clarity: "VS1-VS2",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹3,35,000",
     priceValue: 335000,
     material: "White Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
     style: "Three Stone",
     productType: "Ring > Engagement > Three Stone",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for three stone structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful three stone design featuring a balanced three-stone layout representing past, present, and future, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-04T10:00:00.000Z"),
-    popularityScore: 8
+    popularityScore: 8,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "white-gold",
+      "three-stone",
+      "bridal",
+      "anniversary",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "toi-et-moi-laboratory-grown-diamond-ring",
@@ -657,7 +906,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-2.png"
     ],
-    description: "Two-stone laboratory-grown diamond ring pairing pear and emerald-cut stones in a custom setting. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in Rose Gold (14K or 18K confirmed at consultation), the Toi Et Moi Laboratory-Grown Diamond Ring features 1.60 Carat Total Laboratory-Grown Diamonds set in a romantic two-stone toi et moi pairing designed to symbolise two lives coming together. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Rose Gold",
       mainStone: "1.60 Carat Total Laboratory-Grown Diamonds",
@@ -666,25 +915,37 @@ export const jewelryItems = [
       clarity: "VS1-VS2",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹3,20,000",
     priceValue: 320000,
     material: "Rose Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "Rose Gold (14K or 18K confirmed at consultation)",
     style: "Toi Et Moi",
     productType: "Ring > Custom > Two Stone",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for toi et moi structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful toi et moi design featuring a romantic two-stone toi et moi pairing designed to symbolise two lives coming together, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-08T10:00:00.000Z"),
-    popularityScore: 8
+    popularityScore: 8,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "rings",
+      "gold",
+      "rose-gold",
+      "cocktail-statement",
+      "anniversary",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "bezel-set-laboratory-grown-diamond-pendant",
@@ -692,7 +953,7 @@ export const jewelryItems = [
     category: "necklaces",
     mainImage: "/images/products/emerald-pendant-2.png",
     additionalImages: [],
-    description: "Bezel-set laboratory-grown diamond pendant designed for secure everyday wear. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Bezel Set Laboratory-Grown Diamond Pendant features 0.50 Carat Round Laboratory-Grown Diamond set in a smooth full-rim bezel setting that wraps around the diamond edge so it never snags on clothes. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "0.50 Carat Round Laboratory-Grown Diamond",
@@ -701,25 +962,39 @@ export const jewelryItems = [
       clarity: "VS2",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹92,000",
     priceValue: 92000,
     material: "Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
     style: "Bezel Pendant",
     productType: "Pendant > Bezel",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.50 Carat Round Laboratory-Grown Diamond; exact pendant drop dimensions are confirmed in writing before dispatch.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful bezel pendant design featuring a smooth full-rim bezel setting that wraps around the diamond edge so it never snags on clothes, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-12T10:00:00.000Z"),
-    popularityScore: 7
+    popularityScore: 7,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "neckpieces",
+      "gold",
+      "yellow-gold",
+      "round-cut",
+      "bezel",
+      "daily-wear",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "classic-solitaire-laboratory-grown-diamond-pendant",
@@ -729,7 +1004,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-2.png"
     ],
-    description: "Classic solitaire laboratory-grown diamond pendant on an 18K white gold chain. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Classic Solitaire Laboratory-Grown Diamond Pendant features 0.75 Carat Round Laboratory-Grown Diamond set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "0.75 Carat Round Laboratory-Grown Diamond",
@@ -738,25 +1013,38 @@ export const jewelryItems = [
       clarity: "VS1",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹1,20,000",
     priceValue: 120000,
     material: "White Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
     style: "Pendant",
     productType: "Pendant > Solitaire",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.75 Carat Round Laboratory-Grown Diamond; exact pendant drop dimensions are confirmed in writing before dispatch.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful pendant design featuring a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-09T10:00:00.000Z"),
-    popularityScore: 8
+    popularityScore: 8,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "neckpieces",
+      "gold",
+      "white-gold",
+      "round-cut",
+      "solitaire",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "emerald-bar-laboratory-grown-diamond-necklace",
@@ -764,7 +1052,7 @@ export const jewelryItems = [
     category: "necklaces",
     mainImage: "/images/products/emerald-pendant-1.png",
     additionalImages: [],
-    description: "Horizontal bar necklace with emerald-cut laboratory-grown diamonds for minimal daily wear. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Emerald Bar Laboratory-Grown Diamond Necklace features 0.65 Carat Total Emerald-Cut Laboratory-Grown Diamonds set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "0.65 Carat Total Emerald-Cut Laboratory-Grown Diamonds",
@@ -773,25 +1061,37 @@ export const jewelryItems = [
       clarity: "VS2",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹1,10,000",
     priceValue: 110000,
     material: "White Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
     style: "Bar Necklace",
     productType: "Necklace > Bar",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.65 Carat Total Emerald-Cut Laboratory-Grown Diamonds; exact pendant drop dimensions are confirmed in writing before dispatch.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful bar necklace design featuring a crisp step-cut emerald shape known for clean, mirror-like flashes of light, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-11T10:00:00.000Z"),
-    popularityScore: 6
+    popularityScore: 6,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "neckpieces",
+      "gold",
+      "white-gold",
+      "emerald-cut",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "emerald-cut-laboratory-grown-diamond-pendant",
@@ -801,7 +1101,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-2.png"
     ],
-    description: "A consultation-led emerald cut laboratory-grown diamond pendant designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K White Gold, the Emerald Cut Laboratory-Grown Diamond Pendant features 0.75 Carat Emerald Cut Laboratory-Grown Diamond set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "0.75 Carat Emerald Cut Laboratory-Grown Diamond",
@@ -809,23 +1109,39 @@ export const jewelryItems = [
       color: "F",
       clarity: "VVS2",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹1,25,000",
     priceValue: 125000,
     material: "18K White Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Pendant",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.75 Carat Emerald Cut Laboratory-Grown Diamond; exact pendant drop dimensions are confirmed in writing before dispatch.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful pendant design featuring a crisp step-cut emerald shape known for clean, mirror-like flashes of light, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 8,
     family: "diamond",
     subcategory: "necklaces",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K White Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "neckpieces",
+      "gold",
+      "white-gold",
+      "18k-gold",
+      "emerald-cut",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "emerald-cut-pendant",
@@ -835,31 +1151,47 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-2.png"
     ],
-    description: "A Dazzle emerald cut laboratory-grown diamond pendant necklace with clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity discussion before purchase.",
+    description: "Handcrafted in 18K White Gold, the Emerald Cut Laboratory-Grown Diamond Pendant Necklace features 0.75 Carat Emerald Cut Laboratory-Grown Diamond set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified where applicable guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "0.75 Carat Emerald Cut Laboratory-Grown Diamond",
-      cut: "Very Good to Excellent, confirm before purchase",
-      color: "Confirm from certificate before purchase",
-      clarity: "Confirm from certificate before purchase",
+      cut: "Very Good to Excellent (verified on IGI report before billing)",
+      color: "D–F / E–F range (exact grade verified on IGI report prior to confirmation)",
+      clarity: "VVS–VS eye-clean range (exact grade verified on IGI report prior to confirmation)",
       certification: "IGI Certified where applicable",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹1,25,000",
     priceValue: 125000,
     material: "18K White Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Pendant",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals and impact. Store separately and request professional cleaning or inspection for prongs, clasps, and settings.",
-    uniqueFeatures: "Updated for transparent buying: full laboratory-grown diamond language, certificate discussion, metal clarity, and consultation-first quoting.",
+    dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.75 Carat Emerald Cut Laboratory-Grown Diamond; exact pendant drop dimensions are confirmed in writing before dispatch.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful pendant design featuring a crisp step-cut emerald shape known for clean, mirror-like flashes of light, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 8,
     family: "diamond",
     subcategory: "necklaces",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified where applicable",
+    metalPurity: "18K White Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "neckpieces",
+      "gold",
+      "white-gold",
+      "18k-gold",
+      "emerald-cut",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "halo-laboratory-grown-diamond-pendant",
@@ -869,7 +1201,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-2.png"
     ],
-    description: "A consultation-led halo laboratory-grown diamond pendant designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K White Gold, the Halo Laboratory-Grown Diamond Pendant features 0.65 Carat Centre Laboratory-Grown Diamond with Halo set in a sparkling frame of accent diamonds that makes the centre stone look noticeably larger. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "0.65 Carat Centre Laboratory-Grown Diamond with Halo",
@@ -877,23 +1209,39 @@ export const jewelryItems = [
       color: "G",
       clarity: "VS2",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹1,30,000",
     priceValue: 130000,
     material: "18K White Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Halo Pendant",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.65 Carat Centre Laboratory-Grown Diamond with Halo; exact pendant drop dimensions are confirmed in writing before dispatch.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful halo pendant design featuring a sparkling frame of accent diamonds that makes the centre stone look noticeably larger, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 6,
     family: "diamond",
     subcategory: "necklaces",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K White Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "neckpieces",
+      "gold",
+      "white-gold",
+      "18k-gold",
+      "halo",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "halo-pear-laboratory-grown-diamond-pendant",
@@ -903,7 +1251,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-1.png"
     ],
-    description: "Pear-shaped laboratory-grown diamond pendant with halo detail and consultation-led customization. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Halo Pear Laboratory-Grown Diamond Pendant features 0.90 Carat Pear Laboratory-Grown Diamond set in a graceful teardrop pear shape that blends slimming length with bright sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "0.90 Carat Pear Laboratory-Grown Diamond",
@@ -912,25 +1260,38 @@ export const jewelryItems = [
       clarity: "VS2",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹1,45,000",
     priceValue: 145000,
     material: "Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
     style: "Halo Pendant",
     productType: "Pendant > Halo",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.90 Carat Pear Laboratory-Grown Diamond; exact pendant drop dimensions are confirmed in writing before dispatch.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful halo pendant design featuring a graceful teardrop pear shape that blends slimming length with bright sparkle, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-10T10:00:00.000Z"),
-    popularityScore: 7
+    popularityScore: 7,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "neckpieces",
+      "gold",
+      "yellow-gold",
+      "pear-cut",
+      "halo",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "pear-drop-laboratory-grown-diamond-pendant",
@@ -940,7 +1301,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-2.png"
     ],
-    description: "A consultation-led pear drop laboratory-grown diamond pendant designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K Rose Gold, the Pear Drop Laboratory-Grown Diamond Pendant features 0.70 Carat Pear Laboratory-Grown Diamond set in a graceful teardrop pear shape that blends slimming length with bright sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Rose Gold",
       mainStone: "0.70 Carat Pear Laboratory-Grown Diamond",
@@ -948,23 +1309,40 @@ export const jewelryItems = [
       color: "F-G",
       clarity: "VS2",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹1,15,000",
     priceValue: 115000,
     material: "18K Rose Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Drop Pendant",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.70 Carat Pear Laboratory-Grown Diamond; exact pendant drop dimensions are confirmed in writing before dispatch.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful drop pendant design featuring a graceful teardrop pear shape that blends slimming length with bright sparkle, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 7,
     family: "diamond",
     subcategory: "necklaces",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K Rose Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "neckpieces",
+      "gold",
+      "rose-gold",
+      "18k-gold",
+      "pear-cut",
+      "drops",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "round-bezel-laboratory-grown-diamond-pendant",
@@ -974,7 +1352,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-2.png"
     ],
-    description: "A consultation-led round bezel laboratory-grown diamond pendant designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K Yellow Gold, the Round Bezel Laboratory-Grown Diamond Pendant features 0.50 Carat Round Laboratory-Grown Diamond set in a smooth full-rim bezel setting that wraps around the diamond edge so it never snags on clothes. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "0.50 Carat Round Laboratory-Grown Diamond",
@@ -982,23 +1360,41 @@ export const jewelryItems = [
       color: "F-G",
       clarity: "VS1",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹95,000",
     priceValue: 95000,
     material: "18K Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Bezel Pendant",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.50 Carat Round Laboratory-Grown Diamond; exact pendant drop dimensions are confirmed in writing before dispatch.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful bezel pendant design featuring a smooth full-rim bezel setting that wraps around the diamond edge so it never snags on clothes, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 9,
     family: "diamond",
     subcategory: "necklaces",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K Yellow Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "neckpieces",
+      "gold",
+      "yellow-gold",
+      "18k-gold",
+      "round-cut",
+      "bezel",
+      "daily-wear",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "simple-silver-necklace",
@@ -1006,31 +1402,45 @@ export const jewelryItems = [
     category: "necklaces",
     mainImage: "/images/products/emerald-pendant-1.png",
     additionalImages: [],
-    description: "A Dazzle minimal laboratory-grown diamond silver pendant with clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity discussion before purchase.",
+    description: "Handcrafted in 925 Sterling Silver, the Minimal Laboratory-Grown Diamond Silver Pendant features 0.10 Carat Round Laboratory-Grown Diamond set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified where applicable guidance, and a written INR quote before you pay.",
     details: {
       metal: "925 Sterling Silver",
       mainStone: "0.10 Carat Round Laboratory-Grown Diamond",
-      cut: "Very Good to Excellent, confirm before purchase",
-      color: "Confirm from certificate before purchase",
-      clarity: "Confirm from certificate before purchase",
+      cut: "Very Good to Excellent (verified on IGI report before billing)",
+      color: "D–F / E–F range (exact grade verified on IGI report prior to confirmation)",
+      clarity: "VVS–VS eye-clean range (exact grade verified on IGI report prior to confirmation)",
       certification: "IGI Certified where applicable",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "925 Sterling Silver purity stamp"
     },
     price: "₹18,000",
     priceValue: 18000,
     material: "925 Sterling Silver",
     stoneType: "Laboratory-grown diamond",
     style: "Everyday Pendant",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals and impact. Store separately and request professional cleaning or inspection for prongs, clasps, and settings.",
-    uniqueFeatures: "Updated for transparent buying: full laboratory-grown diamond language, certificate discussion, metal clarity, and consultation-first quoting.",
+    dimensions: "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.10 Carat Round Laboratory-Grown Diamond; exact pendant drop dimensions are confirmed in writing before dispatch.",
+    careInstructions: "Store in an anti-tarnish pouch away from moisture and perfumes; buff gently with a soft jewellery cloth.",
+    uniqueFeatures: "Thoughtful everyday pendant design featuring a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, backed by 925 Sterling Silver purity stamp, clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 5,
     family: "diamond",
     subcategory: "necklaces",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified where applicable",
+    metalPurity: "925 Sterling Silver",
+    metalHallmark: "925 Sterling Silver purity stamp",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "neckpieces",
+      "silver",
+      "round-cut",
+      "daily-wear",
+      "gifting",
+      "igi-certified"
+    ]
   },
   {
     id: "bracelet-large-diamonds",
@@ -1038,31 +1448,47 @@ export const jewelryItems = [
     category: "bracelets",
     mainImage: "/images/products/bracelet1.png",
     additionalImages: [],
-    description: "A Dazzle laboratory-grown diamond chain bracelet with clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity discussion before purchase.",
+    description: "Handcrafted in 18K White Gold, the Laboratory-Grown Diamond Chain Bracelet features 0.75 Carat Total Weight Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified where applicable guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "0.75 Carat Total Weight Laboratory-Grown Diamonds",
-      cut: "Very Good to Excellent, confirm before purchase",
-      color: "Confirm from certificate before purchase",
-      clarity: "Confirm from certificate before purchase",
+      cut: "Very Good to Excellent (verified on IGI report before billing)",
+      color: "D–F / E–F range (exact grade verified on IGI report prior to confirmation)",
+      clarity: "VVS–VS eye-clean range (exact grade verified on IGI report prior to confirmation)",
       certification: "IGI Certified where applicable",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹1,55,000",
     priceValue: 155000,
     material: "18K White Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Chain",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals and impact. Store separately and request professional cleaning or inspection for prongs, clasps, and settings.",
-    uniqueFeatures: "Updated for transparent buying: full laboratory-grown diamond language, certificate discussion, metal clarity, and consultation-first quoting.",
+    dimensions: "Tailored to your exact wrist circumference (typically 6.25 to 7.25 inches) with double-safety box clasp engineering suited for 0.75 Carat Total Weight Laboratory-Grown Diamonds.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful chain design featuring a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 7,
     family: "diamond",
     subcategory: "bracelets",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified where applicable",
+    metalPurity: "18K White Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "bracelets",
+      "gold",
+      "white-gold",
+      "18k-gold",
+      "cocktail-statement",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "classic-laboratory-grown-diamond-tennis-bracelet",
@@ -1070,7 +1496,7 @@ export const jewelryItems = [
     category: "bracelets",
     mainImage: "/images/products/bracelet1.png",
     additionalImages: [],
-    description: "A consultation-led classic laboratory-grown diamond tennis bracelet designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K White Gold, the Classic Laboratory-Grown Diamond Tennis Bracelet features 3.00 Carat Total Weight Laboratory-Grown Diamonds set in a continuous, smoothly linked diamond line designed to stay flat on the wrist without flipping. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "3.00 Carat Total Weight Laboratory-Grown Diamonds",
@@ -1078,23 +1504,41 @@ export const jewelryItems = [
       color: "F-G",
       clarity: "VS2",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹3,60,000",
     priceValue: 360000,
     material: "18K White Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Tennis",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Tailored to your exact wrist circumference (typically 6.25 to 7.25 inches) with double-safety box clasp engineering suited for 3.00 Carat Total Weight Laboratory-Grown Diamonds.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful tennis design featuring a continuous, smoothly linked diamond line designed to stay flat on the wrist without flipping, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 8,
     family: "diamond",
     subcategory: "bracelets",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K White Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "bracelets",
+      "gold",
+      "white-gold",
+      "18k-gold",
+      "tennis-bracelets",
+      "bridal",
+      "anniversary",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "graduated-laboratory-grown-diamond-tennis-bracelet",
@@ -1102,7 +1546,7 @@ export const jewelryItems = [
     category: "bracelets",
     mainImage: "/images/products/bracelet1.png",
     additionalImages: [],
-    description: "Graduated tennis bracelet with laboratory-grown diamonds and secure clasp in 18K white gold. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Graduated Laboratory-Grown Diamond Tennis Bracelet features 3.00 Carat Total Laboratory-Grown Diamonds set in a continuous, smoothly linked diamond line designed to stay flat on the wrist without flipping. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "3.00 Carat Total Laboratory-Grown Diamonds",
@@ -1111,25 +1555,40 @@ export const jewelryItems = [
       clarity: "VS2",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹3,80,000",
     priceValue: 380000,
     material: "White Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
     style: "Tennis",
     productType: "Bracelet > Tennis",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Tailored to your exact wrist circumference (typically 6.25 to 7.25 inches) with double-safety box clasp engineering suited for 3.00 Carat Total Laboratory-Grown Diamonds.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful tennis design featuring a continuous, smoothly linked diamond line designed to stay flat on the wrist without flipping, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-13T10:00:00.000Z"),
-    popularityScore: 9
+    popularityScore: 9,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "bracelets",
+      "gold",
+      "white-gold",
+      "tennis-bracelets",
+      "cocktail-statement",
+      "bridal",
+      "anniversary",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "openable-laboratory-grown-diamond-bangle",
@@ -1137,7 +1596,7 @@ export const jewelryItems = [
     category: "bracelets",
     mainImage: "/images/products/bracelet1.png",
     additionalImages: [],
-    description: "A consultation-led openable laboratory-grown diamond bangle designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K Rose Gold, the Openable Laboratory-Grown Diamond Bangle features 1.50 Carat Total Weight Laboratory-Grown Diamonds set in a hinged oval bangle that slips on easily and locks securely with a hidden safety clasp. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Rose Gold",
       mainStone: "1.50 Carat Total Weight Laboratory-Grown Diamonds",
@@ -1145,23 +1604,38 @@ export const jewelryItems = [
       color: "F-G",
       clarity: "VS2",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹2,45,000",
     priceValue: 245000,
     material: "18K Rose Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Bangle",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Tailored to your exact wrist circumference (typically 6.25 to 7.25 inches) with double-safety box clasp engineering suited for 1.50 Carat Total Weight Laboratory-Grown Diamonds.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful bangle design featuring a hinged oval bangle that slips on easily and locks securely with a hidden safety clasp, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 6,
     family: "diamond",
     subcategory: "bracelets",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K Rose Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "bracelets",
+      "gold",
+      "rose-gold",
+      "18k-gold",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "rose-gold-laboratory-grown-diamond-bracelet",
@@ -1169,7 +1643,7 @@ export const jewelryItems = [
     category: "bracelets",
     mainImage: "/images/products/bracelet1.png",
     additionalImages: [],
-    description: "Rose gold bracelet with laboratory-grown diamond accents and adjustable chain support. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in Rose Gold (14K or 18K confirmed at consultation), the Rose Gold Laboratory-Grown Diamond Bracelet features 0.50 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Rose Gold",
       mainStone: "0.50 Carat Total Laboratory-Grown Diamonds",
@@ -1178,25 +1652,36 @@ export const jewelryItems = [
       clarity: "VS2",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹1,10,000",
     priceValue: 110000,
     material: "Rose Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "Rose Gold (14K or 18K confirmed at consultation)",
     style: "Chain",
     productType: "Bracelet > Chain",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Tailored to your exact wrist circumference (typically 6.25 to 7.25 inches) with double-safety box clasp engineering suited for 0.50 Carat Total Laboratory-Grown Diamonds.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful chain design featuring a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-01T10:00:00.000Z"),
-    popularityScore: 6
+    popularityScore: 6,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "bracelets",
+      "gold",
+      "rose-gold",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "station-laboratory-grown-diamond-bracelet",
@@ -1204,7 +1689,7 @@ export const jewelryItems = [
     category: "bracelets",
     mainImage: "/images/products/bracelet1.png",
     additionalImages: [],
-    description: "Station bracelet with bezel-set laboratory-grown diamonds for light daily wear. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Station Laboratory-Grown Diamond Bracelet features 0.75 Carat Total Laboratory-Grown Diamonds set in evenly spaced diamond stations that feel light and effortless for everyday layering. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "0.75 Carat Total Laboratory-Grown Diamonds",
@@ -1213,25 +1698,37 @@ export const jewelryItems = [
       clarity: "VS2-SI1",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹1,45,000",
     priceValue: 145000,
     material: "Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
     style: "Station",
     productType: "Bracelet > Station",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Tailored to your exact wrist circumference (typically 6.25 to 7.25 inches) with double-safety box clasp engineering suited for 0.75 Carat Total Laboratory-Grown Diamonds.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful station design featuring evenly spaced diamond stations that feel light and effortless for everyday layering, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-14T10:00:00.000Z"),
-    popularityScore: 6
+    popularityScore: 6,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "bracelets",
+      "gold",
+      "yellow-gold",
+      "daily-wear",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "classic-laboratory-grown-diamond-stud-earrings",
@@ -1241,7 +1738,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-2.png"
     ],
-    description: "Classic stud earrings with matched round laboratory-grown diamonds in 18K white gold. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Classic Laboratory-Grown Diamond Stud Earrings features 1.00 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "1.00 Carat Total Laboratory-Grown Diamonds",
@@ -1250,25 +1747,38 @@ export const jewelryItems = [
       clarity: "VS1",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹1,65,000",
     priceValue: 165000,
     material: "White Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
     style: "Stud",
     productType: "Earrings > Stud",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Pair-matched diameter and balanced post geometry calibrated for 1.00 Carat Total Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful stud design featuring a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-02T10:00:00.000Z"),
-    popularityScore: 9
+    popularityScore: 9,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "earrings",
+      "gold",
+      "white-gold",
+      "studs",
+      "daily-wear",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "diamond-stud-earrings",
@@ -1279,31 +1789,48 @@ export const jewelryItems = [
       "/images/products/solitaire-round-2.png",
       "/images/products/solitaire-round-3.png"
     ],
-    description: "A Dazzle classic laboratory-grown diamond stud earrings with clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity discussion before purchase.",
+    description: "Handcrafted in 14K Yellow Gold, the Classic Laboratory-Grown Diamond Stud Earrings features 0.50 Carat Total Weight Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified where applicable guidance, and a written INR quote before you pay.",
     details: {
       metal: "14K Yellow Gold",
       mainStone: "0.50 Carat Total Weight Laboratory-Grown Diamonds",
-      cut: "Very Good to Excellent, confirm before purchase",
-      color: "Confirm from certificate before purchase",
-      clarity: "Confirm from certificate before purchase",
+      cut: "Very Good to Excellent (verified on IGI report before billing)",
+      color: "D–F / E–F range (exact grade verified on IGI report prior to confirmation)",
+      clarity: "VVS–VS eye-clean range (exact grade verified on IGI report prior to confirmation)",
       certification: "IGI Certified where applicable",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 14K Gold (585 purity)"
     },
     price: "₹85,000",
     priceValue: 85000,
     material: "14K Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Stud",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals and impact. Store separately and request professional cleaning or inspection for prongs, clasps, and settings.",
-    uniqueFeatures: "Updated for transparent buying: full laboratory-grown diamond language, certificate discussion, metal clarity, and consultation-first quoting.",
+    dimensions: "Pair-matched diameter and balanced post geometry calibrated for 0.50 Carat Total Weight Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
+    careInstructions: "Avoid perfumes, chlorine, and impact. Clean gently in warm soapy water with a soft brush and schedule annual prong or clasp checks.",
+    uniqueFeatures: "Thoughtful stud design featuring a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, backed by BIS HUID Hallmarked 14K Gold (585 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 9,
     family: "diamond",
     subcategory: "earrings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified where applicable",
+    metalPurity: "14K Yellow Gold",
+    metalHallmark: "BIS HUID Hallmarked 14K Gold (585 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "earrings",
+      "gold",
+      "yellow-gold",
+      "14k-gold",
+      "studs",
+      "daily-wear",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "drop-laboratory-grown-diamond-earrings",
@@ -1313,7 +1840,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/emerald-pendant-2.png"
     ],
-    description: "Drop earrings with pear laboratory-grown diamond accents for evening styling. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Drop Laboratory-Grown Diamond Earrings features 1.10 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K White Gold",
       mainStone: "1.10 Carat Total Laboratory-Grown Diamonds",
@@ -1322,25 +1849,37 @@ export const jewelryItems = [
       clarity: "VS2",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹2,10,000",
     priceValue: 210000,
     material: "White Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "White Gold (14K or 18K confirmed at consultation)",
     style: "Drop",
     productType: "Earrings > Drop",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Pair-matched diameter and balanced post geometry calibrated for 1.10 Carat Total Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful drop design featuring a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-05T10:00:00.000Z"),
-    popularityScore: 7
+    popularityScore: 7,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "earrings",
+      "gold",
+      "white-gold",
+      "drops",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "halo-laboratory-grown-diamond-stud-earrings",
@@ -1350,7 +1889,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-2.png"
     ],
-    description: "A consultation-led halo laboratory-grown diamond stud earrings designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K Yellow Gold, the Halo Laboratory-Grown Diamond Stud Earrings features 0.80 Carat Total Weight Laboratory-Grown Diamonds set in a sparkling frame of accent diamonds that makes the centre stone look noticeably larger. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "0.80 Carat Total Weight Laboratory-Grown Diamonds",
@@ -1358,23 +1897,41 @@ export const jewelryItems = [
       color: "F-G",
       clarity: "VS2",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹1,20,000",
     priceValue: 120000,
     material: "18K Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Halo Stud",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Pair-matched diameter and balanced post geometry calibrated for 0.80 Carat Total Weight Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful halo stud design featuring a sparkling frame of accent diamonds that makes the centre stone look noticeably larger, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 8,
     family: "diamond",
     subcategory: "earrings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K Yellow Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "earrings",
+      "gold",
+      "yellow-gold",
+      "18k-gold",
+      "halo",
+      "studs",
+      "daily-wear",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "huggie-laboratory-grown-diamond-earrings",
@@ -1382,7 +1939,7 @@ export const jewelryItems = [
     category: "earrings",
     mainImage: "/images/products/cocktail-ring-1.png",
     additionalImages: [],
-    description: "Small huggie earrings with laboratory-grown diamond accents for everyday wear. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Huggie Laboratory-Grown Diamond Earrings features 0.35 Carat Total Laboratory-Grown Diamonds set in a close-fitting hinged hoop that clicks shut cleanly and stays comfortable all day. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "14K Yellow Gold",
       mainStone: "0.35 Carat Total Laboratory-Grown Diamonds",
@@ -1391,25 +1948,38 @@ export const jewelryItems = [
       clarity: "VS2-SI1",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹72,000",
     priceValue: 72000,
     material: "Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "14K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
     style: "Huggie",
     productType: "Earrings > Huggie",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Pair-matched diameter and balanced post geometry calibrated for 0.35 Carat Total Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful huggie design featuring a close-fitting hinged hoop that clicks shut cleanly and stays comfortable all day, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-04T10:00:00.000Z"),
-    popularityScore: 7
+    popularityScore: 7,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "earrings",
+      "gold",
+      "yellow-gold",
+      "huggie-hoops",
+      "daily-wear",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "huggie-laboratory-grown-diamond-hoop-earrings",
@@ -1419,7 +1989,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-2.png"
     ],
-    description: "A consultation-led huggie laboratory-grown diamond hoop earrings designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K Yellow Gold, the Huggie Laboratory-Grown Diamond Hoop Earrings features 0.60 Carat Total Weight Laboratory-Grown Diamonds set in a close-fitting hinged hoop that clicks shut cleanly and stays comfortable all day. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "0.60 Carat Total Weight Laboratory-Grown Diamonds",
@@ -1427,23 +1997,40 @@ export const jewelryItems = [
       color: "G-H",
       clarity: "VS2-SI1",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹1,05,000",
     priceValue: 105000,
     material: "18K Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Hoop",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Pair-matched diameter and balanced post geometry calibrated for 0.60 Carat Total Weight Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful hoop design featuring a close-fitting hinged hoop that clicks shut cleanly and stays comfortable all day, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 7,
     family: "diamond",
     subcategory: "earrings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K Yellow Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "earrings",
+      "gold",
+      "yellow-gold",
+      "18k-gold",
+      "huggie-hoops",
+      "daily-wear",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "minimal-laboratory-grown-diamond-nose-pin",
@@ -1451,7 +2038,7 @@ export const jewelryItems = [
     category: "earrings",
     mainImage: "/images/products/solitaire-round-3.png",
     additionalImages: [],
-    description: "Minimal laboratory-grown diamond nose pin concept for buyers seeking small certified jewellery. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Minimal Laboratory-Grown Diamond Nose Pin features 0.08 Carat Laboratory-Grown Diamond set in a minimal, low-profile diamond nose pin designed to stay comfortable through Indian daily wear. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, Certificate guidance on request guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "0.08 Carat Laboratory-Grown Diamond",
@@ -1460,25 +2047,36 @@ export const jewelryItems = [
       clarity: "SI1",
       certification: "Certificate guidance on request",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹18,000",
     priceValue: 18000,
     material: "Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "Certificate guidance on request",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
     style: "Nose Pin",
     productType: "Jewellery > Nose Pin",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Compact low-profile setting calibrated around 0.08 Carat Laboratory-Grown Diamond with secure Indian wire or screw-post fit confirmed during consultation.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful nose pin design featuring a minimal, low-profile diamond nose pin designed to stay comfortable through Indian daily wear, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-10T10:00:00.000Z"),
-    popularityScore: 5
+    popularityScore: 5,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "nose-pins",
+      "gold",
+      "yellow-gold",
+      "daily-wear",
+      "gifting",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "oval-laboratory-grown-diamond-stud-earrings",
@@ -1488,7 +2086,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-3.png"
     ],
-    description: "Oval laboratory-grown diamond stud earrings for a longer face-up look. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Oval Laboratory-Grown Diamond Stud Earrings features 1.20 Carat Total Laboratory-Grown Diamonds set in a soft, elongated oval shape that looks generous on the hand and catches light smoothly. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Yellow Gold",
       mainStone: "1.20 Carat Total Laboratory-Grown Diamonds",
@@ -1497,25 +2095,39 @@ export const jewelryItems = [
       clarity: "VS2",
       certification: "IGI report guidance",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
     },
     price: "₹1,85,000",
     priceValue: 185000,
     material: "Yellow Gold",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "18K",
+    certificationLab: "IGI report guidance",
+    metalHallmark: "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+    metalPurity: "Yellow Gold (14K or 18K confirmed at consultation)",
     style: "Stud",
     productType: "Earrings > Oval Stud",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Pair-matched diameter and balanced post geometry calibrated for 1.20 Carat Total Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
+    careInstructions: "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+    uniqueFeatures: "Thoughtful stud design featuring a soft, elongated oval shape that looks generous on the hand and catches light smoothly, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-03T10:00:00.000Z"),
-    popularityScore: 8
+    popularityScore: 8,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "earrings",
+      "gold",
+      "yellow-gold",
+      "oval-cut",
+      "studs",
+      "daily-wear",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "pear-drop-laboratory-grown-diamond-earrings",
@@ -1525,7 +2137,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-2.png"
     ],
-    description: "A consultation-led pear drop laboratory-grown diamond earrings designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Handcrafted in 18K Rose Gold, the Pear Drop Laboratory-Grown Diamond Earrings features 1.20 Carat Total Weight Pear Laboratory-Grown Diamonds set in a graceful teardrop pear shape that blends slimming length with bright sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
     details: {
       metal: "18K Rose Gold",
       mainStone: "1.20 Carat Total Weight Pear Laboratory-Grown Diamonds",
@@ -1533,23 +2145,40 @@ export const jewelryItems = [
       color: "F-G",
       clarity: "VS2",
       certification: "IGI Certified",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)"
     },
     price: "₹1,95,000",
     priceValue: 195000,
     material: "18K Rose Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Drop",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Pair-matched diameter and balanced post geometry calibrated for 1.20 Carat Total Weight Pear Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
+    careInstructions: "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+    uniqueFeatures: "Thoughtful drop design featuring a graceful teardrop pear shape that blends slimming length with bright sparkle, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 6,
     family: "diamond",
     subcategory: "earrings",
     madeToOrder: false,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified",
+    metalPurity: "18K Rose Gold",
+    metalHallmark: "BIS HUID Hallmarked 18K Gold (750 purity)",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "earrings",
+      "gold",
+      "rose-gold",
+      "18k-gold",
+      "pear-cut",
+      "drops",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "custom-anniversary-laboratory-grown-diamond-ring",
@@ -1559,7 +2188,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-2.png"
     ],
-    description: "A consultation-led custom anniversary laboratory-grown diamond ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Design your own Custom Anniversary Laboratory-Grown Diamond Ring with Dazzle India. Set with Client-selected Laboratory-Grown Diamonds in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Customizable: Platinum or 18K Gold",
       mainStone: "Client-selected Laboratory-Grown Diamonds",
@@ -1567,23 +2196,39 @@ export const jewelryItems = [
       color: "Client Choice",
       clarity: "Client Choice",
       certification: "IGI Certified where applicable",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum"
     },
     price: "Price Upon Request",
     priceValue: 0,
     material: "Customizable: Platinum or 18K Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Custom Anniversary Ring",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Bespoke proportions—carat dimensions, band profile, chain length, or wrist fit—are engineered to your brief and verified via 3D CAD drawings prior to casting.",
+    careInstructions: "Clean with lukewarm water and mild soap; schedule annual prong inspection at our studio.",
+    uniqueFeatures: "One-on-one help choosing your certified stone, a 3D design preview to approve before casting, Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum, and insured delivery anywhere in India.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 6,
     family: "diamond",
     subcategory: "custom",
     madeToOrder: true,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified where applicable",
+    metalPurity: "Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum",
+    metalHallmark: "Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "custom-jewellery",
+      "rings",
+      "gold",
+      "18k-gold",
+      "platinum",
+      "anniversary",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "custom-anniversary-pendant-consultation",
@@ -1591,7 +2236,7 @@ export const jewelryItems = [
     category: "custom",
     mainImage: "/images/products/emerald-pendant-1.png",
     additionalImages: [],
-    description: "Custom anniversary pendant consultation using a laboratory-grown diamond and selected metal finish. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Design your own Custom Anniversary Pendant Consultation with Dazzle India. Set with Client-selected Laboratory-Grown Diamond in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Client-selected 14K / 18K Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Custom 14K or 18K Gold",
       mainStone: "Client-selected Laboratory-Grown Diamond",
@@ -1600,25 +2245,34 @@ export const jewelryItems = [
       clarity: "Client selected",
       certification: "Certificate details shared before order",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum"
     },
     price: "Price Upon Request",
     priceValue: 0,
     material: "Customizable",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "Confirmed during consultation",
+    certificationLab: "Certificate details shared before order",
+    metalHallmark: "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum",
+    metalPurity: "Client-selected 14K / 18K Gold or Pt 950 Platinum",
     style: "Custom Pendant",
     productType: "Custom > Pendant",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Bespoke proportions—carat dimensions, band profile, chain length, or wrist fit—are engineered to your brief and verified via 3D CAD drawings prior to casting.",
+    careInstructions: "Store individually in a lined jewellery box; avoid chlorine and harsh abrasives, and schedule periodic setting checks.",
+    uniqueFeatures: "One-on-one help choosing your certified stone, a 3D design preview to approve before casting, BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum, and insured delivery anywhere in India.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-08T10:00:00.000Z"),
-    popularityScore: 6
+    popularityScore: 6,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "custom-jewellery",
+      "neckpieces",
+      "anniversary",
+      "gifting"
+    ]
   },
   {
     id: "custom-earring-suite-consultation",
@@ -1626,7 +2280,7 @@ export const jewelryItems = [
     category: "custom",
     mainImage: "/images/products/solitaire-round-2.png",
     additionalImages: [],
-    description: "Custom earring suite consultation for matched laboratory-grown diamond studs or occasion earrings. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Design your own Custom Earring Suite Consultation with Dazzle India. Set with Client-selected Laboratory-Grown Diamonds in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Client-selected 14K / 18K Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Custom 14K or 18K Gold",
       mainStone: "Client-selected Laboratory-Grown Diamonds",
@@ -1635,25 +2289,33 @@ export const jewelryItems = [
       clarity: "Client selected",
       certification: "Certificate details shared before order",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum"
     },
     price: "Price Upon Request",
     priceValue: 0,
     material: "Customizable",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "Confirmed during consultation",
+    certificationLab: "Certificate details shared before order",
+    metalHallmark: "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum",
+    metalPurity: "Client-selected 14K / 18K Gold or Pt 950 Platinum",
     style: "Custom Earrings",
     productType: "Custom > Earrings",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Bespoke proportions—carat dimensions, band profile, chain length, or wrist fit—are engineered to your brief and verified via 3D CAD drawings prior to casting.",
+    careInstructions: "Store individually in a lined jewellery box; avoid chlorine and harsh abrasives, and schedule periodic setting checks.",
+    uniqueFeatures: "One-on-one help choosing your certified stone, a 3D design preview to approve before casting, BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum, and insured delivery anywhere in India.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-09T10:00:00.000Z"),
-    popularityScore: 6
+    popularityScore: 6,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "custom-jewellery",
+      "rings",
+      "earrings"
+    ]
   },
   {
     id: "custom-engagement-ring",
@@ -1663,31 +2325,48 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-2.png"
     ],
-    description: "A Dazzle bespoke laboratory-grown diamond engagement ring with clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity discussion before purchase.",
+    description: "Design your own Bespoke Laboratory-Grown Diamond Engagement Ring with Dazzle India. Set with Client-selected Laboratory-Grown Diamond in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Customizable: Platinum or 18K Gold",
       mainStone: "Client-selected Laboratory-Grown Diamond",
-      cut: "Very Good to Excellent, confirm before purchase",
-      color: "Confirm from certificate before purchase",
-      clarity: "Confirm from certificate before purchase",
+      cut: "Very Good to Excellent (verified on IGI report before billing)",
+      color: "D–F / E–F range (exact grade verified on IGI report prior to confirmation)",
+      clarity: "VVS–VS eye-clean range (exact grade verified on IGI report prior to confirmation)",
       certification: "IGI Certified where applicable",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum"
     },
     price: "Price Upon Request",
     priceValue: 0,
     material: "Customizable: Platinum or 18K Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Custom",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals and impact. Store separately and request professional cleaning or inspection for prongs, clasps, and settings.",
-    uniqueFeatures: "Updated for transparent buying: full laboratory-grown diamond language, certificate discussion, metal clarity, and consultation-first quoting.",
+    dimensions: "Bespoke proportions—carat dimensions, band profile, chain length, or wrist fit—are engineered to your brief and verified via 3D CAD drawings prior to casting.",
+    careInstructions: "Clean with lukewarm water and mild soap; schedule annual prong inspection at our studio.",
+    uniqueFeatures: "One-on-one help choosing your certified stone, a 3D design preview to approve before casting, Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum, and insured delivery anywhere in India.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 9,
     family: "diamond",
     subcategory: "custom",
     madeToOrder: true,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified where applicable",
+    metalPurity: "Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum",
+    metalHallmark: "Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "custom-jewellery",
+      "rings",
+      "gold",
+      "18k-gold",
+      "platinum",
+      "engagement",
+      "bridal",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "custom-laboratory-grown-diamond-bridal-set",
@@ -1697,7 +2376,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-2.png"
     ],
-    description: "A consultation-led custom laboratory-grown diamond bridal set designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Design your own Custom Laboratory-Grown Diamond Bridal Set with Dazzle India. Set with Client-selected Laboratory-Grown Diamonds in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Customizable: 18K Gold or Platinum",
       mainStone: "Client-selected Laboratory-Grown Diamonds",
@@ -1705,23 +2384,38 @@ export const jewelryItems = [
       color: "Client Choice",
       clarity: "Client Choice",
       certification: "IGI Certified where applicable",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum"
     },
     price: "Price Upon Request",
     priceValue: 0,
     material: "Customizable: 18K Gold or Platinum",
     stoneType: "Laboratory-grown diamond",
     style: "Custom Bridal Set",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Bespoke proportions—carat dimensions, band profile, chain length, or wrist fit—are engineered to your brief and verified via 3D CAD drawings prior to casting.",
+    careInstructions: "Clean with lukewarm water and mild soap; schedule annual prong inspection at our studio.",
+    uniqueFeatures: "One-on-one help choosing your certified stone, a 3D design preview to approve before casting, Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum, and insured delivery anywhere in India.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 8,
     family: "diamond",
     subcategory: "custom",
     madeToOrder: true,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified where applicable",
+    metalPurity: "Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum",
+    metalHallmark: "Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "custom-jewellery",
+      "gold",
+      "18k-gold",
+      "platinum",
+      "bridal",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "custom-laboratory-grown-diamond-engagement-ring",
@@ -1731,7 +2425,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-2.png"
     ],
-    description: "A consultation-led custom laboratory-grown diamond engagement ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Design your own Custom Laboratory-Grown Diamond Engagement Ring with Dazzle India. Set with Client-selected Laboratory-Grown Diamond in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Customizable: Platinum or 18K Gold",
       mainStone: "Client-selected Laboratory-Grown Diamond",
@@ -1739,23 +2433,40 @@ export const jewelryItems = [
       color: "Client Choice",
       clarity: "Client Choice",
       certification: "IGI Certified where applicable",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum"
     },
     price: "Price Upon Request",
     priceValue: 0,
     material: "Customizable: Platinum or 18K Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Custom Ring",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Bespoke proportions—carat dimensions, band profile, chain length, or wrist fit—are engineered to your brief and verified via 3D CAD drawings prior to casting.",
+    careInstructions: "Clean with lukewarm water and mild soap; schedule annual prong inspection at our studio.",
+    uniqueFeatures: "One-on-one help choosing your certified stone, a 3D design preview to approve before casting, Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum, and insured delivery anywhere in India.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 10,
     family: "diamond",
     subcategory: "custom",
     madeToOrder: true,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified where applicable",
+    metalPurity: "Customizable: 14K / 18K BIS HUID Gold or Pt 950 Platinum",
+    metalHallmark: "Mandatory BIS HUID hallmarking on 14K/18K gold; Pt 950 purity stamp on platinum",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "custom-jewellery",
+      "rings",
+      "gold",
+      "18k-gold",
+      "platinum",
+      "engagement",
+      "bridal",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "custom-laboratory-grown-diamond-pendant",
@@ -1765,7 +2476,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-2.png"
     ],
-    description: "A consultation-led custom laboratory-grown diamond pendant designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+    description: "Design your own Custom Laboratory-Grown Diamond Pendant with Dazzle India. Set with Client-selected Laboratory-Grown Diamond in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Client-selected 14K / 18K Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Customizable: 14K or 18K Gold",
       mainStone: "Client-selected Laboratory-Grown Diamond",
@@ -1773,23 +2484,39 @@ export const jewelryItems = [
       color: "Client Choice",
       clarity: "Client Choice",
       certification: "IGI Certified where applicable",
-      growthMethod: "CVD or HPHT to be confirmed before purchase",
-      metalHallmark: "BIS hallmarking to be confirmed for gold settings"
+      growthMethod: "CVD or HPHT (disclosed on grading report prior to billing)",
+      metalHallmark: "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum"
     },
     price: "Price Upon Request",
     priceValue: 0,
     material: "Customizable: 14K or 18K Gold",
     stoneType: "Laboratory-grown diamond",
     style: "Custom Pendant",
-    dimensions: "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-    careInstructions: "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-    uniqueFeatures: "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+    dimensions: "Bespoke proportions—carat dimensions, band profile, chain length, or wrist fit—are engineered to your brief and verified via 3D CAD drawings prior to casting.",
+    careInstructions: "Store individually in a lined jewellery box; avoid chlorine and harsh abrasives, and schedule periodic setting checks.",
+    uniqueFeatures: "One-on-one help choosing your certified stone, a 3D design preview to approve before casting, BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum, and insured delivery anywhere in India.",
     dateAdded: new Date("2026-06-14T12:00:00.000Z"),
     popularityScore: 7,
     family: "diamond",
     subcategory: "custom",
     madeToOrder: true,
-    leadTime: "7-21 days after design and payment confirmation"
+    leadTime: "7-21 days after design and payment confirmation",
+    diamondOrigin: "Laboratory-grown diamond",
+    certificationLab: "IGI Certified where applicable",
+    metalPurity: "Client-selected 14K / 18K Gold or Pt 950 Platinum",
+    metalHallmark: "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum",
+    tags: [
+      "diamonds",
+      "jewellery",
+      "custom-jewellery",
+      "neckpieces",
+      "gold",
+      "18k-gold",
+      "14k-gold",
+      "gifting",
+      "igi-certified",
+      "bis-hallmarked"
+    ]
   },
   {
     id: "custom-oval-engagement-ring-consultation",
@@ -1799,7 +2526,7 @@ export const jewelryItems = [
     additionalImages: [
       "/images/products/solitaire-round-4.png"
     ],
-    description: "Custom consultation for an oval laboratory-grown diamond engagement ring with selected metal and certificate details. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Design your own Custom Oval Engagement Ring Consultation with Dazzle India. Set with Client-selected Oval Laboratory-Grown Diamond in a soft, elongated oval shape that looks generous on the hand and catches light smoothly, this custom piece is handcrafted in Client-selected 14K / 18K Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Custom 14K or 18K Gold",
       mainStone: "Client-selected Oval Laboratory-Grown Diamond",
@@ -1808,25 +2535,35 @@ export const jewelryItems = [
       clarity: "Client selected",
       certification: "Certificate details shared before order",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum"
     },
     price: "Price Upon Request",
     priceValue: 0,
     material: "Customizable",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "Confirmed during consultation",
+    certificationLab: "Certificate details shared before order",
+    metalHallmark: "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum",
+    metalPurity: "Client-selected 14K / 18K Gold or Pt 950 Platinum",
     style: "Custom Ring",
     productType: "Custom > Engagement Ring",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Bespoke proportions—carat dimensions, band profile, chain length, or wrist fit—are engineered to your brief and verified via 3D CAD drawings prior to casting.",
+    careInstructions: "Store individually in a lined jewellery box; avoid chlorine and harsh abrasives, and schedule periodic setting checks.",
+    uniqueFeatures: "One-on-one help choosing your certified stone, a 3D design preview to approve before casting, BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum, and insured delivery anywhere in India.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-06T10:00:00.000Z"),
-    popularityScore: 8
+    popularityScore: 8,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "custom-jewellery",
+      "rings",
+      "oval-cut",
+      "engagement",
+      "bridal"
+    ]
   },
   {
     id: "custom-tennis-bracelet-consultation",
@@ -1834,7 +2571,7 @@ export const jewelryItems = [
     category: "custom",
     mainImage: "/images/products/bracelet1.png",
     additionalImages: [],
-    description: "Custom consultation for a laboratory-grown diamond tennis bracelet built to preferred carat range and metal purity. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+    description: "Design your own Custom Tennis Bracelet Consultation with Dazzle India. Set with Client-selected Laboratory-Grown Diamonds in a continuous, smoothly linked diamond line designed to stay flat on the wrist without flipping, this custom piece is handcrafted in Client-selected 14K / 18K Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
     details: {
       metal: "Custom 14K or 18K Gold",
       mainStone: "Client-selected Laboratory-Grown Diamonds",
@@ -1843,24 +2580,34 @@ export const jewelryItems = [
       clarity: "Client selected",
       certification: "Certificate details shared before order",
       growthMethod: "CVD or HPHT confirmed during consultation",
-      certificateNumber: "Shared when the selected stone is reserved"
+      certificateNumber: "Shared when the selected stone is reserved",
+      metalHallmark: "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum"
     },
     price: "Price Upon Request",
     priceValue: 0,
     material: "Customizable",
     stoneType: "Laboratory-grown diamond",
     diamondOrigin: "Laboratory-grown diamond",
-    certificationLab: "IGI or equivalent report guidance",
-    metalHallmark: "BIS hallmarking guidance for gold jewellery",
-    metalPurity: "Confirmed during consultation",
+    certificationLab: "Certificate details shared before order",
+    metalHallmark: "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum",
+    metalPurity: "Client-selected 14K / 18K Gold or Pt 950 Platinum",
     style: "Custom Bracelet",
     productType: "Custom > Tennis Bracelet",
-    dimensions: "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-    careInstructions: "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-    uniqueFeatures: "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+    dimensions: "Bespoke proportions—carat dimensions, band profile, chain length, or wrist fit—are engineered to your brief and verified via 3D CAD drawings prior to casting.",
+    careInstructions: "Store individually in a lined jewellery box; avoid chlorine and harsh abrasives, and schedule periodic setting checks.",
+    uniqueFeatures: "One-on-one help choosing your certified stone, a 3D design preview to approve before casting, BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum, and insured delivery anywhere in India.",
     leadTime: "7-21 days after specification approval",
     madeToOrder: true,
     dateAdded: new Date("2026-06-07T10:00:00.000Z"),
-    popularityScore: 6
+    popularityScore: 6,
+    tags: [
+      "diamonds",
+      "jewellery",
+      "custom-jewellery",
+      "bracelets",
+      "tennis-bracelets",
+      "bridal",
+      "anniversary"
+    ]
   }
 ];

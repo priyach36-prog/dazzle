@@ -1,66 +1,137 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DiamondTaxonomyNav from '../components/DiamondTaxonomyNav.astro';
-import TrustLedger from '../components/TrustLedger.astro';
-import ConsultationPath from '../components/ConsultationPath.astro';
-import MerchantTrustChecklist from '../components/MerchantTrustChecklist.astro';
+import BreadcrumbStructuredData from '../components/BreadcrumbStructuredData.astro';
 import FaqStructuredData from '../components/FaqStructuredData.astro';
-import LocalServiceStructuredData from '../components/LocalServiceStructuredData.astro';
+import TrustLedger from '../components/TrustLedger.astro';
+import LeadCapturePanel from '../components/LeadCapturePanel.astro';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Policies', path: '/policies/' },
+  { name: 'Return, Exchange & Resizing Policy', path: '/return-exchange-policy/' },
+];
+
 const faqs = [
   {
-    "question": "Why does Dazzle use the full phrase laboratory-grown diamond?",
-    "answer": "Clear origin disclosure helps buyers understand what they are shortlisting and keeps the catalogue aligned with transparent jewellery selling."
+    question: 'What is the inspection and return window for standard Dazzle catalogue designs?',
+    answer:
+      'Eligible standard catalogue designs that remain unworn, unaltered, and complete with original security tag, tax invoice, jewellery box, and original IGI certificate qualify for a 7-day post-delivery inspection and return or exchange window.',
   },
   {
-    "question": "Can I ask for certificate details before paying?",
-    "answer": "Yes. Certificate, metal purity, lead time, and policy terms should be confirmed before advance payment."
+    question: 'Are custom-designed or engraved pieces eligible for standard returns?',
+    answer:
+      'No. Bespoke commissions, custom-sourced stones, engraved items, and specially modified ring profiles are engineered exclusively to your approved specification and are non-returnable once stone sourcing or casting commences—except in the event of verified manufacturing defect or specification discrepancy.',
   },
   {
-    "question": "Is every item ready to ship?",
-    "answer": "Many Dazzle pieces should be treated as made-to-order or availability-confirmed designs. The consultation step confirms final availability."
-  }
+    question: 'Can my solitaire or halo ring be resized after delivery?',
+    answer:
+      'Most solitaire, cathedral, and half-pavé rings can be resized by up to ±2 Indian ring sizes without compromising prong tension. Full eternity bands and certain tension settings cannot be resized conventionally; eligibility is documented before purchase.',
+  },
 ];
 ---
-<BaseLayout title="Return and Exchange Policy" description="Return, exchange, resizing, and custom-order policy guidance for Dazzle laboratory-grown diamond jewellery.">
+<BaseLayout
+  title="Return, Exchange & Ring Resizing Policy"
+  description="Clear Indian fine-jewellery return, exchange, quality-inspection, and ring resizing terms for Dazzle (mydazzle.in) standard catalogue and bespoke laboratory-grown diamond pieces."
+>
+  <BreadcrumbStructuredData items={breadcrumbs} />
   <FaqStructuredData items={faqs} />
-  <LocalServiceStructuredData name="Return and Exchange Policy" />
-  <main class="container strategic-page">
-    <section class="strategic-hero">
-      <p class="strategic-kicker">Dazzle guide</p>
-      <h1>Return and exchange policy</h1>
-      <p>High-value jewellery buyers need policy terms before paying an advance.</p>
-      <div class="strategic-actions">
-        <a href="/collections/" class="btn">Browse catalogue</a>
-        <a href="/contact/" class="btn btn-outline">Start consultation</a>
+
+  <div class="container policy-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        {breadcrumbs.map((crumb, index) => (
+          <li>
+            {index < breadcrumbs.length - 1 ? <a href={crumb.path}>{crumb.name}</a> : <span>{crumb.name}</span>}
+            {index < breadcrumbs.length - 1 && <span class="separator">/</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <section class="policy-hero">
+      <p class="policy-kicker">Dazzle India · Post-Delivery Assurance</p>
+      <h1>Return, Exchange &amp; Ring Resizing Policy</h1>
+      <p>
+        Every buyer deserves clear, unambiguous post-delivery protections before paying an advance. Dazzle distinguishes transparently between standard catalogue designs eligible for our 7-day inspection window and bespoke pieces crafted exclusively to custom specifications.
+      </p>
+      <div class="policy-actions">
+        <a href="/custom-order-policy/" class="btn">Read Bespoke Order Policy</a>
+        <a href="/contact/" class="btn btn-outline">Clarify Terms Before Ordering</a>
       </div>
     </section>
-    <section class="content-block"><h2>Ready design items</h2><p>If a ready item is eligible for exchange, state the inspection window, condition requirements, and exclusions.</p></section>
-<section class="content-block"><h2>Custom orders</h2><p>Custom-made jewellery should have separate terms because it is produced to buyer specification.</p></section>
-<section class="content-block"><h2>Resizing</h2><p>Ring resizing eligibility should be confirmed by design type, metal, and setting style.</p></section>
+
+    <article class="content-block">
+      <h2>1. 7-Day Inspection &amp; Return Window (Standard Catalogue Pieces)</h2>
+      <p>
+        Standard, non-customised catalogue pieces delivered within India are eligible for return or exchange within <strong>7 calendar days of verified delivery</strong>, provided the piece is completely unworn, unaltered, and free from scratches, setting impact, or third-party jeweller tampering.
+      </p>
+      <p>
+        All return requests must include the original tax invoice, tamper-evident security tag intact, presentation box, and original physical IGI grading certificate (if issued). Upon receipt via our insured reverse-pickup procedure and completion of gemological verification at our desk, approved refunds are initiated within 7–10 business days via original bank transfer or UPI channel.
+      </p>
+    </article>
+
+    <article class="content-block">
+      <h2>2. Bespoke, Made-to-Order &amp; Personalised Commissions</h2>
+      <p>
+        Bespoke jewellery crafted to custom 3D CAD drawings, specially sourced diamond shapes or carat weights, engraved shanks, and modified chain or wrist lengths are produced solely to the buyer’s signed specification sheet and are <strong>not eligible for change-of-mind returns</strong> once stone reservation or casting begins.
+      </p>
+      <p>
+        If any delivered piece—standard or bespoke—exhibits a verified manufacturing defect, transit damage documented at handover, or material deviation from the approved written specification sheet, Dazzle remedies, remakes, or refunds the piece at zero cost to the client.
+      </p>
+    </article>
+
+    <article class="content-block">
+      <h2>3. Prong-Safe Ring Resizing &amp; Fit Adjustments</h2>
+      <p>
+        Solitaire, cathedral, bezel, and partial-pavé rings in 14K/18K gold or Pt 950 platinum are typically eligible for precision resizing within ±2 Indian ring sizes. Full eternity bands and continuous pavé shanks cannot be cut without disturbing stone alignment; for those silhouettes, accurate pre-order ring sizing is verified during consultation.
+      </p>
+    </article>
+
+    <article class="content-block">
+      <h2>4. Transparent Policy on Resale &amp; Exchange Value</h2>
+      <p>
+        Dazzle positions laboratory-grown diamond jewellery honestly as enduring wearable fine jewellery rather than a speculative financial instrument. Any future exchange or metal-upgrade assessment is quoted transparently on prevailing gold or platinum weight value and inspection condition, with all governing terms stated clearly in writing on your invoice.
+      </p>
+    </article>
+
     <TrustLedger compact={true} />
-    <section class="faq-block">
-      <h2>Buyer questions</h2>
+
+    <section class="faq-block" aria-labelledby="return-faq-title">
+      <h2 id="return-faq-title">Return &amp; Resizing Questions</h2>
       <div class="faq-grid">
-        {faqs.map((item) => (<article><h3>{item.question}</h3><p>{item.answer}</p></article>))}
+        {faqs.map((item) => (
+          <article>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
       </div>
     </section>
-  </main>
+
+    <LeadCapturePanel title="Confirm return or resizing eligibility for a specific design" productName="Return and Exchange Policy" />
+  </div>
 </BaseLayout>
+
 <style>
-  .strategic-page{padding-bottom:4rem}
-  .strategic-hero{margin:2rem 0;padding:clamp(2rem,6vw,4rem);border-radius:28px;background:radial-gradient(circle at 20% 20%,rgba(244,223,189,.22),transparent 32%),linear-gradient(135deg,#2b2624,#4b4038);color:#fffaf4}
-  .strategic-kicker{margin:0 0 .5rem;color:#f4dfbd;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-  .strategic-hero h1{max-width:920px;margin:0 0 1rem;color:#fffaf4;font-size:clamp(2.3rem,6vw,4.8rem);line-height:1}
-  .strategic-hero p:not(.strategic-kicker){max-width:820px;margin:0 0 1.5rem;color:rgba(255,250,244,.86);font-size:1.1rem;line-height:1.75}
-  .strategic-actions{display:flex;flex-wrap:wrap;gap:.85rem}
-  .strategic-actions .btn-outline{border-color:rgba(244,223,189,.8);color:#f4dfbd}
-  .strategic-actions .btn-outline:hover{background:#f4dfbd;color:#2b2624}
-  .content-block{margin:1rem 0;padding:1.5rem;border:1px solid rgba(176,160,140,.22);border-radius:20px;background:#fff}
-  .content-block h2{margin:0 0 .65rem;color:#3b332e}
-  .content-block p{margin:0;color:#665b52;line-height:1.75}
-  .faq-block{margin:3rem 0}
-  .faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
-  .faq-grid article{padding:1rem;border:1px solid rgba(176,160,140,.22);border-radius:18px;background:#fffaf4}
-  .faq-grid h3{margin:0 0 .45rem;color:#3b332e}
-  .faq-grid p{margin:0;color:#665b52;line-height:1.6}
+  .policy-page { padding-bottom: 4rem; }
+  .breadcrumbs { margin: 1.25rem 0; color: #7b7169; font-size: 0.9rem; }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .separator { color: #b7aaa0; margin-left: 0.35rem; }
+  .policy-hero { margin: 1rem 0 2rem; padding: clamp(2rem, 5vw, 3.5rem); border-radius: 24px; background: radial-gradient(circle at 20% 20%, rgba(244,223,189,.22), transparent 32%), linear-gradient(135deg, #2b2624, #4b4038); color: #fffaf4; }
+  .policy-kicker { margin: 0 0 .5rem; color: #f4dfbd; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .policy-hero h1 { max-width: 900px; margin: 0 0 1rem; color: #fffaf4; font-size: clamp(2.1rem, 5vw, 3.8rem); line-height: 1.06; }
+  .policy-hero p:not(.policy-kicker) { max-width: 820px; margin: 0 0 1.5rem; color: rgba(255,250,244,.88); font-size: 1.06rem; line-height: 1.75; }
+  .policy-actions { display: flex; flex-wrap: wrap; gap: .85rem; }
+  .policy-actions .btn-outline { border-color: rgba(244,223,189,.8); color: #f4dfbd; }
+  .policy-actions .btn-outline:hover { background: #f4dfbd; color: #2b2624; }
+  .content-block { margin: 1.15rem 0; padding: clamp(1.35rem, 3vw, 2rem); border: 1px solid rgba(176,160,140,.22); border-radius: 18px; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.04); }
+  .content-block h2 { margin: 0 0 .7rem; color: #3b332e; font-size: 1.4rem; }
+  .content-block p { margin: 0 0 .9rem; color: #554c45; line-height: 1.8; font-size: 1.02rem; }
+  .content-block p:last-child { margin-bottom: 0; }
+  .faq-block { margin: 2.5rem 0; }
+  .faq-block h2 { color: #3b332e; margin-bottom: 1rem; }
+  .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .faq-grid article { padding: 1.25rem; border: 1px solid rgba(176,160,140,.24); border-radius: 16px; background: #fffaf4; }
+  .faq-grid h3 { margin: 0 0 .5rem; color: #3b332e; font-size: 1.08rem; }
+  .faq-grid p { margin: 0; color: #5e534a; line-height: 1.68; }
 </style>

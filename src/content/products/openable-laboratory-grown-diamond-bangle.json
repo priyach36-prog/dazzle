@@ -4,7 +4,7 @@
   "category": "bracelets",
   "mainImage": "/images/products/bracelet1.png",
   "additionalImages": [],
-  "description": "A consultation-led openable laboratory-grown diamond bangle designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+  "description": "Handcrafted in 18K Rose Gold, the Openable Laboratory-Grown Diamond Bangle features 1.50 Carat Total Weight Laboratory-Grown Diamonds set in a hinged oval bangle that slips on easily and locks securely with a hidden safety clasp. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
   "details": {
     "metal": "18K Rose Gold",
     "mainStone": "1.50 Carat Total Weight Laboratory-Grown Diamonds",
@@ -12,21 +12,36 @@
     "color": "F-G",
     "clarity": "VS2",
     "certification": "IGI Certified",
-    "growthMethod": "CVD or HPHT to be confirmed before purchase",
-    "metalHallmark": "BIS hallmarking to be confirmed for gold settings"
+    "growthMethod": "CVD or HPHT (disclosed on grading report prior to billing)",
+    "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)"
   },
-  "price": "\u20b92,45,000",
+  "price": "₹2,45,000",
   "priceValue": 245000,
   "material": "18K Rose Gold",
   "stoneType": "Laboratory-grown diamond",
   "style": "Bangle",
-  "dimensions": "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-  "careInstructions": "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-  "uniqueFeatures": "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+  "dimensions": "Tailored to your exact wrist circumference (typically 6.25 to 7.25 inches) with double-safety box clasp engineering suited for 1.50 Carat Total Weight Laboratory-Grown Diamonds.",
+  "careInstructions": "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+  "uniqueFeatures": "Thoughtful bangle design featuring a hinged oval bangle that slips on easily and locks securely with a hidden safety clasp, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
   "dateAdded": "2026-06-14T12:00:00Z",
   "popularityScore": 6,
   "family": "diamond",
   "subcategory": "bracelets",
   "madeToOrder": false,
-  "leadTime": "7-21 days after design and payment confirmation"
+  "leadTime": "7-21 days after design and payment confirmation",
+  "diamondOrigin": "Laboratory-grown diamond",
+  "certificationLab": "IGI Certified",
+  "metalPurity": "18K Rose Gold",
+  "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)",
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "bracelets",
+    "gold",
+    "rose-gold",
+    "18k-gold",
+    "gifting",
+    "igi-certified",
+    "bis-hallmarked"
+  ]
 }

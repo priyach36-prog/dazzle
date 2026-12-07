@@ -6,7 +6,7 @@
   "additionalImages": [
     "/images/products/emerald-pendant-2.png"
   ],
-  "description": "A consultation-led round bezel laboratory-grown diamond pendant designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+  "description": "Handcrafted in 18K Yellow Gold, the Round Bezel Laboratory-Grown Diamond Pendant features 0.50 Carat Round Laboratory-Grown Diamond set in a smooth full-rim bezel setting that wraps around the diamond edge so it never snags on clothes. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
   "details": {
     "metal": "18K Yellow Gold",
     "mainStone": "0.50 Carat Round Laboratory-Grown Diamond",
@@ -14,21 +14,39 @@
     "color": "F-G",
     "clarity": "VS1",
     "certification": "IGI Certified",
-    "growthMethod": "CVD or HPHT to be confirmed before purchase",
-    "metalHallmark": "BIS hallmarking to be confirmed for gold settings"
+    "growthMethod": "CVD or HPHT (disclosed on grading report prior to billing)",
+    "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)"
   },
-  "price": "\u20b995,000",
+  "price": "₹95,000",
   "priceValue": 95000,
   "material": "18K Yellow Gold",
   "stoneType": "Laboratory-grown diamond",
   "style": "Bezel Pendant",
-  "dimensions": "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-  "careInstructions": "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-  "uniqueFeatures": "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+  "dimensions": "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.50 Carat Round Laboratory-Grown Diamond; exact pendant drop dimensions are confirmed in writing before dispatch.",
+  "careInstructions": "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+  "uniqueFeatures": "Thoughtful bezel pendant design featuring a smooth full-rim bezel setting that wraps around the diamond edge so it never snags on clothes, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
   "dateAdded": "2026-06-14T12:00:00Z",
   "popularityScore": 9,
   "family": "diamond",
   "subcategory": "necklaces",
   "madeToOrder": false,
-  "leadTime": "7-21 days after design and payment confirmation"
+  "leadTime": "7-21 days after design and payment confirmation",
+  "diamondOrigin": "Laboratory-grown diamond",
+  "certificationLab": "IGI Certified",
+  "metalPurity": "18K Yellow Gold",
+  "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)",
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "neckpieces",
+    "gold",
+    "yellow-gold",
+    "18k-gold",
+    "round-cut",
+    "bezel",
+    "daily-wear",
+    "gifting",
+    "igi-certified",
+    "bis-hallmarked"
+  ]
 }

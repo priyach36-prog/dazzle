@@ -1,31 +1,102 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ComplianceNote from '../components/ComplianceNote.astro';
+import ConsultationPath from '../components/ConsultationPath.astro';
 import LeadCapturePanel from '../components/LeadCapturePanel.astro';
 import ProductTreeNav from '../components/ProductTreeNav.astro';
+import TagBrowseBar from '../components/TagBrowseBar.astro';
 import { trustPillars } from '../data/brandTrust.js';
+import { businessContact } from '../data/businessContact.js';
 import { jewelryItems } from '../data/jewelry.js';
 
-const featured = jewelryItems.slice().sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0)).slice(0, 8);
+const featured = jewelryItems
+  .slice()
+  .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0))
+  .slice(0, 8);
+
+const heroHighlightImage = featured[0]?.mainImage || '/images/products/solitaire-round-1.png';
+
+const editorialGuides = [
+  {
+    kicker: 'Essential Guide · 2,000+ Words',
+    title: 'Laboratory-Grown Diamond Buying Guide for India',
+    summary:
+      'A clear, step-by-step handbook on choosing diamond cut, checking IGI certificates online, verifying BIS HUID gold hallmarks, and avoiding common jewellery traps.',
+    href: '/laboratory-grown-diamond-buying-guide/',
+  },
+  {
+    kicker: 'Certification Explained · 2,000+ Words',
+    title: 'IGI Certification & Laser Inscription Verification',
+    summary:
+      'Learn how to read every section of an IGI report—from CVD and HPHT growth notes to 4Cs grades and microscopic girdle numbers.',
+    href: '/igi-certified-laboratory-grown-diamonds/',
+  },
+  {
+    kicker: 'Honest Comparison · 2,000+ Words',
+    title: 'Laboratory-Grown vs. Natural Diamonds',
+    summary:
+      'A straightforward, hype-free comparison of sparkle, hardness, Indian pricing in INR, everyday durability, and honest resale facts.',
+    href: '/laboratory-grown-vs-natural-diamonds/',
+  },
+  {
+    kicker: 'Local Studio · 2,000+ Words',
+    title: 'Buying Diamonds in Bhagalpur & Across Bihar',
+    summary:
+      'Meet our Bhagalpur desk by private appointment or consult over WhatsApp and video from anywhere in India with fully insured delivery.',
+    href: '/laboratory-grown-diamonds-in-bhagalpur/',
+  },
+];
 ---
-<BaseLayout title="Certified Laboratory-Grown Diamond Jewellery" description="Dazzle offers consultation-led laboratory-grown diamond rings, pendants, earrings, bracelets, and custom jewellery with certification and metal clarity.">
+<BaseLayout
+  title="Certified Laboratory-Grown Diamond Jewellery in India"
+  description="Dazzle (mydazzle.in) is an independent Indian jewellery house for IGI-certified laboratory-grown diamond rings, neckpieces, earrings, bracelets, and custom designs in BIS-hallmarked gold and platinum."
+  image={heroHighlightImage}
+  preloadImage={heroHighlightImage}
+  isHomepage={true}
+>
   <section class="home-hero">
     <div class="container home-hero-grid">
       <div class="home-hero-copy">
-        <p class="hero-kicker">Certified laboratory-grown diamond jewellery</p>
-        <h1>Diamond jewellery with clear origin, certification guidance, and patient consultation.</h1>
-        <p>Browse rings, pendants, earrings, bracelets, and custom designs. Use the catalogue as a starting point, then confirm specifications, certification, metal purity, quote, and timeline before purchase.</p>
+        <p class="hero-kicker">Dazzle India · IGI Certified &amp; BIS HUID Hallmarked</p>
+        <h1>Fine laboratory-grown diamond jewellery, chosen calmly and honestly.</h1>
+        <p>
+          Welcome to <strong>Dazzle (mydazzle.in)</strong>—an independent Indian diamond jewellery house based in Bhagalpur, Bihar, serving families across India. Whether you are looking for an engagement ring, a gold neckpiece, everyday diamond studs, a tennis bracelet, or a custom design, we share real IGI certificate details, BIS-hallmarked gold or platinum purity, and clear Indian Rupee (INR) quotes in writing before you pay.
+        </p>
         <div class="hero-actions">
-          <a href="/collections/" class="btn">Browse Catalogue</a>
+          <a href="/collections/" class="btn">Explore the Catalogue</a>
+          <a href="/tags/" class="btn btn-outline">Browse by Tag</a>
           <a href="/laboratory-grown-diamond-buying-guide/" class="btn btn-outline">Read Buying Guide</a>
         </div>
+        <dl class="hero-metrics" aria-label="Dazzle India credentials">
+          <div>
+            <dt>Honest Origin</dt>
+            <dd>100% Disclosed Laboratory-Grown</dd>
+          </div>
+          <div>
+            <dt>Verified Quality</dt>
+            <dd>IGI Reports &amp; BIS HUID Gold</dd>
+          </div>
+          <div>
+            <dt>Direct Desk</dt>
+            <dd>{businessContact.displayPhone} · Insured Pan-India</dd>
+          </div>
+        </dl>
       </div>
-      <div class="hero-card-stack">
-        {featured.slice(0, 3).map((item) => (
+
+      <div class="hero-card-stack" aria-label="Featured Dazzle pieces">
+        {featured.slice(0, 3).map((item, index) => (
           <a class="mini-product-card" href={`/collections/${item.category}/${item.id}/`}>
-            <img src={item.mainImage} alt={item.name} loading="eager" />
-            <span>{item.name}</span>
-            <strong>{item.price}</strong>
+            <img
+              src={item.mainImage}
+              alt={item.name}
+              width="88"
+              height="76"
+              loading="eager"
+              fetchpriority={index === 0 ? 'high' : 'auto'}
+              decoding="async"
+            />
+            <span class="mini-product-name">{item.name}</span>
+            <strong class="mini-product-price">{item.price} · {item.material}</strong>
           </a>
         ))}
       </div>
@@ -34,27 +105,76 @@ const featured = jewelryItems.slice().sort((a, b) => (b.popularityScore || 0) - 
 
   <section class="container mt-4">
     <ComplianceNote />
+    <TagBrowseBar />
   </section>
 
-  <section class="container trust-grid-section">
-    <p class="section-kicker">Trust before transaction</p>
-    <h2>Built for high-consideration jewellery buying</h2>
+  <section class="container trust-grid-section" aria-labelledby="verification-standard-title">
+    <p class="section-kicker">How Dazzle Works</p>
+    <h2 id="verification-standard-title">Clear facts first, zero sales pressure</h2>
+    <p class="section-lead">
+      Buying diamond jewellery should feel reassuring, never rushed. Every piece you shortlist with Dazzle is backed by four straightforward promises before you confirm your order.
+    </p>
     <div class="trust-grid">
       {trustPillars.map((pillar) => (
-        <article><h3>{pillar.title}</h3><p>{pillar.text}</p></article>
+        <article>
+          <h3>{pillar.title}</h3>
+          <p>{pillar.text}</p>
+        </article>
       ))}
     </div>
   </section>
 
-  <section class="container featured-section">
-    <p class="section-kicker">Featured catalogue</p>
-    <h2>A broader starting selection</h2>
+  <section class="container featured-section" aria-labelledby="featured-catalogue-title">
+    <p class="section-kicker">Signature Shortlist</p>
+    <h2 id="featured-catalogue-title">Curated laboratory-grown diamond designs in INR</h2>
+    <p class="section-lead">
+      Begin with a signature solitaire ring, halo setting, architectural pendant, matched stud pair, or tennis bracelet—then tailor carat weight, colour, clarity, and metal purity during consultation.
+    </p>
     <div class="featured-grid">
       {featured.map((item) => (
         <article class="featured-card">
           <a href={`/collections/${item.category}/${item.id}/`}>
-            <img src={item.mainImage} alt={item.name} loading="lazy" />
-            <div><p>{item.category} · {item.material}</p><h3>{item.name}</h3><strong>{item.price}</strong></div>
+            <img
+              src={item.mainImage}
+              alt={item.name}
+              width="360"
+              height="220"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <p>{item.category} · {item.material}</p>
+              <h3>{item.name}</h3>
+              <strong>{item.price}</strong>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+    <div class="section-cta-row">
+      <a href="/collections/" class="btn">View All {jewelryItems.length} Designs</a>
+      <a href="/custom-laboratory-grown-diamond-jewellery/" class="btn btn-outline">Commission a Bespoke Design</a>
+    </div>
+  </section>
+
+  <section class="container">
+    <ConsultationPath />
+  </section>
+
+  <section class="container guides-section" aria-labelledby="editorial-guides-title">
+    <p class="section-kicker">Gemological Authority</p>
+    <h2 id="editorial-guides-title">Research before you shortlist</h2>
+    <p class="section-lead">
+      Our editorial desk publishes independent, plain-language references tailored to Indian fine-jewellery buyers—covering grading reports, hallmark verification, metal longevity, and local consultation.
+    </p>
+    <div class="guides-grid">
+      {editorialGuides.map((guide) => (
+        <article class="guide-card">
+          <a href={guide.href}>
+            <p class="guide-kicker">{guide.kicker}</p>
+            <h3>{guide.title}</h3>
+            <p class="guide-summary">{guide.summary}</p>
+            <span class="guide-link">Read the full reference →</span>
           </a>
         </article>
       ))}
@@ -62,35 +182,52 @@ const featured = jewelryItems.slice().sort((a, b) => (b.popularityScore || 0) - 
   </section>
 
   <section class="container"><ProductTreeNav /></section>
-  <section class="container"><LeadCapturePanel title="Planning a ring, pendant, earring, bracelet, or custom piece?" /></section>
+  <section class="container">
+    <LeadCapturePanel title="Commission a bespoke ring, solitaire pendant, earring pair, or bridal suite" />
+  </section>
 </BaseLayout>
 
 <style>
-  .home-hero { background: radial-gradient(circle at 20% 20%, rgba(176,160,140,.22), transparent 34%), linear-gradient(135deg, #221f1f 0%, #3a3431 50%, #fffaf4 50%, #f7efe5 100%); color: #fff; overflow: hidden; }
-  .home-hero-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 2rem; align-items: center; min-height: 640px; padding-top: 4rem; padding-bottom: 4rem; }
+  .home-hero { background: radial-gradient(circle at 20% 20%, rgba(176,160,140,.22), transparent 34%), linear-gradient(135deg, #221f1f 0%, #3a3431 54%, #fffaf4 54%, #f7efe5 100%); color: #fff; overflow: hidden; }
+  .home-hero-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 2rem; align-items: center; min-height: 620px; padding-top: 3.5rem; padding-bottom: 3.5rem; }
   .home-hero-copy { max-width: 780px; }
-  .hero-kicker, .section-kicker { margin: 0 0 .45rem; color: #d7c4aa; font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-  .section-kicker { color: #A0907C; text-align: center; }
-  .home-hero h1 { margin: 0 0 1rem; color: #fff; font-size: clamp(2.5rem, 6vw, 5rem); line-height: .98; }
-  .home-hero-copy > p:not(.hero-kicker) { max-width: 700px; color: rgba(255,255,255,.88); font-size: 1.15rem; line-height: 1.75; margin: 0 0 1.5rem; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; }
-  .home-hero .btn-outline { color: #fff; border-color: rgba(255,255,255,.5); }
+  .hero-kicker, .section-kicker { margin: 0 0 .5rem; color: #e6d2b5; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .section-kicker { color: #8c7356; text-align: center; }
+  .home-hero h1 { margin: 0 0 1.1rem; color: #fff; font-size: clamp(2.35rem, 5.4vw, 4.4rem); line-height: 1.04; }
+  .home-hero-copy > p:not(.hero-kicker) { max-width: 680px; color: rgba(255,255,255,.9); font-size: 1.08rem; line-height: 1.75; margin: 0 0 1.5rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.65rem; }
+  .home-hero .btn-outline { color: #fff; border-color: rgba(255,255,255,.55); }
+  .home-hero .btn-outline:hover { background: #fff; color: #221f1f; border-color: #fff; }
+  .hero-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .85rem; margin: 0; padding-top: 1.1rem; border-top: 1px solid rgba(244,223,189,.25); }
+  .hero-metrics dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: #e6d2b5; font-weight: 700; margin-bottom: .15rem; }
+  .hero-metrics dd { margin: 0; font-size: .92rem; color: #fff; font-weight: 700; }
   .hero-card-stack { display: grid; gap: .9rem; }
-  .mini-product-card { display: grid; grid-template-columns: 88px 1fr; gap: .8rem; align-items: center; background: rgba(255,255,255,.92); border-radius: 16px; padding: .65rem; color: #3d3631; text-decoration: none; box-shadow: 0 18px 44px rgba(0,0,0,.18); }
+  .mini-product-card { display: grid; grid-template-columns: 88px 1fr; gap: .3rem .85rem; align-items: center; background: rgba(255,255,255,.96); border: 1px solid rgba(176,160,140,.25); border-radius: 16px; padding: .7rem; color: #3d3631; text-decoration: none; box-shadow: 0 18px 44px rgba(0,0,0,.18); transition: transform .2s ease; }
+  .mini-product-card:hover { transform: translateY(-2px); text-decoration: none; }
   .mini-product-card img { width: 88px; height: 76px; object-fit: cover; border-radius: 12px; grid-row: span 2; }
-  .mini-product-card span { font-weight: 700; }
-  .mini-product-card strong { color: #8c795f; }
-  .trust-grid-section, .featured-section { text-align: center; }
-  .trust-grid, .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1rem; margin-top: 1.25rem; text-align: left; }
-  .trust-grid article { background: #fff; border-radius: 18px; padding: 1.25rem; border: 1px solid rgba(176,160,140,.24); box-shadow: 0 8px 24px rgba(0,0,0,.04); }
-  .trust-grid h3 { color: #5d5149; }
-  .trust-grid p { color: #666; margin: 0; line-height: 1.65; }
-  .featured-card { overflow: hidden; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+  .mini-product-name { font-weight: 700; line-height: 1.3; color: #2b2624; }
+  .mini-product-price { color: #7c664c; font-size: .9rem; }
+  .trust-grid-section, .featured-section, .guides-section { text-align: center; }
+  .section-lead { max-width: 760px; margin: .45rem auto 1.5rem; color: #5e534a; font-size: 1.04rem; line-height: 1.72; }
+  .trust-grid, .featured-grid, .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px,1fr)); gap: 1.15rem; margin-top: 1.25rem; text-align: left; }
+  .trust-grid article { background: #fff; border-radius: 18px; padding: 1.4rem; border: 1px solid rgba(176,160,140,.24); box-shadow: 0 8px 24px rgba(0,0,0,.04); }
+  .trust-grid h3 { color: #3b332e; font-size: 1.15rem; }
+  .trust-grid p { color: #5e534a; margin: 0; line-height: 1.7; font-size: .97rem; }
+  .featured-card { overflow: hidden; background: #fff; border-radius: 16px; border: 1px solid rgba(176,160,140,.18); box-shadow: 0 8px 24px rgba(0,0,0,.06); transition: transform .2s ease; }
+  .featured-card:hover { transform: translateY(-3px); }
   .featured-card a { display: grid; color: inherit; text-decoration: none; height: 100%; }
   .featured-card img { width: 100%; height: 220px; object-fit: cover; }
-  .featured-card div { padding: 1rem; }
-  .featured-card p { margin: 0 0 .35rem; color: #A0907C; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-  .featured-card h3 { margin: 0 0 .75rem; font-size: 1.05rem; color: #514840; }
-  .featured-card strong { color: #8c795f; }
-  @media (min-width: 900px) { .home-hero-grid { grid-template-columns: minmax(0,1.05fr) minmax(340px,.75fr); } }
+  .featured-card div { padding: 1.05rem; }
+  .featured-card p { margin: 0 0 .35rem; color: #8c7356; font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .featured-card h3 { margin: 0 0 .65rem; font-size: 1.05rem; color: #3b332e; line-height: 1.35; }
+  .featured-card strong { color: #7c664c; font-size: 1rem; }
+  .section-cta-row { display: flex; flex-wrap: wrap; gap: .85rem; justify-content: center; margin-top: 1.75rem; }
+  .guide-card { background: #fff; border: 1px solid rgba(176,160,140,.25); border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.04); transition: transform .2s ease; }
+  .guide-card:hover { transform: translateY(-3px); }
+  .guide-card a { display: flex; flex-direction: column; height: 100%; padding: 1.4rem; color: inherit; text-decoration: none; }
+  .guide-kicker { margin: 0 0 .35rem; color: #8c7356; font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .guide-card h3 { margin: 0 0 .55rem; color: #3b332e; font-size: 1.18rem; line-height: 1.3; }
+  .guide-summary { margin: 0 0 1rem; color: #5e534a; line-height: 1.65; font-size: .95rem; flex: 1; }
+  .guide-link { color: #7c664c; font-weight: 700; font-size: .92rem; }
+  @media (min-width: 900px) { .home-hero-grid { grid-template-columns: minmax(0,1.12fr) minmax(340px,.78fr); } }
 </style>

@@ -1,0 +1,78 @@
+---
+import BreadcrumbStructuredData from './BreadcrumbStructuredData.astro';
+
+interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  includeSchema?: boolean;
+}
+
+const { items = [], includeSchema = true } = Astro.props;
+---
+{includeSchema && items.length > 0 && <BreadcrumbStructuredData items={items} />}
+
+{items.length > 0 && (
+  <nav class="site-breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      {items.map((crumb, index) => (
+        <li>
+          {index < items.length - 1 ? (
+            <a href={crumb.path}>{crumb.name}</a>
+          ) : (
+            <span aria-current="page">{crumb.name}</span>
+          )}
+          {index < items.length - 1 && <span class="crumb-sep" aria-hidden="true">/</span>}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<style>
+  .site-breadcrumbs {
+    margin: 1.15rem 0 1.25rem;
+    color: #7b7169;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .site-breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .site-breadcrumbs a {
+    color: #7c664c;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .site-breadcrumbs a:hover {
+    text-decoration: underline;
+    color: #3b332e;
+  }
+
+  .site-breadcrumbs span[aria-current="page"] {
+    color: #4f463f;
+    font-weight: 600;
+  }
+
+  .crumb-sep {
+    color: #b7aaa0;
+  }
+</style>

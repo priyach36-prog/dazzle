@@ -1,66 +1,134 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DiamondTaxonomyNav from '../components/DiamondTaxonomyNav.astro';
-import TrustLedger from '../components/TrustLedger.astro';
-import ConsultationPath from '../components/ConsultationPath.astro';
-import MerchantTrustChecklist from '../components/MerchantTrustChecklist.astro';
+import BreadcrumbStructuredData from '../components/BreadcrumbStructuredData.astro';
 import FaqStructuredData from '../components/FaqStructuredData.astro';
-import LocalServiceStructuredData from '../components/LocalServiceStructuredData.astro';
+import TrustLedger from '../components/TrustLedger.astro';
+import LeadCapturePanel from '../components/LeadCapturePanel.astro';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Policies', path: '/policies/' },
+  { name: 'Certification & Hallmarking Policy', path: '/certification-policy/' },
+];
+
 const faqs = [
   {
-    "question": "Why does Dazzle use the full phrase laboratory-grown diamond?",
-    "answer": "Clear origin disclosure helps buyers understand what they are shortlisting and keeps the catalogue aligned with transparent jewellery selling."
+    question: 'Which independent gemological laboratories certify Dazzle laboratory-grown diamonds?',
+    answer:
+      'Eligible solitaires and centre stones are certified primarily by the International Gemological Institute (IGI), with GIA grading available on select bespoke commissions. Every certificate carries a verifiable report number and documented growth origin.',
   },
   {
-    "question": "Can I ask for certificate details before paying?",
-    "answer": "Yes. Certificate, metal purity, lead time, and policy terms should be confirmed before advance payment."
+    question: 'How do I verify the BIS HUID hallmark on my gold setting in India?',
+    answer:
+      'Every BIS-hallmarked 14K (585) or 18K (750) gold mounting is laser-marked with a unique 6-character alphanumeric HUID code. You can enter that code directly in the official Bureau of Indian Standards BIS Care mobile app to confirm assaying centre, purity, and jeweller details.',
   },
   {
-    "question": "Is every item ready to ship?",
-    "answer": "Many Dazzle pieces should be treated as made-to-order or availability-confirmed designs. The consultation step confirms final availability."
-  }
+    question: 'Can I inspect the IGI certificate and laser inscription before final billing?',
+    answer:
+      'Yes. Dazzle shares the stone’s IGI report number and full grading summary during consultation so you can independently verify it on IGI’s official online portal prior to final billing and setting.',
+  },
 ];
 ---
-<BaseLayout title="Certification Policy" description="Certification, stone origin, and metal hallmarking policy for Dazzle laboratory-grown diamond jewellery.">
+<BaseLayout
+  title="Certification & BIS HUID Hallmarking Policy"
+  description="Dazzle India's gemological certification policy covering laboratory-grown diamond disclosure, IGI report verification, girdle laser inscriptions, BIS HUID hallmarking, and our zero-simulant guarantee."
+>
+  <BreadcrumbStructuredData items={breadcrumbs} />
   <FaqStructuredData items={faqs} />
-  <LocalServiceStructuredData name="Certification Policy" />
-  <main class="container strategic-page">
-    <section class="strategic-hero">
-      <p class="strategic-kicker">Dazzle guide</p>
-      <h1>Certification policy</h1>
-      <p>Certification is the central trust layer for laboratory-grown diamond jewellery.</p>
-      <div class="strategic-actions">
-        <a href="/collections/" class="btn">Browse catalogue</a>
-        <a href="/contact/" class="btn btn-outline">Start consultation</a>
+
+  <div class="container policy-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        {breadcrumbs.map((crumb, index) => (
+          <li>
+            {index < breadcrumbs.length - 1 ? <a href={crumb.path}>{crumb.name}</a> : <span>{crumb.name}</span>}
+            {index < breadcrumbs.length - 1 && <span class="separator">/</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <section class="policy-hero">
+      <p class="policy-kicker">Dazzle India · Verification Standard</p>
+      <h1>Certification &amp; Hallmarking Policy</h1>
+      <p>
+        Independent gemological documentation and government-regulated precious metal hallmarking form the foundation of every Dazzle acquisition. We disclose stone origin explicitly, share verifiable report numbers prior to billing, and adhere strictly to Indian BIS hallmarking standards.
+      </p>
+      <div class="policy-actions">
+        <a href="/igi-certified-laboratory-grown-diamonds/" class="btn">Read IGI Verification Guide</a>
+        <a href="/contact/" class="btn btn-outline">Request Sample Documentation</a>
       </div>
     </section>
-    <section class="content-block"><h2>Stone verification</h2><p>Share certificate lab, report number where available, and stone origin before final billing.</p></section>
-<section class="content-block"><h2>Metal verification</h2><p>Gold jewellery should state metal purity and BIS hallmarking expectation.</p></section>
-<section class="content-block"><h2>No substitution</h2><p>Moissanite, CZ, and other simulants should never be described as laboratory-grown diamond jewellery.</p></section>
+
+    <article class="content-block">
+      <h2>1. Mandatory Laboratory-Grown Diamond Disclosure</h2>
+      <p>
+        Every diamond offered on <strong>mydazzle.in</strong> is explicitly identified as a <strong>laboratory-grown diamond</strong> across product titles, specifications, written quotations, and final tax invoices. Laboratory-grown diamonds share the exact isometric carbon crystal lattice (Mohs hardness 10, refractive index 2.417) of mined diamonds, yet their technological growth origin (CVD or HPHT) is never obscured behind ambiguous abbreviations or promotional euphemisms.
+      </p>
+    </article>
+
+    <article class="content-block">
+      <h2>2. Independent IGI Grading &amp; Laser Inscription Verification</h2>
+      <p>
+        Solitaire rings, primary pendants, matched stud solitaires, and bespoke centre stones are supplied with independent International Gemological Institute (IGI) grading reports (or GIA reports where commissioned). Each report independently records carat weight, colour grade, clarity grade, cut proportions, polish, symmetry, fluorescence, growth method, and plotting diagram.
+      </p>
+      <p>
+        Where certified stones carry a microscopic girdle laser inscription matching the IGI report number, you may verify both the online IGI registry entry prior to confirmation and the physical inscription under magnification upon receipt. Accent melee diamonds in pavé halos, eternity bands, and station designs are calibrated to the colour and clarity range stated on your Dazzle jewellery specification invoice.
+      </p>
+    </article>
+
+    <article class="content-block">
+      <h2>3. BIS HUID Hallmarking for Gold &amp; Pt 950 Platinum Standards</h2>
+      <p>
+        Eligible 14K (585) and 18K (750) gold mountings crafted by Dazzle carry mandatory Bureau of Indian Standards (BIS) hallmarking featuring the BIS logo, karatage/fineness mark, and a unique 6-character alphanumeric HUID (Hallmark Unique Identification) number verifiable in the official BIS Care application. Platinum pieces are manufactured to Pt 950 purity standards, and sterling silver pieces carry a 925 purity stamp—with exact metal purity and approximate net weight documented on your final invoice.
+      </p>
+    </article>
+
+    <article class="content-block">
+      <h2>4. Strict Zero-Simulant Guarantee</h2>
+      <p>
+        Dazzle never markets, substitutes, or blends diamond simulants—including cubic zirconia (CZ), moissanite, white sapphire, or coated quartz—as laboratory-grown diamonds. Every piece undergoes thermal and spectroscopic verification before dispatch so the stone delivered matches the documented crystal composition on your invoice.
+      </p>
+    </article>
+
     <TrustLedger compact={true} />
-    <section class="faq-block">
-      <h2>Buyer questions</h2>
+
+    <section class="faq-block" aria-labelledby="cert-faq-title">
+      <h2 id="cert-faq-title">Certification &amp; Hallmarking Questions</h2>
       <div class="faq-grid">
-        {faqs.map((item) => (<article><h3>{item.question}</h3><p>{item.answer}</p></article>))}
+        {faqs.map((item) => (
+          <article>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
       </div>
     </section>
-  </main>
+
+    <LeadCapturePanel title="Verify a certificate or metal specification with our gemological desk" productName="Certification Policy" />
+  </div>
 </BaseLayout>
+
 <style>
-  .strategic-page{padding-bottom:4rem}
-  .strategic-hero{margin:2rem 0;padding:clamp(2rem,6vw,4rem);border-radius:28px;background:radial-gradient(circle at 20% 20%,rgba(244,223,189,.22),transparent 32%),linear-gradient(135deg,#2b2624,#4b4038);color:#fffaf4}
-  .strategic-kicker{margin:0 0 .5rem;color:#f4dfbd;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-  .strategic-hero h1{max-width:920px;margin:0 0 1rem;color:#fffaf4;font-size:clamp(2.3rem,6vw,4.8rem);line-height:1}
-  .strategic-hero p:not(.strategic-kicker){max-width:820px;margin:0 0 1.5rem;color:rgba(255,250,244,.86);font-size:1.1rem;line-height:1.75}
-  .strategic-actions{display:flex;flex-wrap:wrap;gap:.85rem}
-  .strategic-actions .btn-outline{border-color:rgba(244,223,189,.8);color:#f4dfbd}
-  .strategic-actions .btn-outline:hover{background:#f4dfbd;color:#2b2624}
-  .content-block{margin:1rem 0;padding:1.5rem;border:1px solid rgba(176,160,140,.22);border-radius:20px;background:#fff}
-  .content-block h2{margin:0 0 .65rem;color:#3b332e}
-  .content-block p{margin:0;color:#665b52;line-height:1.75}
-  .faq-block{margin:3rem 0}
-  .faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
-  .faq-grid article{padding:1rem;border:1px solid rgba(176,160,140,.22);border-radius:18px;background:#fffaf4}
-  .faq-grid h3{margin:0 0 .45rem;color:#3b332e}
-  .faq-grid p{margin:0;color:#665b52;line-height:1.6}
+  .policy-page { padding-bottom: 4rem; }
+  .breadcrumbs { margin: 1.25rem 0; color: #7b7169; font-size: 0.9rem; }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .separator { color: #b7aaa0; margin-left: 0.35rem; }
+  .policy-hero { margin: 1rem 0 2rem; padding: clamp(2rem, 5vw, 3.5rem); border-radius: 24px; background: radial-gradient(circle at 20% 20%, rgba(244,223,189,.22), transparent 32%), linear-gradient(135deg, #2b2624, #4b4038); color: #fffaf4; }
+  .policy-kicker { margin: 0 0 .5rem; color: #f4dfbd; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .policy-hero h1 { max-width: 900px; margin: 0 0 1rem; color: #fffaf4; font-size: clamp(2.1rem, 5vw, 3.8rem); line-height: 1.06; }
+  .policy-hero p:not(.policy-kicker) { max-width: 820px; margin: 0 0 1.5rem; color: rgba(255,250,244,.88); font-size: 1.06rem; line-height: 1.75; }
+  .policy-actions { display: flex; flex-wrap: wrap; gap: .85rem; }
+  .policy-actions .btn-outline { border-color: rgba(244,223,189,.8); color: #f4dfbd; }
+  .policy-actions .btn-outline:hover { background: #f4dfbd; color: #2b2624; }
+  .content-block { margin: 1.15rem 0; padding: clamp(1.35rem, 3vw, 2rem); border: 1px solid rgba(176,160,140,.22); border-radius: 18px; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.04); }
+  .content-block h2 { margin: 0 0 .7rem; color: #3b332e; font-size: 1.4rem; }
+  .content-block p { margin: 0 0 .9rem; color: #554c45; line-height: 1.8; font-size: 1.02rem; }
+  .content-block p:last-child { margin-bottom: 0; }
+  .faq-block { margin: 2.5rem 0; }
+  .faq-block h2 { color: #3b332e; margin-bottom: 1rem; }
+  .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .faq-grid article { padding: 1.25rem; border: 1px solid rgba(176,160,140,.24); border-radius: 16px; background: #fffaf4; }
+  .faq-grid h3 { margin: 0 0 .5rem; color: #3b332e; font-size: 1.08rem; }
+  .faq-grid p { margin: 0; color: #5e534a; line-height: 1.68; }
 </style>

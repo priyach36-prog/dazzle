@@ -6,7 +6,7 @@
   "additionalImages": [
     "/images/products/solitaire-round-2.png"
   ],
-  "description": "A consultation-led pear drop laboratory-grown diamond earrings designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+  "description": "Handcrafted in 18K Rose Gold, the Pear Drop Laboratory-Grown Diamond Earrings features 1.20 Carat Total Weight Pear Laboratory-Grown Diamonds set in a graceful teardrop pear shape that blends slimming length with bright sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
   "details": {
     "metal": "18K Rose Gold",
     "mainStone": "1.20 Carat Total Weight Pear Laboratory-Grown Diamonds",
@@ -14,21 +14,38 @@
     "color": "F-G",
     "clarity": "VS2",
     "certification": "IGI Certified",
-    "growthMethod": "CVD or HPHT to be confirmed before purchase",
-    "metalHallmark": "BIS hallmarking to be confirmed for gold settings"
+    "growthMethod": "CVD or HPHT (disclosed on grading report prior to billing)",
+    "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)"
   },
-  "price": "\u20b91,95,000",
+  "price": "₹1,95,000",
   "priceValue": 195000,
   "material": "18K Rose Gold",
   "stoneType": "Laboratory-grown diamond",
   "style": "Drop",
-  "dimensions": "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-  "careInstructions": "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-  "uniqueFeatures": "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+  "dimensions": "Pair-matched diameter and balanced post geometry calibrated for 1.20 Carat Total Weight Pear Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
+  "careInstructions": "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+  "uniqueFeatures": "Thoughtful drop design featuring a graceful teardrop pear shape that blends slimming length with bright sparkle, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
   "dateAdded": "2026-06-14T12:00:00Z",
   "popularityScore": 6,
   "family": "diamond",
   "subcategory": "earrings",
   "madeToOrder": false,
-  "leadTime": "7-21 days after design and payment confirmation"
+  "leadTime": "7-21 days after design and payment confirmation",
+  "diamondOrigin": "Laboratory-grown diamond",
+  "certificationLab": "IGI Certified",
+  "metalPurity": "18K Rose Gold",
+  "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)",
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "earrings",
+    "gold",
+    "rose-gold",
+    "18k-gold",
+    "pear-cut",
+    "drops",
+    "gifting",
+    "igi-certified",
+    "bis-hallmarked"
+  ]
 }

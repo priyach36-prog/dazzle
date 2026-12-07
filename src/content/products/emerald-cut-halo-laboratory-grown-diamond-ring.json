@@ -7,7 +7,7 @@
     "/images/products/solitaire-round-2.png",
     "/images/products/solitaire-round-3.png"
   ],
-  "description": "A consultation-led emerald cut halo laboratory-grown diamond ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+  "description": "Handcrafted in 18K White Gold, the Emerald Cut Halo Laboratory-Grown Diamond Ring features 1.50 Carat Emerald Cut Laboratory-Grown Diamond set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
   "details": {
     "metal": "18K White Gold",
     "mainStone": "1.50 Carat Emerald Cut Laboratory-Grown Diamond",
@@ -15,21 +15,38 @@
     "color": "E-F",
     "clarity": "VVS2-VS1",
     "certification": "IGI Certified",
-    "growthMethod": "CVD or HPHT to be confirmed before purchase",
-    "metalHallmark": "BIS hallmarking to be confirmed for gold settings"
+    "growthMethod": "CVD or HPHT (disclosed on grading report prior to billing)",
+    "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)"
   },
-  "price": "\u20b92,65,000",
+  "price": "₹2,65,000",
   "priceValue": 265000,
   "material": "18K White Gold",
   "stoneType": "Laboratory-grown diamond",
   "style": "Halo",
-  "dimensions": "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-  "careInstructions": "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-  "uniqueFeatures": "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+  "dimensions": "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for halo structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+  "careInstructions": "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+  "uniqueFeatures": "Thoughtful halo design featuring a crisp step-cut emerald shape known for clean, mirror-like flashes of light, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
   "dateAdded": "2026-06-14T12:00:00Z",
   "popularityScore": 8,
   "family": "diamond",
   "subcategory": "rings",
   "madeToOrder": false,
-  "leadTime": "7-21 days after design and payment confirmation"
+  "leadTime": "7-21 days after design and payment confirmation",
+  "diamondOrigin": "Laboratory-grown diamond",
+  "certificationLab": "IGI Certified",
+  "metalPurity": "18K White Gold",
+  "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)",
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "rings",
+    "gold",
+    "white-gold",
+    "18k-gold",
+    "emerald-cut",
+    "halo",
+    "engagement",
+    "igi-certified",
+    "bis-hallmarked"
+  ]
 }

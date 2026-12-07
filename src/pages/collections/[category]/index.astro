@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import BreadcrumbStructuredData from '../../../components/BreadcrumbStructuredData.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import CollectionStructuredData from '../../../components/CollectionStructuredData.astro';
 import DiamondTaxonomyNav from '../../../components/DiamondTaxonomyNav.astro';
 import ProductContactActions from '../../../components/ProductContactActions.astro';
+import TagChips from '../../../components/TagChips.astro';
 import TrustLedger from '../../../components/TrustLedger.astro';
 import { jewelryItems } from '../../../data/jewelry.js';
 import { getCategoryContent } from '../../../data/categoryContent.js';
@@ -23,6 +24,7 @@ export async function getStaticPaths() {
 const { category, products } = Astro.props;
 const content = getCategoryContent(category);
 const formatLabel = (value) => value.replace(/-/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
+const categoryTags = Array.from(new Set(products.flatMap((p) => p.tags || []))).slice(0, 14);
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
@@ -34,35 +36,27 @@ const featuredProduct = products[0];
 ---
 
 <BaseLayout title={content.title} description={content.description}>
-  <BreadcrumbStructuredData items={breadcrumbs} />
   <CollectionStructuredData name={content.title} description={content.description} products={products} />
 
-  <main class="container category-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <ol>
-        {breadcrumbs.map((crumb, index) => (
-          <li>
-            {index < breadcrumbs.length - 1 ? <a href={crumb.path}>{crumb.name}</a> : <span>{crumb.name}</span>}
-            {index < breadcrumbs.length - 1 && <span class="separator">/</span>}
-          </li>
-        ))}
-      </ol>
-    </nav>
+  <div class="container category-page">
+    <Breadcrumbs items={breadcrumbs} />
 
     <section class="category-hero">
-      <p class="category-kicker">Dazzle collection</p>
+      <p class="category-kicker">Dazzle India Collection</p>
       <h1>{content.h1}</h1>
       <p>{content.intro}</p>
       <div class="category-actions">
-        <a href="#category-products" class="btn">View designs</a>
-        <a href="/laboratory-grown-diamond-consultation/" class="btn btn-outline">Start consultation</a>
+        <a href="#category-products" class="btn">View {products.length} Designs</a>
+        <a href="/laboratory-grown-diamond-consultation/" class="btn btn-outline">Start Private Consultation</a>
       </div>
     </section>
 
+    <TagChips tags={categoryTags} heading={`Browse ${formatLabel(category)} by Tag`} />
+
     <section class="category-guidance" aria-labelledby="category-guidance-title">
       <div>
-        <p class="category-kicker">Buyer notes</p>
-        <h2 id="category-guidance-title">What to confirm before payment</h2>
+        <p class="category-kicker">Practical Buyer Notes</p>
+        <h2 id="category-guidance-title">What to Check Before You Order</h2>
       </div>
       <ul>
         {content.buyerNotes.map((note) => <li>{note}</li>)}
@@ -75,8 +69,8 @@ const featuredProduct = products[0];
 
     <section id="category-products" class="category-products" aria-labelledby="category-products-title">
       <div class="section-heading">
-        <p class="category-kicker">{products.length} designs</p>
-        <h2 id="category-products-title">Browse {formatLabel(category)}</h2>
+        <p class="category-kicker">{products.length} Certified Designs in INR</p>
+        <h2 id="category-products-title">Explore {formatLabel(category)}</h2>
       </div>
 
       <div class="product-grid">
@@ -107,9 +101,9 @@ const featuredProduct = products[0];
     {featuredProduct && (
       <section class="category-consultation">
         <div>
-          <p class="category-kicker">Need guidance?</p>
-          <h2>Ask Dazzle to shortlist {formatLabel(category)}</h2>
-          <p>Share your budget, city, metal preference, and timeline. Dazzle can suggest suitable designs and verification steps.</p>
+          <p class="category-kicker">Private Shortlisting</p>
+          <h2>Request a Curated {formatLabel(category)} Shortlist</h2>
+          <p>Share your INR budget range, Indian delivery city, metal preference, and target date. Our desk prepares IGI-verified options and a written specification sheet before commitment.</p>
         </div>
         <ProductContactActions product={featuredProduct} sourcePage={`/collections/${category}/`} />
       </section>
@@ -117,7 +111,7 @@ const featuredProduct = products[0];
 
     <TrustLedger compact={true} />
     <DiamondTaxonomyNav />
-  </main>
+  </div>
 </BaseLayout>
 
 <style>

@@ -3,5 +3,5 @@
 // Edit src/content/settings/site-config.json, then run npm run sync:settings.
 export const siteConfig = {
   "name": "Dazzle",
-  "url": "https://mydazzle.netlify.app"
+  "url": "https://mydazzle.in"
 };

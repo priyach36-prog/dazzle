@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import BreadcrumbStructuredData from '../../../components/BreadcrumbStructuredData.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import CustomInquiryForm from '../../../components/CustomInquiryForm.astro';
 import ProductContactActions from '../../../components/ProductContactActions.astro';
 import ProductFaq from '../../../components/ProductFaq.astro';
 import ProductStructuredData from '../../../components/ProductStructuredData.astro';
 import ProductTrustPanel from '../../../components/ProductTrustPanel.astro';
+import TagChips from '../../../components/TagChips.astro';
 import TrustLedger from '../../../components/TrustLedger.astro';
 import { jewelryItems } from '../../../data/jewelry.js';
 
@@ -32,21 +33,17 @@ const breadcrumbs = [
 const detailRows = Object.entries(item.details || {});
 ---
 
-<BaseLayout title={item.name} description={item.description} image={item.mainImage} type="product">
+<BaseLayout
+  title={item.name}
+  description={item.description}
+  image={item.mainImage}
+  preloadImage={item.mainImage}
+  type="product"
+>
   <ProductStructuredData product={item} />
-  <BreadcrumbStructuredData items={breadcrumbs} />
 
-  <main class="container product-detail-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <ol>
-        {breadcrumbs.map((crumb, index) => (
-          <li>
-            {index < breadcrumbs.length - 1 ? <a href={crumb.path}>{crumb.name}</a> : <span>{crumb.name}</span>}
-            {index < breadcrumbs.length - 1 && <span class="separator">/</span>}
-          </li>
-        ))}
-      </ol>
-    </nav>
+  <div class="container product-detail-page">
+    <Breadcrumbs items={breadcrumbs} />
 
     <section class="product-layout">
       <div class="product-images">
@@ -59,6 +56,7 @@ const detailRows = Object.entries(item.details || {});
             height={900}
             format="webp"
             loading="eager"
+            fetchpriority="high"
             decoding="async"
             class="main-product-image"
           />
@@ -69,8 +67,11 @@ const detailRows = Object.entries(item.details || {});
             {allImages.map((img, index) => (
               <img
                 src={img}
-                alt={`${item.name} - view ${index + 1}`}
+                alt={`${item.name} — view ${index + 1}`}
+                width="78"
+                height="78"
                 loading="lazy"
+                decoding="async"
                 class={`thumbnail ${index === 0 ? 'active' : ''}`}
                 data-full-src={img}
               />
@@ -80,26 +81,28 @@ const detailRows = Object.entries(item.details || {});
       </div>
 
       <div class="product-info">
-        <p class="product-kicker">{isCustomProduct ? 'Custom consultation' : 'Dazzle verified shortlist'}</p>
+        <p class="product-kicker">{isCustomProduct ? 'Dazzle Custom Design' : 'Dazzle India · Certified Diamond Jewellery'}</p>
         <h1>{item.name}</h1>
         <p class="product-price">{item.price}</p>
 
         <div class="product-reassurance" aria-label="Purchase reassurance">
           <span>{item.diamondOrigin || 'Laboratory-grown diamond'}</span>
-          <span>{item.certificationLab || item.details?.certification || 'Certificate guidance'}</span>
+          <span>{item.certificationLab || item.details?.certification || 'IGI Verification Guidance'}</span>
           <span>{item.metalPurity || item.material}</span>
         </div>
+
+        <TagChips tags={item.tags || []} heading="Explore Similar Tags" compact={true} />
 
         <ProductTrustPanel product={item} />
 
         <section class="product-section">
-          <h2>Description</h2>
+          <h2>About This Piece</h2>
           <p>{item.description}</p>
         </section>
 
         {detailRows.length > 0 && (
           <section class="product-section">
-            <h2>Stone and jewellery details</h2>
+            <h2>Stone &amp; Mounting Specifications</h2>
             <dl class="details-list">
               {detailRows.map(([key, value]) => (
                 <div>
@@ -112,32 +115,32 @@ const detailRows = Object.entries(item.details || {});
         )}
 
         <section class="product-section">
-          <h2>Before you order</h2>
+          <h2>Pre-Purchase Verification Protocol</h2>
           <ul class="order-checklist">
-            <li>Confirm final laboratory-grown diamond certificate details.</li>
-            <li>Confirm metal purity and hallmarking expectation.</li>
-            <li>Confirm final price, making details, delivery city, and timeline.</li>
-            <li>Read custom-order, return/exchange, and shipping policy before advance payment.</li>
+            <li>Review the independent IGI laboratory-grown diamond certificate details and girdle inscription where applicable.</li>
+            <li>Verify metal purity—14K or 18K gold with mandatory BIS HUID hallmarking, or Pt 950 platinum.</li>
+            <li>Receive a written INR specification sheet detailing stone dimensions, making breakdown, delivery city, and dispatch date.</li>
+            <li>Review our <a href="/shipping-policy/">Shipping</a>, <a href="/return-exchange-policy/">Return &amp; Exchange</a>, and <a href="/custom-order-policy/">Bespoke Order</a> policies prior to advance confirmation.</li>
           </ul>
         </section>
 
         {item.dimensions && (
           <section class="product-section">
-            <h2>Dimensions</h2>
+            <h2>Proportions &amp; Sizing</h2>
             <p>{item.dimensions}</p>
           </section>
         )}
 
         {item.uniqueFeatures && (
           <section class="product-section">
-            <h2>Design notes</h2>
+            <h2>Craftsmanship Highlights</h2>
             <p>{item.uniqueFeatures}</p>
           </section>
         )}
 
         {item.careInstructions && (
           <section class="product-section">
-            <h2>Care guidance</h2>
+            <h2>Long-Term Care &amp; Maintenance</h2>
             <p>{item.careInstructions}</p>
           </section>
         )}
@@ -149,7 +152,7 @@ const detailRows = Object.entries(item.details || {});
     </section>
 
     <TrustLedger compact={true} />
-  </main>
+  </div>
 </BaseLayout>
 
 <script is:inline>

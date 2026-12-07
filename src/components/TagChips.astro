@@ -1,0 +1,73 @@
+---
+import { getTagMeta } from '../data/tagTaxonomy.js';
+
+interface Props {
+  tags: string[];
+  heading?: string;
+  compact?: boolean;
+}
+
+const { tags = [], heading = '', compact = false } = Astro.props;
+const resolvedTags = Array.from(new Set(tags))
+  .map((slug) => getTagMeta(slug))
+  .filter(Boolean);
+---
+{resolvedTags.length > 0 && (
+  <div class={`tag-chips-wrap ${compact ? 'tag-chips-compact' : ''}`} aria-label={heading || 'Browse related tags'}>
+    {heading && <p class="tag-chips-heading">{heading}</p>}
+    <div class="tag-chips-list">
+      {resolvedTags.map((tag) => (
+        <a href={`/tags/${tag.slug}/`} class="tag-chip">
+          {tag.label}
+        </a>
+      ))}
+    </div>
+  </div>
+)}
+
+<style>
+  .tag-chips-wrap {
+    margin: 1.25rem 0;
+  }
+
+  .tag-chips-heading {
+    margin: 0 0 0.55rem;
+    color: #8c7356;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .tag-chips-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(140, 115, 86, 0.35);
+    background: #fffaf4;
+    color: #5b4936;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .tag-chip:hover {
+    background: #2b2624;
+    border-color: #2b2624;
+    color: #f4dfbd;
+    text-decoration: none;
+  }
+
+  .tag-chips-compact .tag-chip {
+    padding: 0.32rem 0.72rem;
+    font-size: 0.8rem;
+  }
+</style>

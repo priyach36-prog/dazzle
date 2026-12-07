@@ -1,0 +1,133 @@
+---
+import { featuredQuickTags, getTagMeta, getProductsByTag } from '../data/tagTaxonomy.js';
+import { jewelryItems } from '../data/jewelry.js';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  title = 'Explore by Tag: Diamonds, Gold, Rings, Neckpieces & More',
+  subtitle = 'Jump straight to the jewellery type, metal colour, diamond cut, or occasion you have in mind.',
+} = Astro.props;
+
+const quickTags = featuredQuickTags
+  .map((slug) => {
+    const meta = getTagMeta(slug);
+    if (!meta) return null;
+    return { ...meta, count: getProductsByTag(jewelryItems, slug).length };
+  })
+  .filter(Boolean);
+---
+<section class="tag-browse-bar" aria-labelledby="tag-browse-bar-title">
+  <div class="tag-browse-header">
+    <p class="tag-browse-kicker">Quick Tag Finder</p>
+    <h2 id="tag-browse-bar-title">{title}</h2>
+    <p class="tag-browse-sub">{subtitle}</p>
+  </div>
+
+  <div class="tag-browse-pills">
+    {quickTags.map((tag) => (
+      <a href={`/tags/${tag.slug}/`} class="tag-browse-pill">
+        <span>{tag.label}</span>
+        <small>{tag.count}</small>
+      </a>
+    ))}
+    <a href="/tags/" class="tag-browse-pill tag-browse-all">
+      <span>View All 40 Tags →</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .tag-browse-bar {
+    margin: 2rem 0;
+    padding: clamp(1.4rem, 3.5vw, 2.25rem);
+    border-radius: 22px;
+    background: #fff;
+    border: 1px solid rgba(176, 160, 140, 0.25);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  }
+
+  .tag-browse-header {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 1.35rem;
+  }
+
+  .tag-browse-kicker {
+    margin: 0 0 0.35rem;
+    color: #8c7356;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .tag-browse-header h2 {
+    margin: 0 0 0.5rem;
+    color: #3b332e;
+    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  }
+
+  .tag-browse-sub {
+    margin: 0;
+    color: #5e534a;
+    line-height: 1.65;
+  }
+
+  .tag-browse-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+
+  .tag-browse-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(140, 115, 86, 0.34);
+    background: #fffaf4;
+    color: #3b332e;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .tag-browse-pill small {
+    background: rgba(140, 115, 86, 0.14);
+    color: #6b5b49;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+  }
+
+  .tag-browse-pill:hover {
+    background: #2b2624;
+    border-color: #2b2624;
+    color: #f4dfbd;
+    text-decoration: none;
+  }
+
+  .tag-browse-pill:hover small {
+    background: rgba(244, 223, 189, 0.2);
+    color: #f4dfbd;
+  }
+
+  .tag-browse-all {
+    background: #2b2624;
+    border-color: #2b2624;
+    color: #f4dfbd;
+  }
+
+  .tag-browse-all:hover {
+    background: #8c7356;
+    border-color: #8c7356;
+    color: #fff;
+  }
+</style>

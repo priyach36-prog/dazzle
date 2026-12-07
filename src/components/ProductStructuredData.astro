@@ -1,44 +1,112 @@
 ---
 import { siteConfig } from '../data/siteConfig.js';
+
 const { product } = Astro.props;
-const baseUrl = siteConfig.url?.replace(/\/$/, '') || Astro.site?.toString().replace(/\/$/, '') || Astro.url.origin;
+const baseUrl =
+  siteConfig.url?.replace(/\/$/, '') ||
+  Astro.site?.toString().replace(/\/$/, '') ||
+  Astro.url.origin;
 const productUrl = `${baseUrl}/collections/${product.category}/${product.id}/`;
-const productImages = [product.mainImage, ...(product.additionalImages || [])].filter(Boolean).map((image) => new URL(image, baseUrl).toString());
+const productImages = [product.mainImage, ...(product.additionalImages || [])]
+  .filter(Boolean)
+  .map((image) => new URL(image, baseUrl).toString());
+
 const hasNumericPrice = Number.isFinite(product.priceValue) && Number(product.priceValue) > 0;
+const isCustomOrBespoke = product.category === 'custom' || Boolean(product.madeToOrder);
+
+const validUntilDate = new Date();
+validUntilDate.setDate(validUntilDate.getDate() + 90);
+const priceValidUntil = `${validUntilDate.toISOString().split('T')[0]}T23:59:59+05:30`;
+
 const additionalProperty = [
   product.diamondOrigin && { '@type': 'PropertyValue', name: 'Diamond origin', value: product.diamondOrigin },
   product.details?.growthMethod && { '@type': 'PropertyValue', name: 'Growth method', value: product.details.growthMethod },
   product.stoneType && { '@type': 'PropertyValue', name: 'Stone type', value: product.stoneType },
   product.details?.mainStone && { '@type': 'PropertyValue', name: 'Main stone', value: product.details.mainStone },
-  product.details?.cut && { '@type': 'PropertyValue', name: 'Cut', value: product.details.cut },
-  product.details?.color && { '@type': 'PropertyValue', name: 'Colour', value: product.details.color },
-  product.details?.clarity && { '@type': 'PropertyValue', name: 'Clarity', value: product.details.clarity },
+  product.details?.cut && { '@type': 'PropertyValue', name: 'Cut grade', value: product.details.cut },
+  product.details?.color && { '@type': 'PropertyValue', name: 'Colour grade', value: product.details.color },
+  product.details?.clarity && { '@type': 'PropertyValue', name: 'Clarity grade', value: product.details.clarity },
   product.details?.certification && { '@type': 'PropertyValue', name: 'Certification', value: product.details.certification },
   product.details?.certificateNumber && { '@type': 'PropertyValue', name: 'Certificate number', value: product.details.certificateNumber },
   product.metalPurity && { '@type': 'PropertyValue', name: 'Metal purity', value: product.metalPurity },
   product.metalHallmark && { '@type': 'PropertyValue', name: 'Metal hallmark', value: product.metalHallmark },
   product.leadTime && { '@type': 'PropertyValue', name: 'Lead time', value: product.leadTime },
 ].filter(Boolean);
+
+const shippingDetails = {
+  '@type': 'OfferShippingDetails',
+  shippingRate: {
+    '@type': 'MonetaryAmount',
+    value: 0,
+    currency: 'INR',
+  },
+  shippingDestination: {
+    '@type': 'DefinedRegion',
+    addressCountry: 'IN',
+  },
+  deliveryTime: {
+    '@type': 'ShippingDeliveryTime',
+    handlingTime: {
+      '@type': 'QuantitativeValue',
+      minValue: isCustomOrBespoke ? 14 : 7,
+      maxValue: isCustomOrBespoke ? 21 : 14,
+      unitCode: 'DAY',
+    },
+    transitTime: {
+      '@type': 'QuantitativeValue',
+      minValue: 2,
+      maxValue: 7,
+      unitCode: 'DAY',
+    },
+  },
+};
+
+const hasMerchantReturnPolicy = isCustomOrBespoke
+  ? {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: 'IN',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+      merchantReturnLink: `${baseUrl}/return-exchange-policy/`,
+    }
+  : {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: 'IN',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+      merchantReturnDays: 7,
+      returnMethod: 'https://schema.org/ReturnByMail',
+      returnFees: 'https://schema.org/FreeReturn',
+      merchantReturnLink: `${baseUrl}/return-exchange-policy/`,
+    };
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Product',
+  '@id': `${productUrl}#product`,
   name: product.name,
   description: product.description,
   image: productImages,
   url: productUrl,
   sku: product.id,
-  category: product.productType || product.category,
-  brand: { '@type': 'Brand', name: 'Dazzle' },
+  mpn: product.id.toUpperCase(),
+  category: product.productType || `Fine Jewellery > ${product.category}`,
+  brand: {
+    '@type': 'Brand',
+    name: 'Dazzle',
+  },
   material: product.material || product.details?.metal,
   additionalProperty,
   offers: {
     '@type': 'Offer',
     url: productUrl,
     priceCurrency: 'INR',
-    ...(hasNumericPrice ? { price: product.priceValue } : {}),
+    ...(hasNumericPrice ? { price: Number(product.priceValue).toFixed(2), priceValidUntil } : {}),
     availability: 'https://schema.org/InStock',
     itemCondition: 'https://schema.org/NewCondition',
-    seller: { '@type': 'Organization', name: 'Dazzle' },
+    seller: {
+      '@id': `${baseUrl}/#organization`,
+    },
+    shippingDetails,
+    hasMerchantReturnPolicy,
   },
 };
 ---

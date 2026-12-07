@@ -6,7 +6,7 @@
   "additionalImages": [
     "/images/products/cocktail-ring-1.png"
   ],
-  "description": "Half-eternity band with round laboratory-grown diamonds set in 18K white gold. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+  "description": "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Round Laboratory-Grown Diamond Band features 0.80 Carat Total Laboratory-Grown Diamonds set in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
   "details": {
     "metal": "18K White Gold",
     "mainStone": "0.80 Carat Total Laboratory-Grown Diamonds",
@@ -15,23 +15,35 @@
     "clarity": "VS2",
     "certification": "IGI report guidance",
     "growthMethod": "CVD or HPHT confirmed during consultation",
-    "certificateNumber": "Shared when the selected stone is reserved"
+    "certificateNumber": "Shared when the selected stone is reserved",
+    "metalHallmark": "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
   },
   "price": "₹1,35,000",
   "priceValue": 135000,
   "material": "White Gold",
   "stoneType": "Laboratory-grown diamond",
   "diamondOrigin": "Laboratory-grown diamond",
-  "certificationLab": "IGI or equivalent report guidance",
-  "metalHallmark": "BIS hallmarking guidance for gold jewellery",
-  "metalPurity": "18K",
+  "certificationLab": "IGI report guidance",
+  "metalHallmark": "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+  "metalPurity": "White Gold (14K or 18K confirmed at consultation)",
   "style": "Band",
   "productType": "Ring > Band > Half Eternity",
-  "dimensions": "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-  "careInstructions": "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-  "uniqueFeatures": "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+  "dimensions": "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for band structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+  "careInstructions": "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+  "uniqueFeatures": "Thoughtful band design featuring a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
   "leadTime": "7-21 days after specification approval",
   "madeToOrder": true,
   "dateAdded": "2026-06-07T10:00:00Z",
-  "popularityScore": 7
+  "popularityScore": 7,
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "rings",
+    "gold",
+    "white-gold",
+    "round-cut",
+    "anniversary",
+    "igi-certified",
+    "bis-hallmarked"
+  ]
 }

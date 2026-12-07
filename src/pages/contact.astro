@@ -1,11 +1,12 @@
 ---
 // src/pages/contact.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import LocalServiceStructuredData from '../components/LocalServiceStructuredData.astro';
 import { businessContact } from '../data/businessContact.js';
 import { jewelryItems } from '../data/jewelry.js';
 import { getBusinessContactReadiness, getUsableSocials } from '../utils/businessContactReadiness.js';
 
-// Get item ID from URL if redirected from a product page
 const urlParams = Astro.url.searchParams;
 const inquiredItemId = urlParams.get('item') || '';
 const requestedSubject = urlParams.get('subject') || '';
@@ -13,218 +14,268 @@ const inquiredItem = jewelryItems.find((item) => item.id === inquiredItemId);
 const productPath = inquiredItem ? `/collections/${inquiredItem.category}/${inquiredItem.id}/` : '';
 const contactReadiness = getBusinessContactReadiness(businessContact);
 const usableSocials = getUsableSocials(businessContact.socials);
-const hasAnyPublicContactDetail = contactReadiness.hasPhone || contactReadiness.hasEmail || contactReadiness.hasLocationCopy || usableSocials.length > 0;
+const hasAnyPublicContactDetail =
+  contactReadiness.hasPhone ||
+  contactReadiness.hasEmail ||
+  contactReadiness.hasLocationCopy ||
+  usableSocials.length > 0;
+
 const inquirySubject = inquiredItem
-  ? `Inquiry about ${inquiredItem.name}`
+  ? `Consultation Request: ${inquiredItem.name}`
   : inquiredItemId
-    ? `Inquiry about ${inquiredItemId}`
+    ? `Consultation Request: ${inquiredItemId}`
     : requestedSubject;
+
 const inquiryMessage = inquiredItem
-  ? `I am interested in ${inquiredItem.name}.\n\nPrice shown: ${inquiredItem.price}\nProduct link: ${productPath}\n\nPlease share details, availability, and consultation options.`
+  ? `Hello Dazzle desk,\n\nI would like to discuss ${inquiredItem.name}.\nIndicative price: ${inquiredItem.price}\nCatalogue link: ${productPath}\n\nPlease share available IGI certificate details, metal purity options, and insured delivery timeline to my city.`
   : inquiredItemId
-    ? `I am interested in the "${inquiredItemId}" piece.`
+    ? `Hello Dazzle desk, I would like details and consultation options for "${inquiredItemId}".`
     : requestedSubject
-      ? 'I would like to book a consultation and discuss the next step.'
+      ? 'Hello Dazzle desk, I would like to schedule a private consultation and review certified laboratory-grown diamond options.'
       : '';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Contact & Consultation', path: '/contact/' },
+];
+
+const directWhatsAppHref = `https://wa.me/${businessContact.directMessageNumber}?text=${encodeURIComponent(
+  'Hello Dazzle, I would like to book a private consultation for certified laboratory-grown diamond jewellery.'
+)}`;
 ---
-<BaseLayout title="Contact Us" description="Get in touch with our diamond experts for inquiries, consultations, or custom designs.">
-  <section class="contact-hero container">
-    <h1 class="text-center mb-4">Connect With Our Diamond Experts</h1>
-    <p class="text-center">Whether you have a question about a specific piece, wish to book a private consultation, or want to discuss a custom design, we're here to help.</p>
-  </section>
+<BaseLayout
+  title="Contact & Private Diamond Consultation"
+  description="Connect directly with Dazzle (mydazzle.in) in Bhagalpur, Bihar or across India via phone, WhatsApp, or private appointment for IGI-certified laboratory-grown diamond jewellery."
+>
+  <LocalServiceStructuredData name="Dazzle Private Diamond Jewellery Consultation" pagePath="/contact/" />
 
-  <section class="contact-details container mt-4 mb-4">
-    <div class="contact-info">
-      <h2>Our Contact Information</h2>
-      {hasAnyPublicContactDetail ? (
-        <>
-          {contactReadiness.hasPhone && <p><strong>Phone:</strong> <a href={`tel:${businessContact.telHref}`}>{businessContact.displayPhone}</a></p>}
-          {contactReadiness.hasEmail && <p><strong>Email:</strong> <a href={`mailto:${businessContact.email}`}>{businessContact.email}</a></p>}
-          {contactReadiness.hasAddress && <p><strong>Address:</strong> {businessContact.address}</p>}
-          {contactReadiness.hasServiceArea && <p><strong>Service Area:</strong> {businessContact.serviceArea}</p>}
-          <p><strong>Business Hours:</strong> {businessContact.businessHours}</p>
-          {usableSocials.length > 0 && (
-            <div class="social-links mt-4">
-              {usableSocials.map((social) => (
-                <a href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a>
-              ))}
-            </div>
-          )}
-        </>
-      ) : (
-        <div class="contact-readiness-note">
-          <p class="inquiry-kicker">Contact details pending</p>
-          <p>Use the inquiry form for now. Public phone, email, address or service area, and social links should be finalized before production launch.</p>
-        </div>
-      )}
-    </div>
+  <div class="container contact-wrapper">
+    <Breadcrumbs items={breadcrumbs} />
 
-    <div class="contact-form-section">
-      <h2>Send Us a Message</h2>
-      {inquiredItem && (
-        <aside class="inquiry-context" aria-label="Selected product inquiry">
-          <p class="inquiry-kicker">Selected piece</p>
-          <h3>{inquiredItem.name}</h3>
-          <p>{inquiredItem.price} · {inquiredItem.material}</p>
-          <a href={productPath}>View product details</a>
-        </aside>
-      )}
-      {!inquiredItem && requestedSubject && (
-        <aside class="inquiry-context" aria-label="Selected consultation topic">
-          <p class="inquiry-kicker">Consultation topic</p>
-          <h3>{requestedSubject}</h3>
-          <p>We will use this context to guide the conversation.</p>
-        </aside>
-      )}
-      <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thank-you/">
-        <input type="hidden" name="form-name" value="contact" />
-        {inquiredItem && (
+    <section class="contact-hero">
+      <p class="contact-kicker">Private Concierge Desk · Bhagalpur &amp; Pan-India</p>
+      <h1>Speak Directly With Our Diamond Desk</h1>
+      <p>
+        Whether you are shortlisting an IGI-certified engagement solitaire, reviewing BIS HUID hallmarking details, or commissioning a bespoke design, our consultation desk responds with written specifications, transparent INR quotations, and clear insured delivery timelines.
+      </p>
+    </section>
+
+    <section class="contact-details mt-4 mb-4">
+      <div class="contact-info">
+        <h2>Official Indian Contact Details</h2>
+        {hasAnyPublicContactDetail && (
           <>
-            <input type="hidden" name="productId" value={inquiredItem.id} />
-            <input type="hidden" name="productName" value={inquiredItem.name} />
-            <input type="hidden" name="productPath" value={productPath} />
+            {contactReadiness.hasPhone && (
+              <p><strong>Telephone &amp; WhatsApp:</strong> <a href={`tel:${businessContact.telHref}`}>{businessContact.displayPhone}</a></p>
+            )}
+            {contactReadiness.hasEmail && (
+              <p><strong>Official Email:</strong> <a href={`mailto:${businessContact.email}`}>{businessContact.email}</a></p>
+            )}
+            {contactReadiness.hasAddress && (
+              <p><strong>Studio Location:</strong> {businessContact.address}</p>
+            )}
+            {contactReadiness.hasServiceArea && (
+              <p><strong>Service Coverage:</strong> {businessContact.serviceArea}</p>
+            )}
+            <p><strong>Appointments:</strong> {businessContact.businessHours}</p>
+
+            <div class="concierge-cta-box">
+              <a href={directWhatsAppHref} target="_blank" rel="noopener noreferrer" class="btn w-full">
+                Message on WhatsApp ({businessContact.displayPhone})
+              </a>
+            </div>
+
+            <div class="consultation-expect">
+              <h3>What to include for a faster shortlist</h3>
+              <ul>
+                <li>Occasion and target date (engagement, anniversary, gifting, or daily wear).</li>
+                <li>Preferred INR budget range and metal tone (14K/18K gold or 950 platinum).</li>
+                <li>Catalogue link or reference photographs for bespoke commissions.</li>
+                <li>Delivery city in India or preference for an in-person Bhagalpur studio visit.</li>
+              </ul>
+            </div>
+
+            {usableSocials.length > 0 && (
+              <div class="social-links mt-4">
+                <strong>Verified Profiles:</strong>
+                {usableSocials.map((social) => (
+                  <a href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a>
+                ))}
+              </div>
+            )}
           </>
         )}
-        {!inquiredItem && requestedSubject && (
-          <input type="hidden" name="consultationTopic" value={requestedSubject} />
+      </div>
+
+      <div class="contact-form-section">
+        <h2>Send a Written Consultation Brief</h2>
+        {inquiredItem && (
+          <aside class="inquiry-context" aria-label="Selected product inquiry">
+            <p class="inquiry-kicker">Shortlisted Catalogue Piece</p>
+            <h3>{inquiredItem.name}</h3>
+            <p>{inquiredItem.price} · {inquiredItem.material}</p>
+            <a href={productPath}>Return to product specifications →</a>
+          </aside>
         )}
-        <p class="hidden">
-          <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
-        </p>
-        
-        <div class="form-group">
-          <label for="name">Your Name:</label>
-          <input type="text" id="name" name="name" required />
-        </div>
-        
-        <div class="form-group">
-          <label for="email">Your Email:</label>
-          <input type="email" id="email" name="email" required />
-        </div>
-        
-        <div class="form-group">
-          <label for="subject">Subject:</label>
-          <input type="text" id="subject" name="subject" value={inquirySubject} required />
-        </div>
-        
-        <div class="form-group">
-          <label for="message">Message:</label>
-          <textarea id="message" name="message" rows="5" required>{inquiryMessage}</textarea>
-        </div>
-        
-        <button type="submit" class="btn">Send Message</button>
-      </form>
-    </div>
-  </section>
+        {!inquiredItem && requestedSubject && (
+          <aside class="inquiry-context" aria-label="Selected consultation topic">
+            <p class="inquiry-kicker">Selected Consultation Topic</p>
+            <h3>{requestedSubject}</h3>
+            <p>Our gemological desk will prepare relevant stone and setting options based on this brief.</p>
+          </aside>
+        )}
+        <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thank-you/">
+          <input type="hidden" name="form-name" value="contact" />
+          {inquiredItem && (
+            <>
+              <input type="hidden" name="productId" value={inquiredItem.id} />
+              <input type="hidden" name="productName" value={inquiredItem.name} />
+              <input type="hidden" name="productPath" value={productPath} />
+            </>
+          )}
+          {!inquiredItem && requestedSubject && (
+            <input type="hidden" name="consultationTopic" value={requestedSubject} />
+          )}
+          <p class="hidden">
+            <label>Leave this field blank: <input name="bot-field" /></label>
+          </p>
+
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone / WhatsApp Number (+91)</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91 98XXXXXXXX" />
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Consultation Subject</label>
+            <input type="text" id="subject" name="subject" value={inquirySubject} required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Specifications, Budget (INR), Metal Preference &amp; City</label>
+            <textarea id="message" name="message" rows="5" required>{inquiryMessage}</textarea>
+          </div>
+
+          <button type="submit" class="btn">Submit Consultation Request</button>
+          <p class="form-privacy-note">
+            Your details are used strictly to prepare your consultation and quotation in accordance with our <a href="/privacy-policy/">Privacy Policy</a>.
+          </p>
+        </form>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
+  .contact-wrapper { padding-bottom: 3rem; }
+  .breadcrumbs { margin: 1.25rem 0; color: #7b7169; font-size: 0.9rem; }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .separator { color: #b7aaa0; margin-left: 0.35rem; }
+
   .contact-hero {
-    padding: 3rem 1rem;
-    background-color: #f0f0f0;
+    padding: clamp(2rem, 5vw, 3.25rem) 1.5rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #2b2624, #463c35);
+    color: #fffaf4;
+    text-align: center;
   }
+  .contact-kicker {
+    margin: 0 0 0.45rem;
+    color: #f4dfbd;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .contact-hero h1 { color: #fffaf4; margin: 0 auto 0.85rem; max-width: 780px; font-size: clamp(2rem, 4.8vw, 3.2rem); }
+  .contact-hero p:not(.contact-kicker) { color: rgba(255, 250, 244, 0.88); max-width: 740px; margin: 0 auto; font-size: 1.05rem; line-height: 1.75; }
+
   .contact-details {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
     background-color: #fff;
-    padding: 3rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: 18px;
+    border: 1px solid rgba(176, 160, 140, 0.22);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
   }
-  .contact-info h2, .contact-form-section h2 {
-    color: #B0A08C;
-    margin-bottom: 1.5rem;
-  }
-  .contact-info p {
-    margin-bottom: 0.8rem;
-    font-size: 1.1rem;
-  }
-  .contact-info a {
-    font-weight: bold;
-  }
-  .contact-readiness-note {
-    padding: 1rem;
-    border: 1px solid rgba(176, 160, 140, 0.35);
-    border-radius: 10px;
+  .contact-info h2, .contact-form-section h2 { color: #3b332e; margin-bottom: 1.25rem; }
+  .contact-info p { margin-bottom: 0.75rem; font-size: 1rem; color: #554c45; line-height: 1.65; }
+  .contact-info a { font-weight: 700; color: #7c664c; }
+  .concierge-cta-box { margin: 1.25rem 0; }
+  .concierge-cta-box .btn { color: #fff; }
+  .consultation-expect {
+    margin-top: 1.25rem;
+    padding: 1.15rem;
+    border-radius: 14px;
     background: #fffaf4;
+    border: 1px solid rgba(176, 160, 140, 0.26);
   }
+  .consultation-expect h3 { margin: 0 0 0.65rem; font-size: 1.05rem; color: #3b332e; }
+  .consultation-expect ul { margin: 0; padding-left: 1.2rem; color: #5e534a; font-size: 0.94rem; line-height: 1.65; }
+  .consultation-expect li { margin-bottom: 0.4rem; }
+  .social-links { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
   .social-links a {
-    display: inline-block;
-    margin-right: 1rem;
-    font-size: 1.2rem;
-    color: #555;
-    transition: color 0.3s ease;
-  }
-  .social-links a:hover {
-    color: #B0A08C;
+    border: 1px solid rgba(176, 160, 140, 0.4);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.88rem;
   }
 
   .inquiry-context {
     margin-bottom: 1.5rem;
-    padding: 1rem;
+    padding: 1rem 1.15rem;
     border: 1px solid rgba(176, 160, 140, 0.35);
-    border-radius: 10px;
+    border-radius: 12px;
     background: #fffaf4;
   }
   .inquiry-kicker {
-    margin: 0 0 0.35rem;
-    color: #A0907C;
-    font-size: 0.78rem;
-    font-weight: 700;
+    margin: 0 0 0.3rem;
+    color: #8c7356;
+    font-size: 0.76rem;
+    font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
-  .inquiry-context h3 {
-    margin: 0 0 0.35rem;
-    color: #555;
-    font-size: 1.2rem;
-  }
-  .inquiry-context p {
-    margin: 0 0 0.55rem;
-    color: #666;
-  }
-  .inquiry-context a {
-    color: #A0907C;
-    font-weight: 700;
-  }
+  .inquiry-context h3 { margin: 0 0 0.35rem; color: #3b332e; font-size: 1.18rem; }
+  .inquiry-context p { margin: 0 0 0.5rem; color: #5e534a; }
+  .inquiry-context a { color: #7c664c; font-weight: 700; }
 
-  .form-group {
-    margin-bottom: 1.5rem;
-  }
-  .form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: bold;
-    color: #555;
-  }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; margin-bottom: 0.45rem; font-weight: 700; color: #3b332e; font-size: 0.95rem; }
   .form-group input[type="text"],
   .form-group input[type="email"],
+  .form-group input[type="tel"],
   .form-group textarea {
     width: 100%;
-    padding: 0.8rem;
-    border: 1px solid #ddd;
-    border-radius: 5px;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid #d5cabd;
+    border-radius: 8px;
     font-size: 1rem;
-    font-family: 'Georgia', serif;
+    font-family: Georgia, serif;
+    color: #2b2624;
   }
-  .form-group textarea {
-    resize: vertical;
-    min-height: 100px;
-  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
   .form-group input:focus,
   .form-group textarea:focus {
     outline: none;
-    border-color: #B0A08C;
-    box-shadow: 0 0 0 2px rgba(176, 160, 140, 0.2);
+    border-color: #8c7356;
+    box-shadow: 0 0 0 2px rgba(140, 115, 86, 0.2);
   }
-  .hidden {
-    display: none; /* Netlify honeypot field */
-  }
+  .form-privacy-note { margin-top: 0.9rem; font-size: 0.86rem; color: #6e635a; }
+  .hidden { display: none; }
 
-  @media (min-width: 768px) {
-    .contact-details {
-      grid-template-columns: 1fr 2fr; /* Info on left, form on right */
-    }
+  @media (min-width: 820px) {
+    .contact-details { grid-template-columns: 1fr 1.6fr; }
   }
 </style>

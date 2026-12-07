@@ -4,7 +4,7 @@
   "category": "custom",
   "mainImage": "/images/products/emerald-pendant-1.png",
   "additionalImages": [],
-  "description": "Custom anniversary pendant consultation using a laboratory-grown diamond and selected metal finish. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+  "description": "Design your own Custom Anniversary Pendant Consultation with Dazzle India. Set with Client-selected Laboratory-Grown Diamond in a classic round brilliant cut chosen for bright white sparkle and lively rainbow fire, this custom piece is handcrafted in Client-selected 14K / 18K Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
   "details": {
     "metal": "Custom 14K or 18K Gold",
     "mainStone": "Client-selected Laboratory-Grown Diamond",
@@ -13,23 +13,32 @@
     "clarity": "Client selected",
     "certification": "Certificate details shared before order",
     "growthMethod": "CVD or HPHT confirmed during consultation",
-    "certificateNumber": "Shared when the selected stone is reserved"
+    "certificateNumber": "Shared when the selected stone is reserved",
+    "metalHallmark": "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum"
   },
   "price": "Price Upon Request",
   "priceValue": 0,
   "material": "Customizable",
   "stoneType": "Laboratory-grown diamond",
   "diamondOrigin": "Laboratory-grown diamond",
-  "certificationLab": "IGI or equivalent report guidance",
-  "metalHallmark": "BIS hallmarking guidance for gold jewellery",
-  "metalPurity": "Confirmed during consultation",
+  "certificationLab": "Certificate details shared before order",
+  "metalHallmark": "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum",
+  "metalPurity": "Client-selected 14K / 18K Gold or Pt 950 Platinum",
   "style": "Custom Pendant",
   "productType": "Custom > Pendant",
-  "dimensions": "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-  "careInstructions": "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-  "uniqueFeatures": "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+  "dimensions": "Bespoke proportions—carat dimensions, band profile, chain length, or wrist fit—are engineered to your brief and verified via 3D CAD drawings prior to casting.",
+  "careInstructions": "Store individually in a lined jewellery box; avoid chlorine and harsh abrasives, and schedule periodic setting checks.",
+  "uniqueFeatures": "One-on-one help choosing your certified stone, a 3D design preview to approve before casting, BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum, and insured delivery anywhere in India.",
   "leadTime": "7-21 days after specification approval",
   "madeToOrder": true,
   "dateAdded": "2026-06-08T10:00:00Z",
-  "popularityScore": 6
+  "popularityScore": 6,
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "custom-jewellery",
+    "neckpieces",
+    "anniversary",
+    "gifting"
+  ]
 }

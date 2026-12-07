@@ -1,26 +1,26 @@
 {
   "hero": {
-    "kicker": "Certified laboratory-grown diamond jewellery",
-    "primaryCta": "Browse the Catalogue",
-    "secondaryCta": "Ask for Guidance"
+    "kicker": "Independent Indian House of Certified Laboratory-Grown Diamond Jewellery",
+    "primaryCta": "Explore the Collection",
+    "secondaryCta": "Book a Private Consultation"
   },
   "finalCta": {
-    "kicker": "Private buying guidance",
-    "title": "Choose a piece with certification, metal clarity, and patient guidance.",
-    "description": "Share the occasion, budget, preferred metal, and timeline. Dazzle will help shortlist certified laboratory-grown diamond pieces or plan a made-to-order design before you commit.",
+    "kicker": "Private Gemological Concierge",
+    "title": "Select every diamond with documented certification, BIS-hallmarked metal, and unhurried counsel.",
+    "description": "Share your occasion, INR budget band, preferred metal, and target delivery city. Dazzle prepares a tailored shortlist of IGI-certified laboratory-grown diamond designs or guides a bespoke commission from initial sketch to insured pan-India handover.",
     "actions": [
       {
-        "label": "Browse Catalogue",
+        "label": "Explore the Catalogue",
         "href": "/collections/",
         "variant": "primary"
       },
       {
-        "label": "WhatsApp Consultation",
+        "label": "Start a Consultation",
         "href": "/contact/",
         "variant": "secondary"
       },
       {
-        "label": "Read Buying Guide",
+        "label": "Read the India Buying Guide",
         "href": "/laboratory-grown-diamond-buying-guide/",
         "variant": "secondary"
       }

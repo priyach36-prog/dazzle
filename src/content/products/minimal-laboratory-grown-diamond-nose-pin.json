@@ -4,7 +4,7 @@
   "category": "earrings",
   "mainImage": "/images/products/solitaire-round-3.png",
   "additionalImages": [],
-  "description": "Minimal laboratory-grown diamond nose pin concept for buyers seeking small certified jewellery. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+  "description": "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Minimal Laboratory-Grown Diamond Nose Pin features 0.08 Carat Laboratory-Grown Diamond set in a minimal, low-profile diamond nose pin designed to stay comfortable through Indian daily wear. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, Certificate guidance on request guidance, and a written INR quote before you pay.",
   "details": {
     "metal": "18K Yellow Gold",
     "mainStone": "0.08 Carat Laboratory-Grown Diamond",
@@ -13,23 +13,34 @@
     "clarity": "SI1",
     "certification": "Certificate guidance on request",
     "growthMethod": "CVD or HPHT confirmed during consultation",
-    "certificateNumber": "Shared when the selected stone is reserved"
+    "certificateNumber": "Shared when the selected stone is reserved",
+    "metalHallmark": "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
   },
   "price": "₹18,000",
   "priceValue": 18000,
   "material": "Yellow Gold",
   "stoneType": "Laboratory-grown diamond",
   "diamondOrigin": "Laboratory-grown diamond",
-  "certificationLab": "IGI or equivalent report guidance",
-  "metalHallmark": "BIS hallmarking guidance for gold jewellery",
-  "metalPurity": "18K",
+  "certificationLab": "Certificate guidance on request",
+  "metalHallmark": "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+  "metalPurity": "Yellow Gold (14K or 18K confirmed at consultation)",
   "style": "Nose Pin",
   "productType": "Jewellery > Nose Pin",
-  "dimensions": "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-  "careInstructions": "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-  "uniqueFeatures": "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+  "dimensions": "Compact low-profile setting calibrated around 0.08 Carat Laboratory-Grown Diamond with secure Indian wire or screw-post fit confirmed during consultation.",
+  "careInstructions": "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+  "uniqueFeatures": "Thoughtful nose pin design featuring a minimal, low-profile diamond nose pin designed to stay comfortable through Indian daily wear, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
   "leadTime": "7-21 days after specification approval",
   "madeToOrder": true,
   "dateAdded": "2026-06-10T10:00:00Z",
-  "popularityScore": 5
+  "popularityScore": 5,
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "nose-pins",
+    "gold",
+    "yellow-gold",
+    "daily-wear",
+    "gifting",
+    "bis-hallmarked"
+  ]
 }

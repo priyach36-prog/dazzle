@@ -7,7 +7,7 @@
     "/images/products/solitaire-round-2.png",
     "/images/products/solitaire-round-3.png"
   ],
-  "description": "A consultation-led pear three-stone laboratory-grown diamond ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+  "description": "Handcrafted in 18K Rose Gold, the Pear Three-Stone Laboratory-Grown Diamond Ring features 1.20 Carat Pear Laboratory-Grown Diamond with Side Stones set in a graceful teardrop pear shape that blends slimming length with bright sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
   "details": {
     "metal": "18K Rose Gold",
     "mainStone": "1.20 Carat Pear Laboratory-Grown Diamond with Side Stones",
@@ -15,21 +15,39 @@
     "color": "F-G",
     "clarity": "VS2",
     "certification": "IGI Certified",
-    "growthMethod": "CVD or HPHT to be confirmed before purchase",
-    "metalHallmark": "BIS hallmarking to be confirmed for gold settings"
+    "growthMethod": "CVD or HPHT (disclosed on grading report prior to billing)",
+    "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)"
   },
-  "price": "\u20b92,35,000",
+  "price": "₹2,35,000",
   "priceValue": 235000,
   "material": "18K Rose Gold",
   "stoneType": "Laboratory-grown diamond",
   "style": "Three-Stone",
-  "dimensions": "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-  "careInstructions": "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-  "uniqueFeatures": "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+  "dimensions": "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for three-stone structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+  "careInstructions": "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+  "uniqueFeatures": "Thoughtful three-stone design featuring a graceful teardrop pear shape that blends slimming length with bright sparkle, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
   "dateAdded": "2026-06-14T12:00:00Z",
   "popularityScore": 7,
   "family": "diamond",
   "subcategory": "rings",
   "madeToOrder": false,
-  "leadTime": "7-21 days after design and payment confirmation"
+  "leadTime": "7-21 days after design and payment confirmation",
+  "diamondOrigin": "Laboratory-grown diamond",
+  "certificationLab": "IGI Certified",
+  "metalPurity": "18K Rose Gold",
+  "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)",
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "rings",
+    "gold",
+    "rose-gold",
+    "18k-gold",
+    "pear-cut",
+    "three-stone",
+    "bridal",
+    "anniversary",
+    "igi-certified",
+    "bis-hallmarked"
+  ]
 }

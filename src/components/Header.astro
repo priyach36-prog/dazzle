@@ -1,49 +1,54 @@
 ---
 // src/components/Header.astro
+import { businessContact } from '../data/businessContact.js';
 ---
 <header class="site-header">
-  <div class="header-trust-strip" aria-label="Dazzle trust highlights">
+  <div class="header-trust-strip" aria-label="Dazzle India standards">
     <div class="container trust-strip-content">
-      <span>Laboratory-grown diamond disclosure</span>
-      <span>IGI and hallmark guidance</span>
-      <span>Private WhatsApp consultation</span>
+      <span>100% Disclosed Laboratory-Grown Diamonds</span>
+      <span>IGI Certified &amp; BIS HUID Hallmarked</span>
+      <span>Bhagalpur, India · Insured Pan-India Delivery</span>
     </div>
   </div>
 
   <div class="container header-content">
     <div class="logo">
-      <a href="/" aria-label="Dazzle home">
-        <img src="/images/logo-diamond.png" alt="Dazzle" width="150" height="50" />
+      <a href="/" aria-label="Dazzle — Certified Laboratory-Grown Diamond Jewellery India home">
+        <img src="/images/logo-diamond.png" alt="Dazzle — Certified Laboratory-Grown Diamond Jewellery India" width="150" height="41" decoding="async" />
       </a>
     </div>
     <nav class="main-nav" aria-label="Primary navigation">
       <ul>
         <li><a href="/collections/">Catalogue</a></li>
+        <li><a href="/tags/">Browse Tags</a></li>
         <li><a href="/laboratory-grown-diamond-rings/">Rings</a></li>
-        <li><a href="/laboratory-grown-diamond-pendants/">Pendants</a></li>
+        <li><a href="/laboratory-grown-diamond-pendants/">Neckpieces</a></li>
+        <li><a href="/laboratory-grown-diamond-earrings/">Earrings</a></li>
         <li><a href="/custom-laboratory-grown-diamond-jewellery/">Custom</a></li>
-        <li><a href="/laboratory-grown-diamond-buying-guide/">Guide</a></li>
-        <li><a href="/policies/">Policies</a></li>
+        <li><a href="/laboratory-grown-diamond-buying-guide/">Buying Guide</a></li>
+        <li><a href="/blog/">Journal</a></li>
       </ul>
     </nav>
-    <a href="/contact/" class="header-consultation-link">WhatsApp Consultation</a>
+    <a href="/contact/" class="header-consultation-link" aria-label={`Book a private consultation with Dazzle (${businessContact.displayPhone})`}>
+      Book Consultation
+    </a>
   </div>
 </header>
 
 <style>
   .site-header { background-color: #fff; border-bottom: 1px solid #eee; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
   .header-trust-strip { background: #2b2624; color: #f4dfbd; border-bottom: 1px solid rgba(176,160,140,.28); }
-  .trust-strip-content { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: center; padding: .55rem 1rem; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-align: center; text-transform: uppercase; }
+  .trust-strip-content { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; align-items: center; justify-content: center; padding: .55rem 1rem; font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-align: center; text-transform: uppercase; }
   .trust-strip-content span { display: inline-flex; align-items: center; gap: .45rem; }
-  .trust-strip-content span::before { content: '◆'; color: #B0A08C; font-size: .72rem; line-height: 1; }
-  .header-content { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; padding: 1rem; }
-  .logo img { height: 50px; width: auto; }
+  .trust-strip-content span::before { content: '◆'; color: #B0A08C; font-size: .7rem; line-height: 1; }
+  .header-content { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; padding: .95rem 1rem; }
+  .logo img { height: 42px; width: auto; }
   .main-nav { flex: 1; }
-  .main-nav ul { list-style: none; display: flex; gap: 1.05rem; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; }
-  .main-nav a { font-weight: 700; font-size: .98rem; color: #555; transition: color .3s ease; }
-  .main-nav a:hover { color: #B0A08C; }
-  .header-consultation-link { flex: 0 0 auto; border: 1px solid rgba(176,160,140,.65); border-radius: 999px; color: #7d6d5b; font-size: .92rem; font-weight: 700; padding: .65rem 1rem; text-decoration: none; transition: background .25s ease, color .25s ease, border-color .25s ease; white-space: nowrap; }
-  .header-consultation-link:hover { background: #B0A08C; border-color: #B0A08C; color: #fff; text-decoration: none; }
-  @media (max-width: 960px) { .header-content { flex-direction: column; gap: .75rem; text-align: center; } .main-nav ul { gap: .55rem 1rem; } }
-  @media (max-width: 560px) { .trust-strip-content { gap: .4rem; font-size: .72rem; } .trust-strip-content span { width: 100%; justify-content: center; } .header-consultation-link { width: 100%; text-align: center; } }
+  .main-nav ul { list-style: none; display: flex; gap: .95rem 1.1rem; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; }
+  .main-nav a { font-weight: 700; font-size: .95rem; color: #4a433d; transition: color .25s ease; }
+  .main-nav a:hover { color: #8c7356; }
+  .header-consultation-link { flex: 0 0 auto; border: 1.5px solid #8c7356; border-radius: 999px; color: #5b4936; font-size: .9rem; font-weight: 700; padding: .6rem 1.1rem; text-decoration: none; transition: background .25s ease, color .25s ease, border-color .25s ease; white-space: nowrap; }
+  .header-consultation-link:hover { background: #2b2624; border-color: #2b2624; color: #f4dfbd; text-decoration: none; }
+  @media (max-width: 1020px) { .header-content { flex-direction: column; gap: .75rem; text-align: center; } .main-nav ul { gap: .55rem .95rem; } }
+  @media (max-width: 560px) { .trust-strip-content { gap: .35rem; font-size: .7rem; } .trust-strip-content span { width: 100%; justify-content: center; } .header-consultation-link { width: 100%; text-align: center; } }
 </style>

@@ -1,66 +1,126 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DiamondTaxonomyNav from '../components/DiamondTaxonomyNav.astro';
-import TrustLedger from '../components/TrustLedger.astro';
-import ConsultationPath from '../components/ConsultationPath.astro';
-import MerchantTrustChecklist from '../components/MerchantTrustChecklist.astro';
+import BreadcrumbStructuredData from '../components/BreadcrumbStructuredData.astro';
 import FaqStructuredData from '../components/FaqStructuredData.astro';
-import LocalServiceStructuredData from '../components/LocalServiceStructuredData.astro';
+import ConsultationPath from '../components/ConsultationPath.astro';
+import TrustLedger from '../components/TrustLedger.astro';
+import LeadCapturePanel from '../components/LeadCapturePanel.astro';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Policies', path: '/policies/' },
+  { name: 'Bespoke & Custom Order Policy', path: '/custom-order-policy/' },
+];
+
 const faqs = [
   {
-    "question": "Why does Dazzle use the full phrase laboratory-grown diamond?",
-    "answer": "Clear origin disclosure helps buyers understand what they are shortlisting and keeps the catalogue aligned with transparent jewellery selling."
+    question: 'Do I see 3D CAD drawings before my bespoke ring or pendant is cast?',
+    answer:
+      'Yes. For custom silhouettes, Dazzle prepares 3D CAD renderings showing exact band width, gallery height, prong placement, and stone proportions so you can review and approve every millimetre in writing before metal casting begins.',
   },
   {
-    "question": "Can I ask for certificate details before paying?",
-    "answer": "Yes. Certificate, metal purity, lead time, and policy terms should be confirmed before advance payment."
+    question: 'How is payment structured for bespoke commissions?',
+    answer:
+      'Exact milestone advance percentages, final balance timing, and cancellation rules are stated clearly on your written specification sheet before any payment is made. No work or stone reservation starts without your signed confirmation.',
   },
   {
-    "question": "Is every item ready to ship?",
-    "answer": "Many Dazzle pieces should be treated as made-to-order or availability-confirmed designs. The consultation step confirms final availability."
-  }
+    question: 'Can I request design revisions after approving the specification?',
+    answer:
+      'Minor adjustments prior to casting are accommodated cleanly whenever feasible. Changes requested after stone reservation, casting, or setting may adjust metal weight, INR quotation, and delivery timeline, and are re-quoted transparently before proceeding.',
+  },
 ];
 ---
-<BaseLayout title="Custom Order Policy" description="Custom order process and advance-payment policy for Dazzle laboratory-grown diamond jewellery.">
+<BaseLayout
+  title="Bespoke & Custom Order Policy"
+  description="Understand Dazzle India's structured custom laboratory-grown diamond jewellery commission workflow—from stone shortlisting and 3D CAD sign-off to BIS hallmarking and insured delivery."
+>
+  <BreadcrumbStructuredData items={breadcrumbs} />
   <FaqStructuredData items={faqs} />
-  <LocalServiceStructuredData name="Custom Order Policy" />
-  <main class="container strategic-page">
-    <section class="strategic-hero">
-      <p class="strategic-kicker">Dazzle guide</p>
-      <h1>Custom order policy</h1>
-      <p>Custom jewellery needs a precise process so buyers understand what changes after approval.</p>
-      <div class="strategic-actions">
-        <a href="/collections/" class="btn">Browse catalogue</a>
-        <a href="/contact/" class="btn btn-outline">Start consultation</a>
+
+  <div class="container policy-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        {breadcrumbs.map((crumb, index) => (
+          <li>
+            {index < breadcrumbs.length - 1 ? <a href={crumb.path}>{crumb.name}</a> : <span>{crumb.name}</span>}
+            {index < breadcrumbs.length - 1 && <span class="separator">/</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <section class="policy-hero">
+      <p class="policy-kicker">Dazzle India · Bespoke Atelier Governance</p>
+      <h1>Bespoke &amp; Custom Order Policy</h1>
+      <p>
+        Commissioning a custom engagement ring, bridal suite, or heirloom pendant requires engineering precision and financial transparency. Dazzle governs every bespoke order through documented milestones—ensuring you approve stone credentials, 3D CAD geometry, INR pricing, and timelines before casting begins.
+      </p>
+      <div class="policy-actions">
+        <a href="/custom-laboratory-grown-diamond-jewellery/" class="btn">Explore Bespoke Commissions</a>
+        <a href="/contact/" class="btn btn-outline">Start a Custom Brief</a>
       </div>
     </section>
-    <section class="content-block"><h2>Approval step</h2><p>Final design, metal purity, stone specification, estimate, and lead time should be approved before production.</p></section>
-<section class="content-block"><h2>Advance payment</h2><p>Advance amount and cancellation terms should be confirmed in writing before work begins.</p></section>
-<section class="content-block"><h2>Specification changes</h2><p>Changes after stone sourcing or production may affect price and timeline.</p></section>
+
+    <article class="content-block">
+      <h2>1. Design Brief &amp; Certified Stone Selection</h2>
+      <p>
+        Every custom commission opens with an unhurried consultation capturing your inspiration images, wearability preferences, ring or wrist measurements, metal choice (14K/18K gold or Pt 950 platinum), and comfortable INR budget band. Our desk curates matching laboratory-grown diamond options accompanied by IGI report specifications for your review.
+      </p>
+    </article>
+
+    <article class="content-block">
+      <h2>2. 3D CAD Sign-Off &amp; Written Specification Sheet</h2>
+      <p>
+        Once your centre stone and design direction are selected, we issue 3D CAD proportion visuals alongside a binding written specification sheet recording carat weight, 4Cs, growth method, estimated gold/platinum weight, BIS HUID hallmarking commitment, total INR price, advance schedule, and estimated delivery window (typically 14–21 days from sign-off).
+      </p>
+    </article>
+
+    <article class="content-block">
+      <h2>3. Advance Confirmation, Changes &amp; Cancellations</h2>
+      <p>
+        Production commences only after written specification approval and receipt of the agreed commission advance. Because stones are specifically allocated and mountings are cast to your bespoke dimensions, cancellation after casting or stone sourcing has commenced is subject to non-recoverable sourcing and crafting costs detailed on your order confirmation. Any post-approval modifications are quoted in writing before execution.
+      </p>
+    </article>
+
+    <ConsultationPath title="How Every Bespoke Commission Progresses" />
     <TrustLedger compact={true} />
-    <section class="faq-block">
-      <h2>Buyer questions</h2>
+
+    <section class="faq-block" aria-labelledby="custom-faq-title">
+      <h2 id="custom-faq-title">Bespoke Commission Questions</h2>
       <div class="faq-grid">
-        {faqs.map((item) => (<article><h3>{item.question}</h3><p>{item.answer}</p></article>))}
+        {faqs.map((item) => (
+          <article>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
       </div>
     </section>
-  </main>
+
+    <LeadCapturePanel title="Share your reference sketch or custom design brief" productName="Custom Order Policy" />
+  </div>
 </BaseLayout>
+
 <style>
-  .strategic-page{padding-bottom:4rem}
-  .strategic-hero{margin:2rem 0;padding:clamp(2rem,6vw,4rem);border-radius:28px;background:radial-gradient(circle at 20% 20%,rgba(244,223,189,.22),transparent 32%),linear-gradient(135deg,#2b2624,#4b4038);color:#fffaf4}
-  .strategic-kicker{margin:0 0 .5rem;color:#f4dfbd;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-  .strategic-hero h1{max-width:920px;margin:0 0 1rem;color:#fffaf4;font-size:clamp(2.3rem,6vw,4.8rem);line-height:1}
-  .strategic-hero p:not(.strategic-kicker){max-width:820px;margin:0 0 1.5rem;color:rgba(255,250,244,.86);font-size:1.1rem;line-height:1.75}
-  .strategic-actions{display:flex;flex-wrap:wrap;gap:.85rem}
-  .strategic-actions .btn-outline{border-color:rgba(244,223,189,.8);color:#f4dfbd}
-  .strategic-actions .btn-outline:hover{background:#f4dfbd;color:#2b2624}
-  .content-block{margin:1rem 0;padding:1.5rem;border:1px solid rgba(176,160,140,.22);border-radius:20px;background:#fff}
-  .content-block h2{margin:0 0 .65rem;color:#3b332e}
-  .content-block p{margin:0;color:#665b52;line-height:1.75}
-  .faq-block{margin:3rem 0}
-  .faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
-  .faq-grid article{padding:1rem;border:1px solid rgba(176,160,140,.22);border-radius:18px;background:#fffaf4}
-  .faq-grid h3{margin:0 0 .45rem;color:#3b332e}
-  .faq-grid p{margin:0;color:#665b52;line-height:1.6}
+  .policy-page { padding-bottom: 4rem; }
+  .breadcrumbs { margin: 1.25rem 0; color: #7b7169; font-size: 0.9rem; }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .separator { color: #b7aaa0; margin-left: 0.35rem; }
+  .policy-hero { margin: 1rem 0 2rem; padding: clamp(2rem, 5vw, 3.5rem); border-radius: 24px; background: radial-gradient(circle at 20% 20%, rgba(244,223,189,.22), transparent 32%), linear-gradient(135deg, #2b2624, #4b4038); color: #fffaf4; }
+  .policy-kicker { margin: 0 0 .5rem; color: #f4dfbd; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .policy-hero h1 { max-width: 900px; margin: 0 0 1rem; color: #fffaf4; font-size: clamp(2.1rem, 5vw, 3.8rem); line-height: 1.06; }
+  .policy-hero p:not(.policy-kicker) { max-width: 820px; margin: 0 0 1.5rem; color: rgba(255,250,244,.88); font-size: 1.06rem; line-height: 1.75; }
+  .policy-actions { display: flex; flex-wrap: wrap; gap: .85rem; }
+  .policy-actions .btn-outline { border-color: rgba(244,223,189,.8); color: #f4dfbd; }
+  .policy-actions .btn-outline:hover { background: #f4dfbd; color: #2b2624; }
+  .content-block { margin: 1.15rem 0; padding: clamp(1.35rem, 3vw, 2rem); border: 1px solid rgba(176,160,140,.22); border-radius: 18px; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.04); }
+  .content-block h2 { margin: 0 0 .7rem; color: #3b332e; font-size: 1.4rem; }
+  .content-block p { margin: 0 0 .9rem; color: #554c45; line-height: 1.8; font-size: 1.02rem; }
+  .content-block p:last-child { margin-bottom: 0; }
+  .faq-block { margin: 2.5rem 0; }
+  .faq-block h2 { color: #3b332e; margin-bottom: 1rem; }
+  .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .faq-grid article { padding: 1.25rem; border: 1px solid rgba(176,160,140,.24); border-radius: 16px; background: #fffaf4; }
+  .faq-grid h3 { margin: 0 0 .5rem; color: #3b332e; font-size: 1.08rem; }
+  .faq-grid p { margin: 0; color: #5e534a; line-height: 1.68; }
 </style>

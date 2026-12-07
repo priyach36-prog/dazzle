@@ -8,6 +8,7 @@ interface Product {
   name: string;
   category: string;
   material?: string;
+  leadTime?: string;
   details?: ProductDetails;
 }
 
@@ -17,27 +18,30 @@ interface Props {
 
 const { product } = Astro.props;
 const isCustomProduct = product.category === 'custom';
-const certification = product.details?.certification || 'available certification details';
-const material = product.material || 'the selected material';
+const certification = product.details?.certification || 'independent IGI laboratory-grown diamond grading documentation';
+const material = product.material || '14K/18K BIS-hallmarked gold or Pt 950 platinum';
+const leadTime = product.leadTime || '7–21 days after written specification approval';
 
 const faqs = [
   {
-    question: 'Is this piece certified?',
-    answer: `Where applicable, this design includes ${certification}. We can also walk you through the grading details before you make a decision.`,
+    question: `How is the laboratory-grown diamond in the ${product.name} certified?`,
+    answer: `Every eligible solitaire and centre stone is accompanied by ${certification}. Before you confirm payment, Dazzle shares the exact report details—carat weight, cut, colour, clarity, growth method (CVD or HPHT), and girdle laser inscription where applicable—so you can independently verify the certificate online.`,
   },
   {
-    question: 'Can this design be customized?',
+    question: `Can I customise the metal purity or stone specifications for this design?`,
     answer: isCustomProduct
-      ? 'Yes. This piece is intended for a custom consultation, so metal, stone shape, budget, and timeline can be discussed before production.'
-      : `Yes. Many pieces can be adapted in ${material}, stone size, or setting style depending on availability.`,
+      ? 'Yes. Bespoke commissions are engineered around your brief—including stone shape, carat weight, 14K/18K yellow, rose, or white gold (BIS HUID hallmarked) or Pt 950 platinum, and finger or wrist sizing—with written approval before casting begins.'
+      : `Yes. This piece is specified in ${material}, and during private consultation we can tailor metal tone, carat weight, or colour/clarity grades to fit your INR budget and wearability preferences.`,
   },
   {
-    question: 'Can I schedule a video or in-person consultation?',
-    answer: 'Yes. Use the product inquiry options on this page and mention your preferred consultation mode and timing.',
+    question: 'How does insured delivery across India work?',
+    answer: `Once crafting and quality inspection are complete (${leadTime}), Dazzle shares macro confirmation photographs and your tax invoice before dispatching via insured pan-India courier in tamper-evident packaging with recipient identity verification, or arranging private collection at our Bhagalpur, Bihar studio.`,
   },
   {
-    question: 'How long does a custom or made-to-order piece take?',
-    answer: 'Timelines depend on stone sourcing, design complexity, and finishing requirements. We confirm the expected timeline during consultation before you proceed.',
+    question: 'What return, exchange, or resizing protections apply?',
+    answer: isCustomProduct
+      ? 'Bespoke and custom-engraved commissions are crafted to your approved specifications and are non-returnable once stone sourcing or casting starts. Eligible ring styles can be reviewed for post-delivery resizing as detailed in our Return and Exchange Policy.'
+      : 'Unworn, unaltered standard catalogue pieces accompanied by the original invoice, intact tag, and IGI grading report qualify for our 7-day inspection and return/exchange window. Review full terms on our Return and Exchange Policy page.',
   },
 ];
 
@@ -58,8 +62,8 @@ const structuredData = {
 <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
 <section class="product-faq" aria-labelledby="product-faq-title">
-  <p class="faq-kicker">Before you inquire</p>
-  <h2 id="product-faq-title">Common questions</h2>
+  <p class="faq-kicker">Buyer Assurance</p>
+  <h2 id="product-faq-title">Frequently asked questions</h2>
 
   <div class="faq-list">
     {faqs.map((faq) => (
@@ -76,23 +80,23 @@ const structuredData = {
     margin-top: 2rem;
     padding: 1.4rem;
     border: 1px solid rgba(176, 160, 140, 0.3);
-    border-radius: 12px;
+    border-radius: 14px;
     background: #fffaf4;
   }
 
   .faq-kicker {
     margin: 0 0 0.35rem;
-    color: #A0907C;
+    color: #8c7356;
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
   .product-faq h2 {
     margin: 0 0 1rem;
-    color: #555;
-    font-size: 1.45rem;
+    color: #3b332e;
+    font-size: 1.4rem;
   }
 
   .faq-list {
@@ -109,19 +113,20 @@ const structuredData = {
 
   .faq-list summary {
     cursor: pointer;
-    color: #555;
+    color: #3b332e;
     font-weight: 700;
-    padding: 0.9rem 1rem;
+    padding: 0.95rem 1.05rem;
+    line-height: 1.45;
   }
 
   .faq-list summary:hover {
-    color: #A0907C;
+    color: #8c7356;
   }
 
   .faq-list p {
     margin: 0;
-    padding: 0 1rem 1rem;
-    color: #666;
-    line-height: 1.65;
+    padding: 0 1.05rem 1.05rem;
+    color: #5e534a;
+    line-height: 1.7;
   }
 </style>

@@ -1,66 +1,134 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DiamondTaxonomyNav from '../components/DiamondTaxonomyNav.astro';
-import TrustLedger from '../components/TrustLedger.astro';
-import ConsultationPath from '../components/ConsultationPath.astro';
-import MerchantTrustChecklist from '../components/MerchantTrustChecklist.astro';
+import BreadcrumbStructuredData from '../components/BreadcrumbStructuredData.astro';
 import FaqStructuredData from '../components/FaqStructuredData.astro';
-import LocalServiceStructuredData from '../components/LocalServiceStructuredData.astro';
+import TrustLedger from '../components/TrustLedger.astro';
+import LeadCapturePanel from '../components/LeadCapturePanel.astro';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Policies', path: '/policies/' },
+  { name: 'Insured Pan-India Shipping Policy', path: '/shipping-policy/' },
+];
+
 const faqs = [
   {
-    "question": "Why does Dazzle use the full phrase laboratory-grown diamond?",
-    "answer": "Clear origin disclosure helps buyers understand what they are shortlisting and keeps the catalogue aligned with transparent jewellery selling."
+    question: 'Does Dazzle deliver laboratory-grown diamond jewellery outside Bhagalpur and Bihar?',
+    answer:
+      'Yes. While private studio consultations and handovers are available in Bhagalpur, Bihar, Dazzle dispatches eligible orders across serviceable metro and Tier-1/Tier-2 pin codes throughout India using fully insured, tamper-evident precious-cargo couriers.',
   },
   {
-    "question": "Can I ask for certificate details before paying?",
-    "answer": "Yes. Certificate, metal purity, lead time, and policy terms should be confirmed before advance payment."
+    question: 'Who bears transit risk while my diamond jewellery is in courier transit?',
+    answer:
+      'Dazzle insures eligible shipments up to the moment of verified recipient handover. All parcels ship in discreet, tamper-evident security packaging requiring recipient identity confirmation and OTP/signature verification.',
   },
   {
-    "question": "Is every item ready to ship?",
-    "answer": "Many Dazzle pieces should be treated as made-to-order or availability-confirmed designs. The consultation step confirms final availability."
-  }
+    question: 'How long does production and pan-India delivery take?',
+    answer:
+      'Standard catalogue pieces typically require 7–14 days for stone setting, hallmarking, and quality inspection, while bespoke commissions require 14–21 days after CAD sign-off. Insured courier transit across India typically takes 2–7 business days depending on destination pin code.',
+  },
 ];
 ---
-<BaseLayout title="Shipping Policy" description="Shipping and delivery policy for Dazzle laboratory-grown diamond jewellery consultations and made-to-order pieces.">
+<BaseLayout
+  title="Insured Pan-India Shipping & Handover Policy"
+  description="Learn how Dazzle (mydazzle.in) handles crafting timelines, tamper-evident insured courier shipping across India, recipient ID verification, and Bhagalpur studio collection."
+>
+  <BreadcrumbStructuredData items={breadcrumbs} />
   <FaqStructuredData items={faqs} />
-  <LocalServiceStructuredData name="Shipping Policy" />
-  <main class="container strategic-page">
-    <section class="strategic-hero">
-      <p class="strategic-kicker">Dazzle guide</p>
-      <h1>Shipping policy</h1>
-      <p>Delivery terms must be clear before Merchant Center or paid distribution.</p>
-      <div class="strategic-actions">
-        <a href="/collections/" class="btn">Browse catalogue</a>
-        <a href="/contact/" class="btn btn-outline">Start consultation</a>
+
+  <div class="container policy-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        {breadcrumbs.map((crumb, index) => (
+          <li>
+            {index < breadcrumbs.length - 1 ? <a href={crumb.path}>{crumb.name}</a> : <span>{crumb.name}</span>}
+            {index < breadcrumbs.length - 1 && <span class="separator">/</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <section class="policy-hero">
+      <p class="policy-kicker">Dazzle India · Logistics &amp; Transit Protection</p>
+      <h1>Insured Pan-India Shipping &amp; Handover Policy</h1>
+      <p>
+        Fine diamond jewellery demands security from our workbench to your hands. Every eligible Dazzle shipment is insured in transit, sealed in tamper-evident discreet packaging, and delivered with verified recipient handover across serviceable Indian pin codes—or presented in person by appointment in Bhagalpur, Bihar.
+      </p>
+      <div class="policy-actions">
+        <a href="/collections/" class="btn">Explore the Catalogue</a>
+        <a href="/contact/" class="btn btn-outline">Check Delivery to Your City</a>
       </div>
     </section>
-    <section class="content-block"><h2>Shipping confirmation</h2><p>Dazzle should confirm delivery city, expected date, insurance handling, and handover process before final payment.</p></section>
-<section class="content-block"><h2>Made-to-order timelines</h2><p>Product pages may show indicative lead times, but the final timeline should be confirmed during consultation.</p></section>
-<section class="content-block"><h2>Customer communication</h2><p>Send final photos, invoice details, and dispatch confirmation when the item is ready.</p></section>
+
+    <article class="content-block">
+      <h2>1. Crafting, Hallmarking &amp; Dispatch Windows</h2>
+      <p>
+        Because Dazzle pairs verified stones with individually sized BIS-hallmarked gold or Pt 950 platinum settings rather than shipping mass-warehoused stock, standard catalogue orders typically require <strong>7 to 14 days</strong> for setting, hallmark assaying, and final gemological inspection. Bespoke made-to-order commissions typically require <strong>14 to 21 days</strong> following written 3D CAD approval.
+      </p>
+      <p>
+        Your exact estimated dispatch date is confirmed in writing on your specification sheet before advance payment. If you are planning around a wedding, engagement, or anniversary date, notify our desk during consultation so we confirm feasibility before you commit.
+      </p>
+    </article>
+
+    <article class="content-block">
+      <h2>2. Insured Pan-India Courier Transit &amp; Discreet Packaging</h2>
+      <p>
+        Eligible orders ship across India at zero additional shipping fee via specialised high-value jewellery logistics partners. Transit typically takes <strong>2 to 7 business days</strong> depending on pin-code serviceability. Every parcel is sealed in unbranded, tamper-evident outer packaging so contents remain confidential during transit, enclosing your jewellery box, tax invoice, and original IGI certificate where applicable.
+      </p>
+    </article>
+
+    <article class="content-block">
+      <h2>3. Pre-Dispatch Inspection &amp; Verified Recipient Handover</h2>
+      <p>
+        Before dispatch, Dazzle shares high-resolution macro photographs and/or video of your completed piece alongside tracking credentials and invoice details. Upon delivery, the designated recipient must present government-issued photo identification (such as Aadhaar, PAN, or Passport) and complete OTP/signature verification. We strongly advise inspecting the tamper-evident seal prior to accepting the parcel and recording a brief unboxing video for seamless insurance coverage in the unlikely event of transit irregularity.
+      </p>
+    </article>
+
+    <article class="content-block">
+      <h2>4. Private Bhagalpur Studio Collection</h2>
+      <p>
+        Clients residing in or visiting Bhagalpur and neighbouring districts of Bihar may elect private in-person collection by appointment, allowing direct loupe inspection of the stone, girdle inscription, and BIS HUID hallmark alongside our desk before handover.
+      </p>
+    </article>
+
     <TrustLedger compact={true} />
-    <section class="faq-block">
-      <h2>Buyer questions</h2>
+
+    <section class="faq-block" aria-labelledby="ship-faq-title">
+      <h2 id="ship-faq-title">Shipping &amp; Delivery Questions</h2>
       <div class="faq-grid">
-        {faqs.map((item) => (<article><h3>{item.question}</h3><p>{item.answer}</p></article>))}
+        {faqs.map((item) => (
+          <article>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
       </div>
     </section>
-  </main>
+
+    <LeadCapturePanel title="Confirm pin-code serviceability and target delivery date" productName="Shipping Policy" />
+  </div>
 </BaseLayout>
+
 <style>
-  .strategic-page{padding-bottom:4rem}
-  .strategic-hero{margin:2rem 0;padding:clamp(2rem,6vw,4rem);border-radius:28px;background:radial-gradient(circle at 20% 20%,rgba(244,223,189,.22),transparent 32%),linear-gradient(135deg,#2b2624,#4b4038);color:#fffaf4}
-  .strategic-kicker{margin:0 0 .5rem;color:#f4dfbd;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-  .strategic-hero h1{max-width:920px;margin:0 0 1rem;color:#fffaf4;font-size:clamp(2.3rem,6vw,4.8rem);line-height:1}
-  .strategic-hero p:not(.strategic-kicker){max-width:820px;margin:0 0 1.5rem;color:rgba(255,250,244,.86);font-size:1.1rem;line-height:1.75}
-  .strategic-actions{display:flex;flex-wrap:wrap;gap:.85rem}
-  .strategic-actions .btn-outline{border-color:rgba(244,223,189,.8);color:#f4dfbd}
-  .strategic-actions .btn-outline:hover{background:#f4dfbd;color:#2b2624}
-  .content-block{margin:1rem 0;padding:1.5rem;border:1px solid rgba(176,160,140,.22);border-radius:20px;background:#fff}
-  .content-block h2{margin:0 0 .65rem;color:#3b332e}
-  .content-block p{margin:0;color:#665b52;line-height:1.75}
-  .faq-block{margin:3rem 0}
-  .faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
-  .faq-grid article{padding:1rem;border:1px solid rgba(176,160,140,.22);border-radius:18px;background:#fffaf4}
-  .faq-grid h3{margin:0 0 .45rem;color:#3b332e}
-  .faq-grid p{margin:0;color:#665b52;line-height:1.6}
+  .policy-page { padding-bottom: 4rem; }
+  .breadcrumbs { margin: 1.25rem 0; color: #7b7169; font-size: 0.9rem; }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .separator { color: #b7aaa0; margin-left: 0.35rem; }
+  .policy-hero { margin: 1rem 0 2rem; padding: clamp(2rem, 5vw, 3.5rem); border-radius: 24px; background: radial-gradient(circle at 20% 20%, rgba(244,223,189,.22), transparent 32%), linear-gradient(135deg, #2b2624, #4b4038); color: #fffaf4; }
+  .policy-kicker { margin: 0 0 .5rem; color: #f4dfbd; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .policy-hero h1 { max-width: 900px; margin: 0 0 1rem; color: #fffaf4; font-size: clamp(2.1rem, 5vw, 3.8rem); line-height: 1.06; }
+  .policy-hero p:not(.policy-kicker) { max-width: 820px; margin: 0 0 1.5rem; color: rgba(255,250,244,.88); font-size: 1.06rem; line-height: 1.75; }
+  .policy-actions { display: flex; flex-wrap: wrap; gap: .85rem; }
+  .policy-actions .btn-outline { border-color: rgba(244,223,189,.8); color: #f4dfbd; }
+  .policy-actions .btn-outline:hover { background: #f4dfbd; color: #2b2624; }
+  .content-block { margin: 1.15rem 0; padding: clamp(1.35rem, 3vw, 2rem); border: 1px solid rgba(176,160,140,.22); border-radius: 18px; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.04); }
+  .content-block h2 { margin: 0 0 .7rem; color: #3b332e; font-size: 1.4rem; }
+  .content-block p { margin: 0 0 .9rem; color: #554c45; line-height: 1.8; font-size: 1.02rem; }
+  .content-block p:last-child { margin-bottom: 0; }
+  .faq-block { margin: 2.5rem 0; }
+  .faq-block h2 { color: #3b332e; margin-bottom: 1rem; }
+  .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .faq-grid article { padding: 1.25rem; border: 1px solid rgba(176,160,140,.24); border-radius: 16px; background: #fffaf4; }
+  .faq-grid h3 { margin: 0 0 .5rem; color: #3b332e; font-size: 1.08rem; }
+  .faq-grid p { margin: 0; color: #5e534a; line-height: 1.68; }
 </style>

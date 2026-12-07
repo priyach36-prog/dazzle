@@ -1,117 +1,243 @@
 ---
 // src/pages/about.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ConsultationPath from '../components/ConsultationPath.astro';
+import TagBrowseBar from '../components/TagBrowseBar.astro';
+import TrustLedger from '../components/TrustLedger.astro';
+import { businessContact } from '../data/businessContact.js';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'About Dazzle', path: '/about/' },
+];
 ---
-<BaseLayout title="About Dazzle" description="Learn about Dazzle's consultation-first approach to diamond jewelry, transparent guidance, and custom design support.">
-  <section class="about-us-hero container">
-    <p class="about-kicker">About Dazzle</p>
-    <h1 class="text-center mb-4">Diamond jewelry, chosen with clarity.</h1>
-    <img src="/images/about-hero.png" alt="Jeweler at work" class="about-hero-image" loading="eager" />
-  </section>
+<BaseLayout
+  title="About Dazzle — Certified Laboratory-Grown Diamond Jewellery India"
+  description="Meet Dazzle (mydazzle.in), an independent Indian jewellery house in Bhagalpur, Bihar offering IGI-certified laboratory-grown diamond jewellery in BIS-hallmarked gold and platinum."
+  image="/images/about-hero.png"
+  preloadImage="/images/about-hero.png"
+>
+  <div class="container about-wrapper">
+    <Breadcrumbs items={breadcrumbs} />
 
-  <section class="about-content container mt-4 mb-4">
-    <div class="text-block">
-      <h2>Consultation-first, not pressure-first</h2>
-      <p>Dazzle is built around considered jewelry decisions. Whether you are exploring a ready piece, comparing diamond details, or planning a custom design, our role is to guide you through the choices that matter: design, certification, metal, budget, timeline, and long-term wearability.</p>
-    </div>
+    <section class="about-us-hero">
+      <p class="about-kicker">Independent Indian Jewellery House · mydazzle.in</p>
+      <h1 class="text-center mb-4">Fine laboratory-grown diamond jewellery, made simple and honest.</h1>
+      <p class="about-hero-lead">
+        Based in Bhagalpur, Bihar and serving families across India, Dazzle was created so buying diamond jewellery feels calm, clear, and trustworthy—with real IGI certificates, BIS HUID hallmarked gold, and honest INR pricing.
+      </p>
+      <img
+        src="/images/about-hero.png"
+        alt="Dazzle jewellery craftsperson inspecting a laboratory-grown diamond setting"
+        width="1536"
+        height="1024"
+        class="about-hero-image"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </section>
 
-    <div class="text-block">
-      <h2>Transparency around quality</h2>
-      <p>Diamond buying can feel opaque when every detail sounds technical. We focus on explaining the practical meaning of cut, clarity, color, carat, certification, and setting quality so you can make a confident decision instead of relying on guesswork.</p>
-    </div>
+    <section class="about-content mt-4 mb-4">
+      <article class="text-block">
+        <h2>Who We Are: An Independent Indian House</h2>
+        <p>
+          <strong>Dazzle (mydazzle.in)</strong> operates as an independent, consultation-first Indian fine jewellery studio based in Bhagalpur, Bihar, with insured pan-India delivery on eligible orders. We are not affiliated with international lifestyle storefronts or unrelated retail namesakes; our singular discipline is certified laboratory-grown diamond jewellery crafted for Indian wearers in 14K and 18K BIS-hallmarked gold and Pt 950 platinum.
+        </p>
+        <p>
+          Whether a family is commissioning an engagement solitaire in Patna or Delhi, comparing matched diamond studs for daily office wear in Bengaluru, or seeking a private appointment in Bhagalpur, every inquiry is handled directly by our jewellery desk—never outsourced to scripted call centres or automated checkout funnels.
+        </p>
+      </article>
 
-    <div class="text-block">
-      <h2>Custom design with clear steps</h2>
-      <p>For custom rings and bespoke jewelry, we keep the process structured. We begin with your intent and references, discuss stone and metal options, clarify budget and timeline, and move forward only after the design direction feels right.</p>
-    </div>
+      <article class="text-block">
+        <h2>How We Source &amp; Verify Every Stone</h2>
+        <p>
+          Two laboratory-grown diamonds carrying the same nominal carat weight and clarity grade on paper can perform very differently in daylight. Our selection standard prioritises optical light return—specifically table percentage, crown and pavilion angles, symmetry, polish, and clean crystal material free of brown, grey, or milky undertones that frequently appear in unvetted CVD or HPHT stock.
+        </p>
+        <p>
+          Every centre solitaire and high-consideration piece is positioned around independent IGI grading reports with verifiable certificate numbers and microscopic girdle laser inscriptions. We explicitly disclose growth origin on every quotation and tax invoice, and we never substitute moissanite, cubic zirconia, or coated simulants under ambiguous diamond wording.
+        </p>
+      </article>
 
-    <div class="about-cta">
-      <h2>Planning a meaningful piece?</h2>
-      <p>Start with a consultation or browse the current collection to understand the design language that fits you best.</p>
-      <div class="about-actions">
-        <a href="/contact/" class="btn">Book a Consultation</a>
-        <a href="/collections/" class="secondary-link">Browse Collections</a>
+      <article class="text-block">
+        <h2>Why Consultation-First Protects the Buyer</h2>
+        <p>
+          Traditional showroom counters often reward speed over scrutiny, while mass-market e-commerce sites rely on inflated reference prices and countdown timers. Dazzle operates on the opposite premise: fine jewellery should be reviewed calmly with family, verified against independent documents, and priced transparently in Indian Rupees (INR) before any payment changes hands.
+        </p>
+        <p>
+          For ready-to-confirm designs and bespoke commissions alike, we issue a written specification sheet covering stone dimensions, 4Cs, growth method, BIS HUID hallmarking or platinum purity, ring or wrist sizing, making breakdown, insured delivery timeline, and applicable return or resizing terms before work begins.
+        </p>
+      </article>
+
+      <article class="text-block entity-facts">
+        <h2>Verifiable Studio Credentials</h2>
+        <dl class="facts-grid">
+          <div>
+            <dt>Brand &amp; Official Domain</dt>
+            <dd>Dazzle — <strong>https://mydazzle.in/</strong></dd>
+          </div>
+          <div>
+            <dt>Studio Location</dt>
+            <dd>{businessContact.address}</dd>
+          </div>
+          <div>
+            <dt>Service Coverage</dt>
+            <dd>{businessContact.serviceArea}</dd>
+          </div>
+          <div>
+            <dt>Direct Telephone &amp; WhatsApp</dt>
+            <dd><a href={`tel:${businessContact.telHref}`}>{businessContact.displayPhone}</a></dd>
+          </div>
+          <div>
+            <dt>Official Email</dt>
+            <dd><a href={`mailto:${businessContact.email}`}>{businessContact.email}</a></dd>
+          </div>
+          <div>
+            <dt>Standards &amp; Policies</dt>
+            <dd>
+              <a href="/certification-policy/">Certification Policy</a> ·
+              <a href="/shipping-policy/">Insured Shipping</a> ·
+              <a href="/return-exchange-policy/">Returns &amp; Exchange</a>
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      <ConsultationPath />
+      <TagBrowseBar title="Start Exploring Dazzle by Tag" />
+      <TrustLedger compact={true} />
+
+      <div class="about-cta">
+        <h2>Planning an engagement ring, milestone gift, or bespoke commission?</h2>
+        <p>
+          Begin with an unhurried private consultation or explore our curated INR catalogue to shortlist silhouettes and specifications that fit your requirements.
+        </p>
+        <div class="about-actions">
+          <a href="/contact/" class="btn">Book a Private Consultation</a>
+          <a href="/collections/" class="secondary-link">Explore the Full Catalogue →</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
+  .about-wrapper { padding-bottom: 3rem; }
+  .breadcrumbs { margin: 1.25rem 0; color: #7b7169; font-size: 0.9rem; }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .separator { color: #b7aaa0; margin-left: 0.35rem; }
+
   .about-us-hero {
-    padding: 3rem 1rem;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #fffaf4 0%, #f0f0f0 100%);
+    padding: clamp(2rem, 5vw, 3.5rem) 1.5rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fffaf4 0%, #f2ece3 100%);
+    border: 1px solid rgba(176, 160, 140, 0.25);
     text-align: center;
   }
 
   .about-kicker {
-    margin: 0 0 0.35rem;
-    color: #A0907C;
+    margin: 0 0 0.45rem;
+    color: #8c7356;
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
   .about-us-hero h1 {
-    max-width: 760px;
+    max-width: 820px;
     margin-left: auto;
     margin-right: auto;
-    color: #555;
-    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    color: #3b332e;
+    font-size: clamp(2.1rem, 4.8vw, 3.4rem);
     line-height: 1.1;
   }
 
-  .about-hero-image {
-    max-width: 800px;
-    margin: 0 auto;
-    border-radius: 14px;
-    box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+  .about-hero-lead {
+    max-width: 760px;
+    margin: 0 auto 2rem;
+    color: #5e534a;
+    font-size: 1.08rem;
+    line-height: 1.75;
   }
 
-  .about-content {
-    padding: 3rem 1rem;
+  .about-hero-image {
+    width: 100%;
+    max-width: 820px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
   }
+
+  .about-content { padding: 1.5rem 0; }
 
   .text-block,
   .about-cta {
-    background-color: white;
-    padding: 2.5rem;
-    border-radius: 14px;
-    border: 1px solid rgba(176, 160, 140, 0.2);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    background-color: #fff;
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    border-radius: 18px;
+    border: 1px solid rgba(176, 160, 140, 0.22);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
     margin-bottom: 1.5rem;
   }
 
   .text-block h2,
   .about-cta h2 {
-    font-size: 2rem;
-    color: #B0A08C;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: #3b332e;
     margin-bottom: 1rem;
   }
 
   .text-block p,
   .about-cta p {
-    color: #555;
-    font-size: 1.1rem;
-    line-height: 1.8;
+    color: #554c45;
+    font-size: 1.05rem;
+    line-height: 1.82;
+    margin-bottom: 1rem;
+  }
+
+  .text-block p:last-child { margin-bottom: 0; }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .facts-grid div {
+    padding: 1rem;
+    border: 1px solid rgba(176, 160, 140, 0.2);
+    border-radius: 14px;
+    background: #fffaf4;
+  }
+
+  .facts-grid dt {
+    color: #8c7356;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .facts-grid dd {
+    margin: 0;
+    color: #3b332e;
+    line-height: 1.6;
+    font-size: 0.96rem;
   }
 
   .about-cta {
-    background: #2b2624;
+    background: linear-gradient(135deg, #2b2624, #453b34);
     color: #fffaf4;
     text-align: center;
   }
 
-  .about-cta h2 {
-    color: #fffaf4;
-  }
-
-  .about-cta p {
-    max-width: 680px;
-    margin: 0 auto 1.4rem;
-    color: rgba(255, 250, 244, 0.86);
-  }
+  .about-cta h2 { color: #fffaf4; }
+  .about-cta p { max-width: 680px; margin: 0 auto 1.4rem; color: rgba(255, 250, 244, 0.88); }
 
   .about-actions {
     display: flex;
@@ -121,8 +247,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     align-items: center;
   }
 
-  .secondary-link {
-    color: #f4dfbd;
-    font-weight: 700;
-  }
+  .secondary-link { color: #f4dfbd; font-weight: 700; }
 </style>

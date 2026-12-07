@@ -4,7 +4,7 @@
   "category": "custom",
   "mainImage": "/images/products/bracelet1.png",
   "additionalImages": [],
-  "description": "Custom consultation for a laboratory-grown diamond tennis bracelet built to preferred carat range and metal purity. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+  "description": "Design your own Custom Tennis Bracelet Consultation with Dazzle India. Set with Client-selected Laboratory-Grown Diamonds in a continuous, smoothly linked diamond line designed to stay flat on the wrist without flipping, this custom piece is handcrafted in Client-selected 14K / 18K Gold or Pt 950 Platinum with clear laboratory-grown diamond disclosure, IGI certificate guidance, 3D preview approval before casting, and insured pan-India delivery.",
   "details": {
     "metal": "Custom 14K or 18K Gold",
     "mainStone": "Client-selected Laboratory-Grown Diamonds",
@@ -13,23 +13,33 @@
     "clarity": "Client selected",
     "certification": "Certificate details shared before order",
     "growthMethod": "CVD or HPHT confirmed during consultation",
-    "certificateNumber": "Shared when the selected stone is reserved"
+    "certificateNumber": "Shared when the selected stone is reserved",
+    "metalHallmark": "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum"
   },
   "price": "Price Upon Request",
   "priceValue": 0,
   "material": "Customizable",
   "stoneType": "Laboratory-grown diamond",
   "diamondOrigin": "Laboratory-grown diamond",
-  "certificationLab": "IGI or equivalent report guidance",
-  "metalHallmark": "BIS hallmarking guidance for gold jewellery",
-  "metalPurity": "Confirmed during consultation",
+  "certificationLab": "Certificate details shared before order",
+  "metalHallmark": "BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum",
+  "metalPurity": "Client-selected 14K / 18K Gold or Pt 950 Platinum",
   "style": "Custom Bracelet",
   "productType": "Custom > Tennis Bracelet",
-  "dimensions": "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-  "careInstructions": "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-  "uniqueFeatures": "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+  "dimensions": "Bespoke proportions—carat dimensions, band profile, chain length, or wrist fit—are engineered to your brief and verified via 3D CAD drawings prior to casting.",
+  "careInstructions": "Store individually in a lined jewellery box; avoid chlorine and harsh abrasives, and schedule periodic setting checks.",
+  "uniqueFeatures": "One-on-one help choosing your certified stone, a 3D design preview to approve before casting, BIS HUID hallmarking for 14K/18K gold or Pt 950 mark for platinum, and insured delivery anywhere in India.",
   "leadTime": "7-21 days after specification approval",
   "madeToOrder": true,
   "dateAdded": "2026-06-07T10:00:00Z",
-  "popularityScore": 6
+  "popularityScore": 6,
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "custom-jewellery",
+    "bracelets",
+    "tennis-bracelets",
+    "bridal",
+    "anniversary"
+  ]
 }

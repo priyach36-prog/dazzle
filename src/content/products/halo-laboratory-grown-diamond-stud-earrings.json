@@ -6,7 +6,7 @@
   "additionalImages": [
     "/images/products/solitaire-round-2.png"
   ],
-  "description": "A consultation-led halo laboratory-grown diamond stud earrings designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+  "description": "Handcrafted in 18K Yellow Gold, the Halo Laboratory-Grown Diamond Stud Earrings features 0.80 Carat Total Weight Laboratory-Grown Diamonds set in a sparkling frame of accent diamonds that makes the centre stone look noticeably larger. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
   "details": {
     "metal": "18K Yellow Gold",
     "mainStone": "0.80 Carat Total Weight Laboratory-Grown Diamonds",
@@ -14,21 +14,39 @@
     "color": "F-G",
     "clarity": "VS2",
     "certification": "IGI Certified",
-    "growthMethod": "CVD or HPHT to be confirmed before purchase",
-    "metalHallmark": "BIS hallmarking to be confirmed for gold settings"
+    "growthMethod": "CVD or HPHT (disclosed on grading report prior to billing)",
+    "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)"
   },
-  "price": "\u20b91,20,000",
+  "price": "₹1,20,000",
   "priceValue": 120000,
   "material": "18K Yellow Gold",
   "stoneType": "Laboratory-grown diamond",
   "style": "Halo Stud",
-  "dimensions": "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-  "careInstructions": "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-  "uniqueFeatures": "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+  "dimensions": "Pair-matched diameter and balanced post geometry calibrated for 0.80 Carat Total Weight Laboratory-Grown Diamonds; choice of screw-back, push-back, or hinged lock closure is confirmed prior to crafting.",
+  "careInstructions": "Remove before heavy gym or household work. Clean gently in lukewarm mild soap solution and store separately to preserve mirror polish.",
+  "uniqueFeatures": "Thoughtful halo stud design featuring a sparkling frame of accent diamonds that makes the centre stone look noticeably larger, backed by BIS HUID Hallmarked 18K Gold (750 purity), clear INR pricing, and real photos of your finished piece before dispatch.",
   "dateAdded": "2026-06-14T12:00:00Z",
   "popularityScore": 8,
   "family": "diamond",
   "subcategory": "earrings",
   "madeToOrder": false,
-  "leadTime": "7-21 days after design and payment confirmation"
+  "leadTime": "7-21 days after design and payment confirmation",
+  "diamondOrigin": "Laboratory-grown diamond",
+  "certificationLab": "IGI Certified",
+  "metalPurity": "18K Yellow Gold",
+  "metalHallmark": "BIS HUID Hallmarked 18K Gold (750 purity)",
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "earrings",
+    "gold",
+    "yellow-gold",
+    "18k-gold",
+    "halo",
+    "studs",
+    "daily-wear",
+    "gifting",
+    "igi-certified",
+    "bis-hallmarked"
+  ]
 }

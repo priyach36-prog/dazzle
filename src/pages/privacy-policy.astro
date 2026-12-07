@@ -2,52 +2,73 @@
 // src/pages/privacy-policy.astro
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadcrumbStructuredData from '../components/BreadcrumbStructuredData.astro';
 
 const privacyPolicy = await getEntry('pages', 'privacy-policy');
 if (!privacyPolicy) throw new Error('Missing src/content/pages/privacy-policy.md');
 const { Content } = await privacyPolicy.render();
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Policies', path: '/policies/' },
+  { name: 'Privacy Policy', path: '/privacy-policy/' },
+];
 ---
 <BaseLayout title={privacyPolicy.data.title} description={privacyPolicy.data.description}>
-  <section class="container p-4 mt-4 mb-4 privacy-page">
-    <h1 class="text-center mb-4">{privacyPolicy.data.title}</h1>
-    <div class="privacy-content">
-      <Content />
-    </div>
-    {privacyPolicy.data.updatedAt && (
-      <p class="text-small mt-4"><em>Last updated: {privacyPolicy.data.updatedAt.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</em></p>
-    )}
-  </section>
+  <BreadcrumbStructuredData items={breadcrumbs} />
+
+  <div class="container privacy-wrapper">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        {breadcrumbs.map((crumb, index) => (
+          <li>
+            {index < breadcrumbs.length - 1 ? <a href={crumb.path}>{crumb.name}</a> : <span>{crumb.name}</span>}
+            {index < breadcrumbs.length - 1 && <span class="separator">/</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <section class="p-4 mt-2 mb-4 privacy-page">
+      <p class="privacy-kicker">Dazzle India · Data Governance</p>
+      <h1 class="mb-4">{privacyPolicy.data.title}</h1>
+      <div class="privacy-content">
+        <Content />
+      </div>
+      {privacyPolicy.data.updatedAt && (
+        <p class="text-small mt-4">
+          <em>Last updated: {privacyPolicy.data.updatedAt.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</em>
+        </p>
+      )}
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
+  .privacy-wrapper { padding-bottom: 3rem; }
+  .breadcrumbs { margin: 1.25rem 0; color: #7b7169; font-size: 0.9rem; }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .separator { color: #b7aaa0; margin-left: 0.35rem; }
+
   .privacy-page {
     background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 8px 26px rgba(0,0,0,0.06);
+    border-radius: 18px;
+    border: 1px solid rgba(176, 160, 140, 0.22);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.05);
+    padding: clamp(1.5rem, 4vw, 3rem);
   }
-
-  .privacy-content {
-    color: #666;
-    font-size: 1.05rem;
-    line-height: 1.75;
+  .privacy-kicker {
+    margin: 0 0 0.4rem;
+    color: #8c7356;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
-
-  .text-small {
-    font-size: 0.8rem;
-    color: #777;
-  }
-
-  .privacy-content :global(h2) {
-    margin-top: 1.5rem;
-  }
-
-  .privacy-content :global(ul) {
-    margin-left: 2rem;
-    list-style: disc;
-    margin-bottom: 1.5rem;
-  }
-
-  .privacy-content :global(li) {
-    margin-bottom: 0.5rem;
-  }
+  .privacy-page h1 { color: #3b332e; }
+  .privacy-content { color: #554c45; font-size: 1.03rem; line-height: 1.8; }
+  .text-small { font-size: 0.85rem; color: #756b63; }
+  .privacy-content :global(h2) { margin-top: 1.75rem; color: #3b332e; font-size: 1.38rem; }
+  .privacy-content :global(ul) { margin-left: 1.5rem; list-style: disc; margin-bottom: 1.25rem; }
+  .privacy-content :global(li) { margin-bottom: 0.5rem; }
 </style>

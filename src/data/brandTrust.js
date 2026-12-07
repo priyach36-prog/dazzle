@@ -1,32 +1,34 @@
 export const trustPillars = [
   {
-    title: 'Explicit origin disclosure',
-    text: 'Product copy uses the full term laboratory-grown diamond so the buyer is never left guessing about origin.',
+    title: 'Clear & Honest Origin',
+    text: 'Every diamond we offer is clearly described as a laboratory-grown diamond—identical in sparkle and hardness to a mined diamond, and never confused with simulants like moissanite or cubic zirconia.',
   },
   {
-    title: 'IGI-first certification guidance',
-    text: 'High-consideration pieces are positioned around independent grading details, certificate review, and laser inscription checks when available.',
+    title: 'Independent IGI Verification',
+    text: 'Solitaires and centre stones come with independent IGI grading reports and verifiable certificate numbers that you can check online with your family before confirming your order.',
   },
   {
-    title: 'BIS hallmarked metal focus',
-    text: 'Gold pieces should be sold with BIS hallmarking and clear metal purity language for the setting.',
+    title: 'BIS HUID Hallmarked Gold & Platinum',
+    text: 'Every 14K and 18K gold piece carries mandatory BIS hallmarking with a 6-digit HUID code verifiable in the BIS Care app, while platinum pieces are crafted in genuine Pt 950.',
   },
   {
-    title: 'Consultation before commitment',
-    text: 'The site favours WhatsApp-led guidance, quotes, and made-to-order clarity instead of pressure-led checkout tactics.',
+    title: 'Calm Advice Before You Pay',
+    text: 'No rushed counters or fake timers. Speak with us on WhatsApp, by video, or in Bhagalpur to confirm carat weight, cut, metal purity, ring size, written INR price, and delivery date first.',
   },
 ];
 
 export const buyingQuestions = [
-  'What occasion is the jewellery for?',
-  'What budget range is comfortable?',
-  'Which metal purity and colour do you prefer?',
-  'Do you want a ready design or made-to-order customisation?',
-  'Do you need IGI certificate details before confirmation?',
-  'What delivery city and timeline should be planned for?',
+  'What occasion are you buying or gifting this piece for?',
+  'What INR budget range feels comfortable for you?',
+  'Do you prefer yellow gold, white gold, rose gold (14K/18K), or platinum?',
+  'Are you choosing a catalogue piece or planning a custom design?',
+  'Do you want to review IGI certificate details before confirming?',
+  'Which Indian city and date should we plan insured delivery around?',
 ];
 
 export const complianceCopy = {
-  short: 'Dazzle describes these pieces as laboratory-grown diamond jewellery and avoids shorthand or ambiguous diamond-origin language in commercial copy.',
-  note: 'Product availability, certification numbers, gold purity, delivery timeline, exchange terms, and final pricing should be confirmed during consultation before purchase.',
+  short:
+    'Every Dazzle piece uses clearly disclosed laboratory-grown diamonds set in BIS-hallmarked gold or Pt 950 platinum—never moissanite, cubic zirconia, or disguised simulants.',
+  note:
+    'Before you pay an advance, Dazzle sends you a written summary confirming IGI report details, growth method (CVD or HPHT), metal purity, final INR quote, and insured delivery timeline.',
 };

@@ -4,7 +4,7 @@
   "category": "bracelets",
   "mainImage": "/images/products/bracelet1.png",
   "additionalImages": [],
-  "description": "Station bracelet with bezel-set laboratory-grown diamonds for light daily wear. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+  "description": "Handcrafted in Yellow Gold (14K or 18K confirmed at consultation), the Station Laboratory-Grown Diamond Bracelet features 0.75 Carat Total Laboratory-Grown Diamonds set in evenly spaced diamond stations that feel light and effortless for everyday layering. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
   "details": {
     "metal": "18K Yellow Gold",
     "mainStone": "0.75 Carat Total Laboratory-Grown Diamonds",
@@ -13,23 +13,35 @@
     "clarity": "VS2-SI1",
     "certification": "IGI report guidance",
     "growthMethod": "CVD or HPHT confirmed during consultation",
-    "certificateNumber": "Shared when the selected stone is reserved"
+    "certificateNumber": "Shared when the selected stone is reserved",
+    "metalHallmark": "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
   },
   "price": "₹1,45,000",
   "priceValue": 145000,
   "material": "Yellow Gold",
   "stoneType": "Laboratory-grown diamond",
   "diamondOrigin": "Laboratory-grown diamond",
-  "certificationLab": "IGI or equivalent report guidance",
-  "metalHallmark": "BIS hallmarking guidance for gold jewellery",
-  "metalPurity": "18K",
+  "certificationLab": "IGI report guidance",
+  "metalHallmark": "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+  "metalPurity": "Yellow Gold (14K or 18K confirmed at consultation)",
   "style": "Station",
   "productType": "Bracelet > Station",
-  "dimensions": "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-  "careInstructions": "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-  "uniqueFeatures": "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+  "dimensions": "Tailored to your exact wrist circumference (typically 6.25 to 7.25 inches) with double-safety box clasp engineering suited for 0.75 Carat Total Laboratory-Grown Diamonds.",
+  "careInstructions": "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+  "uniqueFeatures": "Thoughtful station design featuring evenly spaced diamond stations that feel light and effortless for everyday layering, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
   "leadTime": "7-21 days after specification approval",
   "madeToOrder": true,
   "dateAdded": "2026-06-14T10:00:00Z",
-  "popularityScore": 6
+  "popularityScore": 6,
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "bracelets",
+    "gold",
+    "yellow-gold",
+    "daily-wear",
+    "gifting",
+    "igi-certified",
+    "bis-hallmarked"
+  ]
 }

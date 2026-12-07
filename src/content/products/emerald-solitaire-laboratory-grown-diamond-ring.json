@@ -6,7 +6,7 @@
   "additionalImages": [
     "/images/products/emerald-pendant-2.png"
   ],
-  "description": "1.20 carat emerald-cut laboratory-grown diamond solitaire ring in platinum. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+  "description": "Handcrafted in Pt 950 Platinum, the Emerald Solitaire Laboratory-Grown Diamond Ring features 1.20 Carat Emerald-Cut Laboratory-Grown Diamond set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
   "details": {
     "metal": "Platinum",
     "mainStone": "1.20 Carat Emerald-Cut Laboratory-Grown Diamond",
@@ -15,23 +15,34 @@
     "clarity": "VS1",
     "certification": "IGI report guidance",
     "growthMethod": "CVD or HPHT confirmed during consultation",
-    "certificateNumber": "Shared when the selected stone is reserved"
+    "certificateNumber": "Shared when the selected stone is reserved",
+    "metalHallmark": "Pt 950 platinum purity mark confirmed on invoice"
   },
   "price": "₹2,65,000",
   "priceValue": 265000,
   "material": "Platinum",
   "stoneType": "Laboratory-grown diamond",
   "diamondOrigin": "Laboratory-grown diamond",
-  "certificationLab": "IGI or equivalent report guidance",
-  "metalHallmark": "BIS hallmarking guidance for gold jewellery",
-  "metalPurity": "Platinum",
+  "certificationLab": "IGI report guidance",
+  "metalHallmark": "Pt 950 platinum purity mark confirmed on invoice",
+  "metalPurity": "Pt 950 Platinum",
   "style": "Solitaire",
   "productType": "Ring > Engagement > Solitaire",
-  "dimensions": "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-  "careInstructions": "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-  "uniqueFeatures": "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+  "dimensions": "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for solitaire structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+  "careInstructions": "Platinum develops a natural satin patina over time; clean gently with warm soapy water and soft brush, and schedule annual prong checks.",
+  "uniqueFeatures": "Thoughtful solitaire design featuring a crisp step-cut emerald shape known for clean, mirror-like flashes of light, backed by Pt 950 platinum purity mark confirmed on invoice, clear INR pricing, and real photos of your finished piece before dispatch.",
   "leadTime": "7-21 days after specification approval",
   "madeToOrder": true,
   "dateAdded": "2026-06-02T10:00:00Z",
-  "popularityScore": 8
+  "popularityScore": 8,
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "rings",
+    "platinum",
+    "emerald-cut",
+    "solitaire",
+    "engagement",
+    "igi-certified"
+  ]
 }

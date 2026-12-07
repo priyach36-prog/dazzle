@@ -6,6 +6,7 @@ interface ArticleData {
   title: string;
   description: string;
   pubDate: Date;
+  updatedDate?: Date;
   author: string;
   image?: string;
   tags?: string[];
@@ -23,25 +24,26 @@ const siteUrl = siteConfig.url.replace(/\/$/, '');
 const articleUrl = `${siteUrl}/blog/${article.slug}/`;
 const logoUrl = `${siteUrl}/images/logo-diamond.png`;
 const imageUrl = article.data.image ? new URL(article.data.image, siteUrl).toString() : logoUrl;
+const publishedIso = article.data.pubDate.toISOString();
+const modifiedIso = (article.data.updatedDate || article.data.pubDate).toISOString();
 
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
+  '@id': `${articleUrl}#article`,
   headline: article.data.title,
   description: article.data.description,
   image: imageUrl,
-  datePublished: article.data.pubDate.toISOString(),
+  inLanguage: 'en-IN',
+  datePublished: publishedIso,
+  dateModified: modifiedIso,
   author: {
-    '@type': 'Person',
-    name: article.data.author,
+    '@type': 'Organization',
+    name: article.data.author || 'Dazzle Gemological Desk',
+    url: `${siteUrl}/about/`,
   },
   publisher: {
-    '@type': 'Organization',
-    name: siteConfig.name,
-    logo: {
-      '@type': 'ImageObject',
-      url: logoUrl,
-    },
+    '@id': `${siteUrl}/#organization`,
   },
   mainEntityOfPage: {
     '@type': 'WebPage',

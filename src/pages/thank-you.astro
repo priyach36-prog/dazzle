@@ -1,34 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { businessContact } from '../data/businessContact.js';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Contact', path: '/contact/' },
+  { name: 'Request Received', path: '/thank-you/' },
+];
 ---
-<BaseLayout title="Thank You!" description="Thank you for your inquiry. We will get back to you shortly.">
-  <section class="container text-center p-4 mt-4 mb-4 thank-you-section">
-    <h1 class="mb-2">Thank You for Your Message!</h1>
-    <p class="mb-4">We have received your inquiry and will get back to you within 1-2 business days.</p>
+<BaseLayout
+  title="Consultation Request Received"
+  description="Thank you for contacting Dazzle India. Our diamond consultation desk will respond promptly."
+  noindex={true}
+>
+  <div class="container">
+    <Breadcrumbs items={breadcrumbs} includeSchema={false} />
+  </div>
+  <section class="container text-center p-4 mt-2 mb-4 thank-you-section">
+    <p class="ty-kicker">Dazzle India · Private Concierge Desk</p>
+    <h1 class="mb-2">Your Consultation Request Has Been Received</h1>
+    <p class="mb-4 ty-lead">
+      Our gemological desk reviews every brief personally and responds within one business day with curated options, IGI verification details, and transparent INR guidance. For immediate assistance, reach us directly at <a href={`tel:${businessContact.telHref}`}>{businessContact.displayPhone}</a>.
+    </p>
 
     <div class="thank-you-actions">
-      <a href="/collections/" class="btn">Browse Collections</a>
-      <a href="/diamond-buyer-guide/" class="secondary-link">Read Buyer Guide</a>
-      <a href="/contact/" class="secondary-link">Add More Details</a>
+      <a href="/collections/" class="btn">Explore the Catalogue</a>
+      <a href="/blog/diamond-buyer-guide/" class="secondary-link">Read the 4Cs Buyer Guide</a>
+      <a href="/contact/" class="secondary-link">Send Additional Details</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .thank-you-section {
-    min-height: 400px;
-  }
-
-  .thank-you-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .secondary-link {
-    color: #A0907C;
-    font-weight: 700;
-  }
+  .thank-you-section { min-height: 380px; background: #fff; border-radius: 18px; border: 1px solid rgba(176,160,140,.22); padding: clamp(2rem, 5vw, 3.5rem); }
+  .ty-kicker { margin: 0 0 0.45rem; color: #8c7356; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .ty-lead { max-width: 680px; margin: 0 auto 2rem; color: #554c45; line-height: 1.75; }
+  .thank-you-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center; }
+  .secondary-link { color: #7c664c; font-weight: 700; }
 </style>

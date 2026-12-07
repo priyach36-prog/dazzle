@@ -9,8 +9,8 @@ publish_mode: editorial_workflow
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
 
-site_url: "https://mydazzle.netlify.app"
-display_url: "https://mydazzle.netlify.app"
+site_url: "https://mydazzle.in"
+display_url: "https://mydazzle.in"
 logo_url: "/images/logo-diamond.png"
 
 collections:

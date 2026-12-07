@@ -7,7 +7,7 @@
     "/images/products/solitaire-round-2.png",
     "/images/products/solitaire-round-3.png"
   ],
-  "description": "A consultation-led radiant cathedral laboratory-grown diamond ring designed for buyers who want clear laboratory-grown diamond origin disclosure, certification guidance, and metal purity clarity before purchase.",
+  "description": "Handcrafted in Pt 950 Platinum, the Radiant Cathedral Laboratory-Grown Diamond Ring features 1.40 Carat Radiant Laboratory-Grown Diamond set in a trimmed-corner radiant cut combining rectangular elegance with full brilliant sparkle. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI Certified guidance, and a written INR quote before you pay.",
   "details": {
     "metal": "Platinum",
     "mainStone": "1.40 Carat Radiant Laboratory-Grown Diamond",
@@ -15,21 +15,34 @@
     "color": "F",
     "clarity": "VS1",
     "certification": "IGI Certified",
-    "growthMethod": "CVD or HPHT to be confirmed before purchase",
-    "metalHallmark": "BIS hallmarking to be confirmed for gold settings"
+    "growthMethod": "CVD or HPHT (disclosed on grading report prior to billing)",
+    "metalHallmark": "Pt 950 platinum purity mark confirmed on invoice"
   },
-  "price": "\u20b92,80,000",
+  "price": "₹2,80,000",
   "priceValue": 280000,
   "material": "Platinum",
   "stoneType": "Laboratory-grown diamond",
   "style": "Cathedral",
-  "dimensions": "Final dimensions depend on selected stone, size, and setting. Confirm during consultation.",
-  "careInstructions": "Avoid harsh chemicals, ultrasonic cleaning without guidance, and impact. Store separately and request professional inspection for prongs and clasps.",
-  "uniqueFeatures": "Made for transparent shortlisting: origin disclosure, certificate discussion, metal clarity, quote confirmation, and WhatsApp-led buying guidance.",
+  "dimensions": "Engineered to your verified Indian ring size (standard range 6–24) with balanced shank thickness for cathedral structural durability; exact millimetre stone spread and gallery height are recorded on your written pre-order specification sheet.",
+  "careInstructions": "Platinum develops a natural satin patina over time; clean gently with warm soapy water and soft brush, and schedule annual prong checks.",
+  "uniqueFeatures": "Thoughtful cathedral design featuring a trimmed-corner radiant cut combining rectangular elegance with full brilliant sparkle, backed by Pt 950 platinum purity mark confirmed on invoice, clear INR pricing, and real photos of your finished piece before dispatch.",
   "dateAdded": "2026-06-14T12:00:00Z",
   "popularityScore": 6,
   "family": "diamond",
   "subcategory": "rings",
   "madeToOrder": false,
-  "leadTime": "7-21 days after design and payment confirmation"
+  "leadTime": "7-21 days after design and payment confirmation",
+  "diamondOrigin": "Laboratory-grown diamond",
+  "certificationLab": "IGI Certified",
+  "metalPurity": "Pt 950 Platinum",
+  "metalHallmark": "Pt 950 platinum purity mark confirmed on invoice",
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "rings",
+    "platinum",
+    "radiant-cut",
+    "engagement",
+    "igi-certified"
+  ]
 }

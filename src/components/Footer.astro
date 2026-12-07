@@ -1,92 +1,151 @@
 ---
 // src/components/Footer.astro
+import { businessContact } from '../data/businessContact.js';
+import { getUsableSocials } from '../utils/businessContactReadiness.js';
+
+const usableSocials = getUsableSocials(businessContact.socials);
 ---
 <footer class="site-footer">
   <div class="container footer-content">
-    <div class="footer-section">
-      <h3>Dazzle</h3>
-      <p>Consultation-first diamond jewelry guidance for considered purchases.</p>
-      <p>© {new Date().getFullYear()} All rights reserved.</p>
+    <div class="footer-section footer-brand">
+      <h3>Dazzle — India</h3>
+      <p>
+        Independent Indian house of IGI-certified laboratory-grown diamond jewellery crafted in BIS-hallmarked gold and platinum. Consultation-first buying with transparent INR pricing and insured pan-India delivery.
+      </p>
+      <p class="footer-entity-meta">
+        <strong>Studio:</strong> {businessContact.address}<br />
+        <strong>Phone / WhatsApp:</strong> <a href={`tel:${businessContact.telHref}`}>{businessContact.displayPhone}</a><br />
+        <strong>Email:</strong> <a href={`mailto:${businessContact.email}`}>{businessContact.email}</a>
+      </p>
+      <p class="footer-copyright">© {new Date().getFullYear()} Dazzle (mydazzle.in). Independent Indian Jewellery House. All rights reserved.</p>
     </div>
+
     <div class="footer-section">
-      <h4>Quick Links</h4>
+      <h4>Collections &amp; Tags</h4>
       <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/collections/">Collections</a></li>
-        <li><a href="/about/">About Us</a></li>
-        <li><a href="/contact/">Contact Us</a></li>
-        <li><a href="/blog/">Blog & Insights</a></li>
-        <li><a href="/policies/">Our Policies</a></li>
-        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/collections/">Full Jewellery Catalogue</a></li>
+        <li><a href="/tags/">Browse All 40 Tags</a></li>
+        <li><a href="/tags/gold/">Gold Diamond Jewellery</a></li>
+        <li><a href="/collections/rings/">Diamond Rings</a></li>
+        <li><a href="/collections/necklaces/">Neckpieces &amp; Pendants</a></li>
+        <li><a href="/collections/earrings/">Diamond Earrings</a></li>
+        <li><a href="/collections/bracelets/">Bracelets &amp; Bangles</a></li>
+        <li><a href="/collections/custom/">Custom Designs</a></li>
       </ul>
     </div>
+
     <div class="footer-section">
-      <h4>Visit</h4>
-      <p>Use the contact page to reach the boutique team for private consultations, custom design discussions, and product inquiries.</p>
-      <p><a href="/contact/">Book a consultation</a></p>
+      <h4>Gemological Guides</h4>
+      <ul>
+        <li><a href="/laboratory-grown-diamonds/">Laboratory-Grown Diamonds Guide</a></li>
+        <li><a href="/laboratory-grown-diamond-buying-guide/">India Buying Guide</a></li>
+        <li><a href="/igi-certified-laboratory-grown-diamonds/">IGI Certification &amp; Verification</a></li>
+        <li><a href="/laboratory-grown-vs-natural-diamonds/">Laboratory-Grown vs Natural</a></li>
+        <li><a href="/blog/diamond-grading/">Diamond Grading &amp; Light Performance</a></li>
+        <li><a href="/blog/diamond-buyer-guide/">The 4Cs Buyer's Reference</a></li>
+        <li><a href="/blog/">Dazzle Diamond Journal</a></li>
+      </ul>
     </div>
-    <div class="footer-section social-media">
-      <h4>Learn</h4>
-      <a href="/diamond-grading/">Diamond Grading</a>
-      <a href="/diamond-buyer-guide/">Buyer Guide</a>
+
+    <div class="footer-section">
+      <h4>Trust, Policies &amp; Studio</h4>
+      <ul>
+        <li><a href="/about/">About Dazzle</a></li>
+        <li><a href="/contact/">Book a Private Consultation</a></li>
+        <li><a href="/laboratory-grown-diamonds-in-bhagalpur/">Bhagalpur Studio Consultation</a></li>
+        <li><a href="/laboratory-grown-diamonds-in-bihar/">Bihar Regional Service</a></li>
+        <li><a href="/certification-policy/">Certification &amp; Hallmark Policy</a></li>
+        <li><a href="/shipping-policy/">Insured Pan-India Shipping</a></li>
+        <li><a href="/return-exchange-policy/">Return, Exchange &amp; Resizing</a></li>
+        <li><a href="/custom-order-policy/">Bespoke Order Policy</a></li>
+        <li><a href="/policies/">All Policies</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a></li>
+      </ul>
+      {usableSocials.length > 0 && (
+        <div class="footer-socials" aria-label="Official Dazzle India profiles">
+          {usableSocials.map((social) => (
+            <a href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a>
+          ))}
+        </div>
+      )}
     </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    background-color: #333;
-    color: #f8f8f8;
-    padding: 2rem 0;
-    margin-top: 3rem;
+    background-color: #24201e;
+    color: #efe8df;
+    padding: 3rem 0 2.5rem;
+    margin-top: 3.5rem;
+    border-top: 3px solid #B0A08C;
   }
   .footer-content {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 2.25rem;
   }
-  .footer-section {
-    flex: 1;
-    min-width: 200px;
+  .footer-brand {
+    grid-column: span 1;
   }
   .footer-section h3, .footer-section h4 {
-    color: #B0A08C;
+    color: #e6d2b5;
     margin-bottom: 1rem;
+    font-size: 1.1rem;
   }
   .footer-section p {
-    font-size: 0.9rem;
-    line-height: 1.5;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: rgba(239, 232, 223, 0.86);
+    margin-bottom: 0.9rem;
+  }
+  .footer-entity-meta {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .footer-copyright {
+    font-size: 0.82rem;
+    color: rgba(239, 232, 223, 0.65);
+    margin-top: 1rem;
   }
   .footer-section ul {
     list-style: none;
+    margin: 0;
+    padding: 0;
   }
   .footer-section ul li {
     margin-bottom: 0.5rem;
   }
   .footer-section a {
-    color: #f8f8f8;
+    color: #efe8df;
     font-size: 0.9rem;
-    transition: color 0.3s ease;
+    transition: color 0.25s ease;
   }
   .footer-section a:hover {
-    color: #B0A08C;
+    color: #f4dfbd;
   }
-  .social-media a {
+  .footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1rem;
+  }
+  .footer-socials a {
     display: inline-block;
-    margin-right: 1rem;
-    margin-top: 0.5rem;
-    font-size: 1rem;
+    border: 1px solid rgba(244, 223, 189, 0.35);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #f4dfbd;
+    text-decoration: none;
   }
-
-  @media (max-width: 768px) {
+  .footer-socials a:hover {
+    background: #f4dfbd;
+    color: #24201e;
+  }
+  @media (min-width: 980px) {
     .footer-content {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-    .footer-section {
-      width: 100%;
+      grid-template-columns: 1.4fr 1fr 1.1fr 1.15fr;
     }
   }
 </style>

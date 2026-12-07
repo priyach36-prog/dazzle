@@ -4,7 +4,7 @@
   "category": "necklaces",
   "mainImage": "/images/products/emerald-pendant-1.png",
   "additionalImages": [],
-  "description": "Horizontal bar necklace with emerald-cut laboratory-grown diamonds for minimal daily wear. Dazzle confirms laboratory-grown diamond origin, certificate path, metal purity, and lead time before advance payment.",
+  "description": "Handcrafted in White Gold (14K or 18K confirmed at consultation), the Emerald Bar Laboratory-Grown Diamond Necklace features 0.65 Carat Total Emerald-Cut Laboratory-Grown Diamonds set in a crisp step-cut emerald shape known for clean, mirror-like flashes of light. Every piece from Dazzle (mydazzle.in) comes with clear laboratory-grown diamond disclosure, IGI report guidance guidance, and a written INR quote before you pay.",
   "details": {
     "metal": "18K White Gold",
     "mainStone": "0.65 Carat Total Emerald-Cut Laboratory-Grown Diamonds",
@@ -13,23 +13,35 @@
     "clarity": "VS2",
     "certification": "IGI report guidance",
     "growthMethod": "CVD or HPHT confirmed during consultation",
-    "certificateNumber": "Shared when the selected stone is reserved"
+    "certificateNumber": "Shared when the selected stone is reserved",
+    "metalHallmark": "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)"
   },
   "price": "₹1,10,000",
   "priceValue": 110000,
   "material": "White Gold",
   "stoneType": "Laboratory-grown diamond",
   "diamondOrigin": "Laboratory-grown diamond",
-  "certificationLab": "IGI or equivalent report guidance",
-  "metalHallmark": "BIS hallmarking guidance for gold jewellery",
-  "metalPurity": "18K",
+  "certificationLab": "IGI report guidance",
+  "metalHallmark": "BIS HUID Hallmarked Gold (purity confirmed on written specification sheet)",
+  "metalPurity": "White Gold (14K or 18K confirmed at consultation)",
   "style": "Bar Necklace",
   "productType": "Necklace > Bar",
-  "dimensions": "Final measurements, ring size, chain length, or bracelet length confirmed during consultation.",
-  "careInstructions": "Store separately, avoid harsh chemicals, and request professional cleaning guidance based on the final metal and setting.",
-  "uniqueFeatures": "Consultation-first design with explicit origin disclosure and verification before order confirmation.",
+  "dimensions": "Supplied with a proportioned 16-inch or 18-inch chain (custom lengths available on request) and balanced bail geometry for 0.65 Carat Total Emerald-Cut Laboratory-Grown Diamonds; exact pendant drop dimensions are confirmed in writing before dispatch.",
+  "careInstructions": "Store separately in a soft pouch, keep away from harsh chemicals, and schedule periodic prong and clasp inspections.",
+  "uniqueFeatures": "Thoughtful bar necklace design featuring a crisp step-cut emerald shape known for clean, mirror-like flashes of light, backed by BIS HUID Hallmarked Gold (purity confirmed on written specification sheet), clear INR pricing, and real photos of your finished piece before dispatch.",
   "leadTime": "7-21 days after specification approval",
   "madeToOrder": true,
   "dateAdded": "2026-06-11T10:00:00Z",
-  "popularityScore": 6
+  "popularityScore": 6,
+  "tags": [
+    "diamonds",
+    "jewellery",
+    "neckpieces",
+    "gold",
+    "white-gold",
+    "emerald-cut",
+    "gifting",
+    "igi-certified",
+    "bis-hallmarked"
+  ]
 }

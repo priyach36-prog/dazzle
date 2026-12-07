@@ -1,40 +1,45 @@
 ---
 title: Privacy Policy
-description: How Dazzle handles inquiry and consultation information shared through this website.
-updatedAt: 2026-05-28
+description: How Dazzle (mydazzle.in) collects, safeguards, uses, and retains personal inquiry and consultation data in accordance with Indian privacy standards.
+updatedAt: 2026-12-06
 ---
 
-Your privacy is important to us. This Privacy Policy explains how Dazzle handles information you share when you browse the website, submit a product inquiry, or request a consultation.
+Dazzle (**https://mydazzle.in/**), operating from Bhagalpur, Bihar, India, respects your privacy and handles personal information transparently in alignment with the principles of India's Digital Personal Data Protection Act, 2023 (DPDP Act). This Privacy Policy explains what data we collect when you browse our catalogue, submit a consultation brief, communicate via WhatsApp or telephone, or confirm an order—and how you remain in control of that data.
 
-## Information We Collect
+## 1. Personal Information We Collect
 
-We collect information you provide directly to us, such as your name, phone number, email address, selected product, consultation preference, and message details.
+We collect only the information you voluntarily provide to facilitate jewellery consultations, bespoke commissions, billing, and insured pan-India delivery:
 
-## How We Use Your Information
+- **Contact & Identity Details:** Full name, telephone/WhatsApp number, email address, and delivery city or postal address.
+- **Consultation & Order Preferences:** Shortlisted catalogue designs, INR budget range, metal purity preferences, ring or wrist measurements, occasion dates, and reference sketches.
+- **Billing & Insured Handover Documentation:** Invoicing details required under Indian tax compliance and recipient verification requirements mandated by precious-cargo insured couriers.
 
-We use the information we collect to:
+We do not deploy intrusive third-party ad-retargeting trackers, data brokers, or dark-pattern pop-ups on **mydazzle.in**.
 
-- Respond to product inquiries and consultation requests.
-- Discuss product availability, pricing, customization, delivery, and care questions.
-- Improve our website, product information, and customer support process.
-- Maintain basic inquiry records and meet applicable legal requirements.
+## 2. How We Use Your Information
 
-## Data Sharing and Disclosure
+Personal data is processed strictly for legitimate, buyer-requested purposes:
 
-We do not sell your personal information. We may share limited information with trusted service providers that help operate the website, process form submissions, communicate with you, or support customer service.
+- Preparing tailored laboratory-grown diamond shortlists, IGI certificate summaries, 3D CAD drawings, and written INR quotations.
+- Coordinating gold hallmarking, craftsmanship milestones, pre-dispatch verification photography, and insured pan-India courier delivery or Bhagalpur studio handover.
+- Issuing GST-compliant tax invoices, supporting resizing or post-delivery service requests, and fulfilling statutory accounting or regulatory obligations under Indian law.
 
-## Security
+## 3. Data Sharing & Confidentiality
 
-We take reasonable measures to protect submitted information. However, no internet transmission or storage system can be guaranteed as completely secure.
+Dazzle **never sells, rents, or trades** client personal data to third parties. Information is shared strictly on a need-to-know basis with essential operational partners—such as website form processors, insured high-value logistics carriers for verified delivery, and statutory compliance advisors—subject to confidentiality expectations.
 
-## Your Choices
+## 4. Retention & Security Safeguards
 
-You may ask us to access, correct, or delete inquiry information you previously shared, subject to practical and legal retention requirements.
+Consultation inquiries that do not proceed to orders are retained only for as long as reasonably required to assist follow-up questions. Confirmed order invoices, certification references, and tax records are retained for the period required under applicable Indian commercial and tax statutes. We implement reasonable technical and administrative safeguards to protect submitted records against unauthorised access or disclosure.
 
-## Changes to This Policy
+## 5. Your Rights (Access, Correction & Erasure)
 
-We may update this Privacy Policy when website features, business processes, or legal requirements change. The latest version will be posted on this page.
+You may contact our desk at any time to request access to the personal inquiry details you shared with us, correct inaccurate contact or sizing records, withdraw consent for follow-up communication, or request deletion of non-statutory inquiry records.
 
-## Contact Us
+## 6. Contact & Privacy Desk
 
-If you have questions about this Privacy Policy, please contact us through the contact page.
+For any privacy inquiry, correction request, or grievance regarding data handled on **mydazzle.in**, contact our Bhagalpur, Bihar studio directly:
+
+- **Email:** [hello@mydazzle.in](mailto:hello@mydazzle.in)
+- **Telephone / WhatsApp:** [+91-9471-499-233](tel:+919471499233)
+- **Consultation Form:** [Contact Dazzle India](/contact/)

@@ -1,21 +1,156 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadcrumbStructuredData from '../components/BreadcrumbStructuredData.astro';
 import LeadCapturePanel from '../components/LeadCapturePanel.astro';
+import TrustLedger from '../components/TrustLedger.astro';
+import { businessContact } from '../data/businessContact.js';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Buyer Protection & Policies', path: '/policies/' },
+];
+
+const policyDirectory = [
+  {
+    title: 'Certification & BIS HUID Hallmarking Policy',
+    summary:
+      'Mandatory laboratory-grown diamond origin disclosure, IGI grading report and girdle laser-inscription verification, BIS HUID gold hallmarking, and our zero-simulant guarantee.',
+    href: '/certification-policy/',
+  },
+  {
+    title: 'Insured Pan-India Shipping & Handover Policy',
+    summary:
+      'Crafting and dispatch windows, full transit insurance coverage across India, tamper-evident packaging, OTP/ID recipient verification, and Bhagalpur studio collection.',
+    href: '/shipping-policy/',
+  },
+  {
+    title: 'Return, Exchange & Ring Resizing Policy',
+    summary:
+      '7-day inspection window for unworn, unaltered standard catalogue pieces with original IGI certificate and invoice, bespoke commission exclusions, and prong-safe resizing terms.',
+    href: '/return-exchange-policy/',
+  },
+  {
+    title: 'Bespoke & Custom Order Policy',
+    summary:
+      'Step-by-step custom commission milestones: gemological stone shortlisting, 3D CAD proportion sign-off, written INR specification sheet, advance structure, and change rules.',
+    href: '/custom-order-policy/',
+  },
+  {
+    title: 'Privacy Policy (India DPDP Aligned)',
+    summary:
+      'How Dazzle (mydazzle.in) collects, secures, retains, and honours deletion requests for consultation briefs, WhatsApp messages, and order documentation.',
+    href: '/privacy-policy/',
+  },
+  {
+    title: 'Terms of Use',
+    summary:
+      'Legal governance of the Dazzle consultation catalogue, indicative INR pricing, written quotation precedence, intellectual property, and Indian jurisdiction.',
+    href: '/terms/',
+  },
+];
 ---
-<BaseLayout title="Policies" description="Dazzle policy overview for custom orders, certification, shipping, exchange, resizing, care, and consultation-led laboratory-grown diamond jewellery purchases.">
-  <section class="container page-section">
-    <h1>Dazzle Policies</h1>
-    <p class="large-text">These policy notes are written to help buyers understand the consultation-first process. Final order terms should be confirmed in writing before payment.</p>
-    <h2>Custom and made-to-order pieces</h2>
-    <p>Many laboratory-grown diamond pieces are made after design, metal, stone, and budget confirmation. Timelines depend on design complexity, certification availability, and metal work.</p>
-    <h2>Certification and disclosure</h2>
-    <p>Dazzle should disclose laboratory-grown diamond origin clearly and provide certificate details for eligible high-value pieces before confirmation.</p>
-    <h2>Gold hallmarking</h2>
-    <p>Gold jewellery should be discussed with BIS hallmarking and metal purity clarity. Ask for final metal details in the quote.</p>
-    <h2>Shipping and insurance</h2>
-    <p>Shipping route, insurance, identity verification, and handover process depend on product value and destination. Confirm these before dispatch.</p>
-    <h2>Exchange, resizing, and returns</h2>
-    <p>Custom pieces, engraved pieces, resized rings, and special-order stones may have limited returns. Confirm exchange and resizing terms before payment.</p>
-  </section>
-  <section class="container"><LeadCapturePanel title="Clarify policy terms before ordering" /></section>
+<BaseLayout
+  title="Buyer Protection Charter & Policies"
+  description="Read Dazzle India's authoritative policies covering IGI certification, BIS HUID hallmarking, insured pan-India shipping, returns, resizing, bespoke commissions, privacy, and terms of use."
+>
+  <BreadcrumbStructuredData items={breadcrumbs} />
+
+  <div class="container policies-hub">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a><span class="separator">/</span></li>
+        <li><span>Policies</span></li>
+      </ol>
+    </nav>
+
+    <section class="policies-hero">
+      <p class="policy-kicker">Dazzle India · Buyer Protection Charter</p>
+      <h1>Transparent Policies Before Every Commitment</h1>
+      <p>
+        High-consideration diamond jewellery requires enforceable written terms rather than fine print hidden after checkout. Dazzle (<strong>mydazzle.in</strong>) publishes every certification, hallmarking, insured shipping, return, resizing, and bespoke order standard openly—and confirms all applicable terms in writing on your specification sheet before any advance is collected.
+      </p>
+    </section>
+
+    <section class="policy-grid" aria-label="Dazzle policy documents">
+      {policyDirectory.map((policy) => (
+        <article class="policy-card">
+          <h2><a href={policy.href}>{policy.title}</a></h2>
+          <p>{policy.summary}</p>
+          <a class="policy-link" href={policy.href}>Read full policy →</a>
+        </article>
+      ))}
+    </section>
+
+    <section class="charter-summary">
+      <h2>Core Commercial Commitments</h2>
+      <div class="charter-columns">
+        <div>
+          <h3>Written Pre-Payment Specification</h3>
+          <p>
+            Every confirmed order—whether a ready catalogue silhouette or a bespoke engagement ring—is preceded by a written specification sheet detailing laboratory-grown diamond origin, IGI certificate parameters, metal purity, gross weight band, final INR price inclusive of applicable taxes, and estimated dispatch window.
+          </p>
+        </div>
+        <div>
+          <h3>Direct Indian Accountability</h3>
+          <p>
+            Questions regarding certification, delivery insurance, exchanges, or privacy are handled directly by our Bhagalpur, Bihar desk at <a href={`tel:${businessContact.telHref}`}>{businessContact.displayPhone}</a> and <a href={`mailto:${businessContact.email}`}>{businessContact.email}</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <TrustLedger compact={true} />
+    <LeadCapturePanel title="Need written clarification on any policy term before ordering?" />
+  </div>
 </BaseLayout>
+
+<style>
+  .policies-hub { padding-bottom: 3.5rem; }
+  .breadcrumbs { margin: 1.25rem 0; color: #7b7169; font-size: 0.9rem; }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .separator { color: #b7aaa0; margin-left: 0.35rem; }
+
+  .policies-hero {
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border-radius: 24px;
+    background: linear-gradient(135deg, #2b2624, #493f37);
+    color: #fffaf4;
+    margin-bottom: 2rem;
+  }
+  .policy-kicker { margin: 0 0 0.45rem; color: #f4dfbd; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .policies-hero h1 { color: #fffaf4; margin: 0 0 1rem; max-width: 820px; font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1.06; }
+  .policies-hero p:not(.policy-kicker) { color: rgba(255, 250, 244, 0.88); max-width: 780px; font-size: 1.06rem; line-height: 1.75; margin: 0; }
+
+  .policy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .policy-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid rgba(176, 160, 140, 0.24);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.04);
+  }
+  .policy-card h2 { margin: 0 0 0.65rem; font-size: 1.25rem; }
+  .policy-card h2 a { color: #3b332e; text-decoration: none; }
+  .policy-card h2 a:hover { color: #8c7356; }
+  .policy-card p { color: #5e534a; line-height: 1.7; flex: 1; margin: 0 0 1rem; }
+  .policy-link { color: #7c664c; font-weight: 700; }
+
+  .charter-summary {
+    background: #fffaf4;
+    border: 1px solid rgba(176, 160, 140, 0.28);
+    border-radius: 20px;
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    margin-bottom: 2rem;
+  }
+  .charter-summary h2 { color: #3b332e; margin: 0 0 1.2rem; }
+  .charter-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .charter-columns h3 { color: #5b4936; font-size: 1.12rem; margin: 0 0 0.5rem; }
+  .charter-columns p { color: #5e534a; line-height: 1.75; margin: 0; }
+</style>

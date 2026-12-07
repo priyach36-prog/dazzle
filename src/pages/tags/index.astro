@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import LeadCapturePanel from '../../components/LeadCapturePanel.astro';
+import { tagGroups, getProductsByTag } from '../../data/tagTaxonomy.js';
+import { jewelryItems } from '../../data/jewelry.js';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Browse by Tag', path: '/tags/' },
+];
+
+const populatedGroups = tagGroups.map((group) => ({
+  ...group,
+  tags: group.tags.map((tag) => ({
+    ...tag,
+    count: getProductsByTag(jewelryItems, tag.slug).length,
+  })),
+}));
+---
+<BaseLayout
+  title="Browse Jewellery & Diamonds by Tag — Gold, Rings, Neckpieces, Bracelets"
+  description="Easily find laboratory-grown diamond jewellery by tag on Dazzle India: browse diamonds, gold, platinum, rings, neckpieces, earrings, bracelets, diamond cuts, and gifting styles."
+>
+  <div class="container tags-hub-page">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <section class="tags-hero">
+      <p class="tags-kicker">Dazzle India · Complete Tag Directory</p>
+      <h1>Browse Diamonds &amp; Jewellery by Tag</h1>
+      <p>
+        Looking specifically for yellow gold neckpieces, platinum engagement solitaires, everyday diamond studs, or tennis bracelets? Pick any tag below to see matching pieces, transparent INR pricing, and helpful buying guides right away.
+      </p>
+      <div class="tags-hero-actions">
+        <a href="/collections/" class="btn">Combine Multiple Filters in Catalogue</a>
+        <a href="/contact/" class="btn btn-outline">Ask Us to Shortlist for You</a>
+      </div>
+    </section>
+
+    <div class="tag-groups-stack">
+      {populatedGroups.map((group) => (
+        <section class="tag-group-card" aria-labelledby={`tag-group-${group.id}`}>
+          <div class="tag-group-head">
+            <h2 id={`tag-group-${group.id}`}>{group.label}</h2>
+            <p>{group.description}</p>
+          </div>
+          <div class="tag-cards-grid">
+            {group.tags.map((tag) => (
+              <a href={`/tags/${tag.slug}/`} class="tag-directory-card">
+                <div class="tag-card-top">
+                  <strong>{tag.label}</strong>
+                  <span class="tag-count">{tag.count} {tag.count === 1 ? 'design' : 'designs'}</span>
+                </div>
+                <p>{tag.intro}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <LeadCapturePanel title="Prefer to tell us what you want instead of browsing tags?" />
+  </div>
+</BaseLayout>
+
+<style>
+  .tags-hub-page { padding-bottom: 3.5rem; }
+  .tags-hero {
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border-radius: 24px;
+    background: linear-gradient(135deg, #2b2624, #493f37);
+    color: #fffaf4;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  .tags-kicker { margin: 0 0 0.45rem; color: #f4dfbd; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .tags-hero h1 { color: #fffaf4; margin: 0 auto 0.9rem; max-width: 820px; font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.08; }
+  .tags-hero p:not(.tags-kicker) { color: rgba(255, 250, 244, 0.9); max-width: 760px; margin: 0 auto 1.5rem; font-size: 1.06rem; line-height: 1.75; }
+  .tags-hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: center; }
+  .tags-hero .btn-outline { border-color: rgba(244, 223, 189, 0.8); color: #f4dfbd; }
+  .tags-hero .btn-outline:hover { background: #f4dfbd; color: #2b2624; }
+
+  .tag-groups-stack { display: grid; gap: 1.75rem; margin-bottom: 2.5rem; }
+  .tag-group-card {
+    background: #fff;
+    border: 1px solid rgba(176, 160, 140, 0.24);
+    border-radius: 20px;
+    padding: clamp(1.35rem, 3vw, 2rem);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  }
+  .tag-group-head { margin-bottom: 1.25rem; }
+  .tag-group-head h2 { margin: 0 0 0.35rem; color: #3b332e; font-size: 1.5rem; }
+  .tag-group-head p { margin: 0; color: #5e534a; }
+
+  .tag-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 0.95rem;
+  }
+  .tag-directory-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(176, 160, 140, 0.26);
+    background: #fffaf4;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .tag-directory-card:hover {
+    transform: translateY(-2px);
+    border-color: #8c7356;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+    text-decoration: none;
+  }
+  .tag-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+  .tag-directory-card strong { color: #3b332e; font-size: 1.06rem; }
+  .tag-count {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #7c664c;
+    background: rgba(140, 115, 86, 0.14);
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tag-directory-card p { margin: 0; color: #5e534a; font-size: 0.9rem; line-height: 1.55; }
+</style>
