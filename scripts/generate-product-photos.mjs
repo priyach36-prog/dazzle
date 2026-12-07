@@ -256,13 +256,48 @@ function cleanMismatchedGalleryImages(productId, existingGallery) {
   });
 }
 
-async function generateWithGemini(prompt, modelName) {
+async function generateWithGemini(prompt, modelName, referenceImage = null) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error('GEMINI_API_KEY environment variable is required for --provider gemini.');
   }
 
-  const model = modelName || process.env.DAZZLE_GEMINI_IMAGE_MODEL || 'imagen-3.0-generate-002';
+  const model = modelName || (
+    referenceImage
+      ? process.env.DAZZLE_GEMINI_REFERENCE_IMAGE_MODEL || 'gemini-2.5-flash-image'
+      : process.env.DAZZLE_GEMINI_IMAGE_MODEL || 'imagen-3.0-generate-002'
+  );
+
+  if (referenceImage) {
+    if (model.startsWith('imagen-')) {
+      throw new Error('Reference-guided portfolio shots require a Gemini image-editing model, such as gemini-2.5-flash-image. Do not use Imagen text-only generation for supporting views.');
+    }
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{
+          parts: [
+            { text: prompt },
+            { inlineData: { mimeType: referenceImage.mimeType || 'image/jpeg', data: referenceImage.buffer.toString('base64') } },
+          ],
+        }],
+        generationConfig: { responseModalities: ['IMAGE'] },
+      }),
+    });
+    if (!response.ok) {
+      const errText = await response.text();
+      throw new Error(`Gemini reference-image API error (${response.status}): ${errText.slice(0, 400)}`);
+    }
+    const payload = await response.json();
+    const parts = payload?.candidates?.[0]?.content?.parts || [];
+    const imagePart = parts.find((part) => part?.inlineData?.data);
+    if (!imagePart) throw new Error('Gemini reference-image response did not include an image.');
+    const mime = imagePart.inlineData.mimeType || 'image/png';
+    const ext = mime.includes('jpeg') || mime.includes('jpg') ? '.jpg' : mime.includes('webp') ? '.webp' : '.png';
+    return { buffer: Buffer.from(imagePart.inlineData.data, 'base64'), ext };
+  }
 
   if (model.startsWith('imagen-')) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:predict?key=${encodeURIComponent(apiKey)}`;
@@ -278,21 +313,16 @@ async function generateWithGemini(prompt, modelName) {
         },
       }),
     });
-
     if (!response.ok) {
       const errText = await response.text();
       throw new Error(`Gemini Imagen API error (${response.status}): ${errText.slice(0, 400)}`);
     }
-
     const payload = await response.json();
     const b64 = payload?.predictions?.[0]?.bytesBase64Encoded;
-    if (!b64) {
-      throw new Error('Gemini Imagen response did not contain image bytes.');
-    }
+    if (!b64) throw new Error('Gemini Imagen response did not contain image bytes.');
     return { buffer: Buffer.from(b64, 'base64'), ext: '.jpg' };
   }
 
-  // Gemini multimodal generateContent image output (e.g. gemini-2.5-flash-image / gemini-2.0-flash-exp-image-generation)
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const response = await fetch(endpoint, {
     method: 'POST',
@@ -302,55 +332,65 @@ async function generateWithGemini(prompt, modelName) {
       generationConfig: { responseModalities: ['IMAGE'] },
     }),
   });
-
   if (!response.ok) {
     const errText = await response.text();
-    throw new Error(`Gemini generateContent API error (${response.status}): ${errText.slice(0, 400)}`);
+    throw new Error(`Gemini generateContent image API error (${response.status}): ${errText.slice(0, 400)}`);
   }
-
   const payload = await response.json();
   const parts = payload?.candidates?.[0]?.content?.parts || [];
   const imagePart = parts.find((part) => part?.inlineData?.data);
-  if (!imagePart) {
-    throw new Error('Gemini response did not include an inline image part.');
-  }
+  if (!imagePart) throw new Error('Gemini response did not include an inline image part.');
   const mime = imagePart.inlineData.mimeType || 'image/png';
   const ext = mime.includes('jpeg') || mime.includes('jpg') ? '.jpg' : mime.includes('webp') ? '.webp' : '.png';
   return { buffer: Buffer.from(imagePart.inlineData.data, 'base64'), ext };
 }
 
-async function generateWithOpenAI(prompt, modelName) {
+async function generateWithOpenAI(prompt, modelName, referenceImage = null) {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     throw new Error('OPENAI_API_KEY environment variable is required for --provider openai.');
   }
 
   const model = modelName || process.env.DAZZLE_OPENAI_IMAGE_MODEL || 'gpt-image-1';
-  const response = await fetch('https://api.openai.com/v1/images/generations', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model,
-      prompt,
-      size: '1024x1024',
-      quality: 'high',
-      output_format: 'jpeg',
-    }),
-  });
+  let response;
+
+  if (referenceImage) {
+    const form = new FormData();
+    form.append('model', model);
+    form.append('prompt', prompt);
+    form.append('size', '1024x1024');
+    form.append('quality', 'high');
+    form.append('output_format', 'jpeg');
+    form.append('image', new Blob([referenceImage.buffer], { type: referenceImage.mimeType || 'image/jpeg' }), 'product-reference.jpg');
+    response = await fetch('https://api.openai.com/v1/images/edits', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}` },
+      body: form,
+    });
+  } else {
+    response = await fetch('https://api.openai.com/v1/images/generations', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        prompt,
+        size: '1024x1024',
+        quality: 'high',
+        output_format: 'jpeg',
+      }),
+    });
+  }
 
   if (!response.ok) {
     const errText = await response.text();
     throw new Error(`OpenAI Images API error (${response.status}): ${errText.slice(0, 400)}`);
   }
-
   const payload = await response.json();
   const b64 = payload?.data?.[0]?.b64_json;
-  if (!b64) {
-    throw new Error('OpenAI Images API response did not contain b64_json.');
-  }
+  if (!b64) throw new Error('OpenAI Images API response did not contain b64_json.');
   return { buffer: Buffer.from(b64, 'base64'), ext: '.jpg' };
 }
 
@@ -445,10 +485,18 @@ async function runGenerateMode(args, records) {
           'Photorealistic premium jewellery e-commerce photography, no text, no watermark, no extra stones, no altered design, no duplicated jewellery.',
         ].join(' ');
         console.log(`  Generating ${label.toLowerCase()}...`);
+        const referencePath = path.join(repoRoot, 'public', finalMainPath.replace(/^\\//, ''));
+        if (!fs.existsSync(referencePath)) {
+          throw new Error(`Cannot create a consistent ${label} for ${target.id}: hero reference image is missing at ${referencePath}.`);
+        }
+        const referenceImage = {
+          buffer: fs.readFileSync(referencePath),
+          mimeType: path.extname(referencePath).toLowerCase() === '.png' ? 'image/png' : path.extname(referencePath).toLowerCase() === '.webp' ? 'image/webp' : 'image/jpeg',
+        };
         const generated =
           provider === 'openai'
-            ? await generateWithOpenAI(supportingPrompt, args.model)
-            : await generateWithGemini(supportingPrompt, args.model);
+            ? await generateWithOpenAI(supportingPrompt, args.model, referenceImage)
+            : await generateWithGemini(supportingPrompt, args.model, referenceImage);
         const suffix = path.basename(shot.path, path.extname(shot.path)).slice(target.id.length + 1);
         const filename = `${target.id}-${suffix}${generated.ext}`;
         const publicPath = `/images/products/${filename}`;
