@@ -446,7 +446,12 @@ async function runGenerateMode(args, records) {
     const shouldGenerateMain = args.overwrite || !mainAlreadyExists;
     const existingPortfolio = Array.isArray(record?.data.imagePortfolio) ? record.data.imagePortfolio : [];
     const supportingPlan = target.supportingShotPlan || [];
-    const shouldGeneratePortfolio = args.portfolio && (args.overwrite || existingPortfolio.length < supportingPlan.length);
+    const existingLabels = new Set(existingPortfolio.map((view) => view?.label).filter(Boolean));
+    const shotsToGenerate = supportingPlan.filter((shot) => {
+      const suffix = path.basename(shot.path, path.extname(shot.path)).slice(target.id.length + 1);
+      return args.overwrite || !existingLabels.has(getPortfolioViewLabel(suffix));
+    });
+    const shouldGeneratePortfolio = args.portfolio && shotsToGenerate.length > 0;
 
     if (!shouldGenerateMain && !shouldGeneratePortfolio) {
       console.log(`Skipping ${target.id}: hero and labelled portfolio are already present (use --overwrite to regenerate).`);
@@ -457,7 +462,7 @@ async function runGenerateMode(args, records) {
       console.log(`\\n[dry-run] ${target.id} (${target.category})`);
       console.log(`  Hero: ${shouldGenerateMain ? targetPublicPath : 'reuse existing ' + targetPublicPath}`);
       if (shouldGeneratePortfolio) {
-        for (const shot of supportingPlan) console.log(`  Portfolio: ${shot.path} — ${shot.shot}`);
+        for (const shot of shotsToGenerate) console.log(`  Portfolio: ${shot.path} — ${shot.shot}`);
       }
       continue;
     }
@@ -479,7 +484,7 @@ async function runGenerateMode(args, records) {
 
     const generatedPortfolio = [];
     if (shouldGeneratePortfolio) {
-      for (const shot of supportingPlan) {
+      for (const shot of shotsToGenerate) {
         const label = getPortfolioViewLabel(path.basename(shot.path, path.extname(shot.path)).slice(target.id.length + 1));
         const supportingPrompt = [
           target.studioPrompt,
