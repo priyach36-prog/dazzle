@@ -9,7 +9,7 @@ const productsDir = path.join(repoRoot, 'src', 'content', 'products');
 const outputFile = path.join(repoRoot, 'src', 'data', 'jewelry.js');
 const REQUIRED_FIELDS = ['id','name','category','mainImage','description','price','priceValue','material','stoneType','style','dimensions','careInstructions','uniqueFeatures','dateAdded','popularityScore'];
 const REQUIRED_DETAIL_FIELDS = ['metal','mainStone','cut','color','clarity','certification'];
-const CATEGORY_ORDER = ['rings','necklaces','pendants','bracelets','earrings','custom'];
+const CATEGORY_ORDER = ['rings','necklaces','pendants','bracelets','earrings','mangalsutra','custom'];
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 function readJson(filePath) { try { return JSON.parse(fs.readFileSync(filePath, 'utf8')); } catch (error) { throw new Error(`${path.relative(repoRoot, filePath)}: invalid JSON (${error.message})`); } }
 function assert(condition, message) { if (!condition) throw new Error(message); }

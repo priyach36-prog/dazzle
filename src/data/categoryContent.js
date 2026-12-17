@@ -145,6 +145,47 @@ export const categoryContent = {
       },
     ],
   },
+  mangalsutra: {
+    title: 'Personalised Laboratory-Grown Diamond Mangalsutra Collection (INR)',
+    description:
+      'Shop personalised couple-initial wrist mangalsutra bracelets, collarbone necklaces & bypass rings from ₹52,000 in BIS HUID hallmarked gold with 3D CAD preview & insured India delivery.',
+    h1: 'Personalised Mangalsutra Collection',
+    intro:
+      'Modern Indian heirloom jewellery designed to be worn effortlessly every single day—from our signature Couple-Initial Heart Mangalsutra Bracelet and matching collarbone necklace to minimalist single-initial wrist strands and open-cuff mangalsutra rings. Every piece pairs micro-pavé laboratory-grown diamond calligraphy and a luminous heart or round solitaire with traditional black mangalsutra beads in BIS HUID hallmarked 14K or 18K gold.',
+    buyerNotes: [
+      'Choose 14K gold (BIS 585, ~3.0–3.6 g net) for extra alloy durability during daily wrist wear, or 18K gold (BIS 750, ~3.8–4.4 g net) for richer traditional yellow warmth.',
+      'For heart-cut center solitaires (0.50 ct to 1.00 ct), verify a 3-prong setting with a protective V-tip prong at the point of the heart so the tip never snags on sarees or knits.',
+      'Every personalised initial commission includes a 3D CAD preview of your exact letter pair (A–Z), BIS HUID hallmarked gold certification, and full IGI or GIA certification on all diamonds above 1.00 carat.',
+    ],
+    guideLinks: [
+      { label: 'Significance of Mangalsutra Pendants', href: '/blog/significance-of-mangalsutra-pendants/' },
+      { label: 'Bespoke Commissions Studio', href: '/custom-laboratory-grown-diamond-jewellery/' },
+      { label: 'Certification & Hallmarking Policy', href: '/certification-policy/' },
+      { label: 'Book a Private Consultation', href: '/laboratory-grown-diamond-consultation/' },
+    ],
+    faqs: [
+      {
+        question: 'How much gold and diamond weight does the Couple-Initial Heart Mangalsutra Bracelet use?',
+        answer:
+          'Our signature 18K yellow gold Couple-Initial Heart Mangalsutra Bracelet typically uses ~3.8 to 4.4 grams net gold weight (or ~3.2 to 3.7 grams in 14K gold), paired with a 0.50 to 0.75 ct heart-cut center laboratory-grown diamond and ~34 to 42 micro-pavé round melee diamonds (~0.16 to 0.20 ct) across the two script initials.',
+      },
+      {
+        question: 'Can I customise the initials, center diamond shape, and gold colour?',
+        answer:
+          'Yes. Every piece in the Personalised Mangalsutra collection is made to order with your chosen initials (A–Z), center shape (Heart, Round, Oval, or Pear), carat size (0.30 ct to 1.00 ct+), and BIS HUID hallmarked 14K or 18K Yellow, Rose, or White Gold—with written 3D CAD approval before casting.',
+      },
+      {
+        question: 'Are the black beads counted in the gold weight?',
+        answer:
+          'Never. Dazzle bills net gold weight transparently on your GST tax invoice—traditional black onyx/glass mangalsutra beads are excluded from the BIS HUID hallmarked net gold weight.',
+      },
+      {
+        question: 'How long does a personalised initial mangalsutra take to craft and deliver?',
+        answer:
+          'Once you approve your 3D CAD initial layout and stone details in writing, crafting, micro-pavé hand-setting, BIS HUID hallmarking, and quality photography take 10–18 days, followed by free insured pan-India delivery.',
+      },
+    ],
+  },
   custom: {
     title: 'Bespoke Laboratory-Grown Diamond Jewellery',
     description:

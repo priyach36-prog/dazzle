@@ -27,7 +27,7 @@ const productsCollection = defineCollection({
   schema: z.object({
     id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     name: z.string(),
-    category: z.enum(['rings', 'necklaces', 'bracelets', 'earrings', 'custom']),
+    category: z.enum(['rings', 'necklaces', 'bracelets', 'earrings', 'mangalsutra', 'custom']),
     mainImage: z.string(),
     imageAlt: z.string().optional(),
     additionalImages: z.array(z.string()).default([]),

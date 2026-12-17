@@ -48,6 +48,16 @@ export const diamondTaxonomy = {
       ],
     },
     {
+      id: "mangalsutra",
+      label: "Personalised Mangalsutra",
+      href: "/collections/mangalsutra/",
+      description: "Initial wrist mangalsutra bracelets, collarbone necklaces, and bypass rings.",
+      children: [
+        { label: "Mangalsutra bracelets", href: "/collections/mangalsutra/", intent: "Daily bridal wear" },
+        { label: "Initial mangalsutra studio", href: "/collections/mangalsutra/", intent: "Personalised gift" },
+      ],
+    },
+    {
       id: "local",
       label: "Local consultation",
       href: "/laboratory-grown-diamonds-in-bhagalpur/",

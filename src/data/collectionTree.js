@@ -10,6 +10,7 @@ export const collectionTree = [
       { label: 'Pendants and Necklaces', slug: 'pendants', href: '/laboratory-grown-diamond-pendants/' },
       { label: 'Earrings', slug: 'earrings', href: '/laboratory-grown-diamond-earrings/' },
       { label: 'Bracelets', slug: 'bracelets', href: '/collections/bracelets/' },
+      { label: 'Personalised Mangalsutra', slug: 'mangalsutra', href: '/collections/mangalsutra/' },
       { label: 'Custom Jewellery', slug: 'custom', href: '/custom-laboratory-grown-diamond-jewellery/' },
     ],
   },
