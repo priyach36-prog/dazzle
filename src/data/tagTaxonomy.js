@@ -47,6 +47,12 @@ export const tagGroups = [
         intro: 'Minimal, low-profile laboratory-grown diamond nose pins crafted in hallmarked yellow gold for comfortable Indian everyday wear.',
       },
       {
+        slug: 'mangalsutra',
+        label: 'Mangalsutra',
+        title: 'Personalised Laboratory-Grown Diamond Mangalsutra Collection',
+        intro: 'Explore couple-initial wrist mangalsutra bracelets, collarbone mangalsutra necklaces, and bypass rings in BIS HUID hallmarked gold.',
+      },
+      {
         slug: 'custom-jewellery',
         label: 'Custom & Bespoke',
         title: 'Custom & Made-to-Order Diamond Jewellery',
@@ -162,6 +168,12 @@ export const tagGroups = [
         title: 'Radiant Cut Diamond Jewellery',
         intro: 'Trimmed-corner rectangular radiant diamonds uniting emerald-like shape with brilliant-cut sparkle.',
       },
+      {
+        slug: 'heart-cut',
+        label: 'Heart Cut',
+        title: 'Heart Cut Laboratory-Grown Diamond Jewellery',
+        intro: 'Romantic heart-shaped brilliant laboratory-grown diamonds crafted into personalised mangalsutras, bracelets, and milestone gifts.',
+      },
     ],
   },
   {
@@ -174,6 +186,12 @@ export const tagGroups = [
         label: 'Solitaire',
         title: 'Solitaire Laboratory-Grown Diamond Jewellery',
         intro: 'Pure, uncluttered single-diamond rings and pendants where the beauty and cut of the centre stone take centre stage.',
+      },
+      {
+        slug: 'personalised',
+        label: 'Personalised & Initials',
+        title: 'Personalised Initial Laboratory-Grown Diamond Jewellery',
+        intro: 'Made-to-order micro-pavé cursive initial mangalsutra bracelets, collarbone necklaces, and bypass rings crafted with your chosen letters.',
       },
       {
         slug: 'halo',
@@ -291,6 +309,7 @@ export const featuredQuickTags = [
   'neckpieces',
   'earrings',
   'bracelets',
+  'mangalsutra',
   'solitaire',
   'daily-wear',
   'engagement',
@@ -307,8 +326,9 @@ export function getProductsByTag(products, slug) {
 
 export function mapArticleTagToSlug(rawTag = '') {
   const t = String(rawTag).toLowerCase().trim();
+  if (t.includes('mangalsutra')) return 'mangalsutra';
   if (t.includes('ring') || t.includes('engagement')) return 'rings';
-  if (t.includes('mangalsutra') || t.includes('pendant') || t.includes('necklace')) return 'neckpieces';
+  if (t.includes('pendant') || t.includes('necklace')) return 'neckpieces';
   if (t.includes('bridal') || t.includes('wedding')) return 'bridal';
   if (t.includes('heirloom') || t.includes('anniversary')) return 'anniversary';
   if (t.includes('bracelet') || t.includes('bangle')) return 'bracelets';

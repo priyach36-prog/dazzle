@@ -9,6 +9,7 @@ import ProductContactActions from '../../../components/ProductContactActions.ast
 import ShoppingBenefitsBar from '../../../components/ShoppingBenefitsBar.astro';
 import TagChips from '../../../components/TagChips.astro';
 import TrustLedger from '../../../components/TrustLedger.astro';
+import MangalsutraCustomizer from '../../../components/MangalsutraCustomizer.astro';
 import { jewelryItems } from '../../../data/jewelry.js';
 import { getCategoryContent } from '../../../data/categoryContent.js';
 
@@ -162,6 +163,8 @@ const categoryFaqs = content.faqs || [];
         <button type="button" id="catEmptyResetBtn" class="btn small-btn">Show All {products.length} Designs</button>
       </div>
     </section>
+
+    {category === 'mangalsutra' && <MangalsutraCustomizer />}
 
     <section class="category-story" aria-labelledby="about-collection-title">
       <p class="category-kicker">Dazzle India Collection · {products.length} Designs · {priceRangeLabel}</p>

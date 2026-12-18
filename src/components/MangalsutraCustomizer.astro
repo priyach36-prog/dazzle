@@ -1,0 +1,597 @@
+---
+import { businessContact } from '../data/businessContact.js';
+
+const waNumber = String(businessContact.directMessageNumber || '').replace(/\D/g, '');
+const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+---
+
+<section class="ms-studio" aria-labelledby="ms-studio-title">
+  <div class="ms-studio-header">
+    <p class="ms-kicker">Interactive Personalised Mangalsutra Studio</p>
+    <h2 id="ms-studio-title">Preview Your Initials &amp; Estimate Diamond &amp; Gold Weight</h2>
+    <p>
+      Personalise our signature Couple-Initial Mangalsutra concept with your own initials, center laboratory-grown diamond size, and BIS HUID hallmarked gold purity. See instant net gold weight, melee count, and transparent INR guidance before requesting your 3D CAD preview.
+    </p>
+  </div>
+
+  <div class="ms-studio-grid">
+    <div class="ms-preview-panel">
+      <div class="ms-preview-stage" id="msPreviewStage" data-tone="yellow">
+        <span class="ms-preview-badge" id="msFormatBadge">Wrist Bracelet · 18K Yellow Gold</span>
+
+        <div class="ms-strand" aria-live="polite">
+          <div class="ms-beads" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span class="ms-link" aria-hidden="true"></span>
+          <span class="ms-initial" id="msPreviewInit1">H</span>
+          <span class="ms-single-bead" aria-hidden="true"></span>
+          <span class="ms-solitaire" id="msPreviewStone" title="Center Laboratory-Grown Diamond">♥</span>
+          <span class="ms-single-bead" id="msRightSepBead" aria-hidden="true"></span>
+          <span class="ms-initial" id="msPreviewInit2">S</span>
+          <span class="ms-link" aria-hidden="true"></span>
+          <div class="ms-beads" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <p class="ms-preview-caption" id="msPreviewCaption">
+          Micro-pavé script initials flanking a 0.60 ct Heart solitaire (~5.6 mm) on 2.5 mm black onyx beads.
+        </p>
+      </div>
+
+      <div class="ms-specs-grid" aria-live="polite">
+        <div class="ms-spec-card">
+          <small>Center Diamond</small>
+          <strong id="msOutCenter">0.60 ct Heart</strong>
+          <span id="msOutCenterMm">~5.6 × 5.4 mm · 3-prong V-tip</span>
+        </div>
+        <div class="ms-spec-card">
+          <small>Pavé Melee Diamonds</small>
+          <strong id="msOutMelee">~38 stones · 0.18 ct</strong>
+          <span>0.9–1.0 mm full-cut round</span>
+        </div>
+        <div class="ms-spec-card">
+          <small>Total Diamond Weight</small>
+          <strong id="msOutTotalCt">0.78 ct TDW</strong>
+          <span id="msOutCert">IGI report guidance</span>
+        </div>
+        <div class="ms-spec-card">
+          <small>Estimated Net Gold</small>
+          <strong id="msOutGold">~4.1 g (18K)</strong>
+          <span id="msOutBeads">BIS HUID 750 · ~30 black beads</span>
+        </div>
+      </div>
+
+      <div class="ms-price-bar">
+        <div>
+          <small>Estimated Transparent INR Quote</small>
+          <strong id="msOutPrice">₹78,000 – ₹86,000</strong>
+        </div>
+        <div class="ms-price-actions">
+          <a
+            id="msWhatsAppBtn"
+            href="/contact/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn"
+          >
+            Request 3D CAD on WhatsApp →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <form class="ms-controls" id="msStudioForm" onsubmit="return false;">
+      <div class="ms-field">
+        <label for="msFormat">1. Jewellery Format</label>
+        <select id="msFormat">
+          <option value="bracelet" selected>Couple-Initial Wrist Bracelet (Photo Style)</option>
+          <option value="necklace">Couple-Initial Collarbone Necklace (16–18")</option>
+          <option value="single-bracelet">Minimal Single-Initial Bracelet</option>
+          <option value="ring">Initial &amp; Heart Bypass Ring</option>
+          <option value="set">Matching Bracelet + Necklace Set</option>
+        </select>
+      </div>
+
+      <div class="ms-field-row">
+        <div class="ms-field">
+          <label for="msInit1">2. First Initial</label>
+          <select id="msInit1">
+            {letters.map((l) => <option value={l} selected={l === 'H'}>{l}</option>)}
+          </select>
+        </div>
+        <div class="ms-field" id="msInit2Wrap">
+          <label for="msInit2">3. Second Initial</label>
+          <select id="msInit2">
+            {letters.map((l) => <option value={l} selected={l === 'S'}>{l}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <div class="ms-field-row">
+        <div class="ms-field">
+          <label for="msShape">4. Center Diamond Shape</label>
+          <select id="msShape">
+            <option value="Heart" selected>Heart Brilliant (Signature)</option>
+            <option value="Round">Round Brilliant</option>
+            <option value="Oval">Oval Brilliant</option>
+            <option value="Pear">Pear Teardrop</option>
+          </select>
+        </div>
+        <div class="ms-field">
+          <label for="msCarat">5. Center Solitaire Carat</label>
+          <select id="msCarat">
+            <option value="0.30">0.30 ct (Petite Daily)</option>
+            <option value="0.50">0.50 ct (Classic)</option>
+            <option value="0.60" selected>0.60 ct (Photo Match)</option>
+            <option value="0.75">0.75 ct (Statement)</option>
+            <option value="1.00">1.00 ct (Full IGI/GIA Certified)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ms-field-row">
+        <div class="ms-field">
+          <label for="msKarat">6. Gold Purity</label>
+          <select id="msKarat">
+            <option value="18K" selected>18K Gold (BIS 750)</option>
+            <option value="14K">14K Gold (BIS 585 · Extra Durable)</option>
+          </select>
+        </div>
+        <div class="ms-field">
+          <label for="msTone">7. Gold Tone</label>
+          <select id="msTone">
+            <option value="yellow" selected>Yellow Gold</option>
+            <option value="rose">Rose Gold</option>
+            <option value="white">White Gold</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="ms-note">
+        <strong>Jeweller’s Note:</strong> Final net gold weight varies by ±0.3 g depending on letter stroke complexity (e.g., “M” or “W” uses slightly more gold and ~4–6 extra pavé stones than “I” or “L”). Exact weight and price are locked on your written 3D CAD specification sheet before casting.
+      </p>
+    </form>
+  </div>
+</section>
+
+<script is:inline define:vars={{ waNumber }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const formatEl = document.getElementById('msFormat');
+    const init1El = document.getElementById('msInit1');
+    const init2El = document.getElementById('msInit2');
+    const init2Wrap = document.getElementById('msInit2Wrap');
+    const shapeEl = document.getElementById('msShape');
+    const caratEl = document.getElementById('msCarat');
+    const karatEl = document.getElementById('msKarat');
+    const toneEl = document.getElementById('msTone');
+
+    if (!formatEl) return;
+
+    const stage = document.getElementById('msPreviewStage');
+    const badge = document.getElementById('msFormatBadge');
+    const prevInit1 = document.getElementById('msPreviewInit1');
+    const prevInit2 = document.getElementById('msPreviewInit2');
+    const prevStone = document.getElementById('msPreviewStone');
+    const rightSepBead = document.getElementById('msRightSepBead');
+    const caption = document.getElementById('msPreviewCaption');
+
+    const outCenter = document.getElementById('msOutCenter');
+    const outCenterMm = document.getElementById('msOutCenterMm');
+    const outMelee = document.getElementById('msOutMelee');
+    const outTotalCt = document.getElementById('msOutTotalCt');
+    const outCert = document.getElementById('msOutCert');
+    const outGold = document.getElementById('msOutGold');
+    const outBeads = document.getElementById('msOutBeads');
+    const outPrice = document.getElementById('msOutPrice');
+    const waBtn = document.getElementById('msWhatsAppBtn');
+
+    const FORMATS = {
+      bracelet: {
+        label: 'Wrist Bracelet',
+        initialsCount: 2,
+        gold18k: 4.1,
+        beads: '~30 black beads (2.5 mm)',
+        makingBase: 14000,
+      },
+      necklace: {
+        label: 'Collarbone Necklace (16–18")',
+        initialsCount: 2,
+        gold18k: 5.8,
+        beads: '~24 black bead stations',
+        makingBase: 16500,
+      },
+      'single-bracelet': {
+        label: 'Single-Initial Bracelet',
+        initialsCount: 1,
+        gold18k: 3.3,
+        beads: '~32 black beads (2.5 mm)',
+        makingBase: 11500,
+      },
+      ring: {
+        label: 'Bypass Mangalsutra Ring',
+        initialsCount: 1,
+        gold18k: 3.6,
+        beads: 'Black enamel bead shoulders',
+        makingBase: 12500,
+      },
+      set: {
+        label: 'Bracelet + Necklace Set',
+        initialsCount: 2,
+        gold18k: 9.7,
+        beads: '~54 black beads across pair',
+        makingBase: 28000,
+        stoneMultiplier: 2,
+      },
+    };
+
+    const MM_BY_CARAT = {
+      '0.30': '4.3 mm',
+      '0.50': '5.3 × 5.1 mm',
+      '0.60': '5.6 × 5.4 mm',
+      '0.75': '6.0 × 5.8 mm',
+      '1.00': '6.5 × 6.3 mm',
+    };
+
+    const STONE_PRICE_INR = {
+      '0.30': 14000,
+      '0.50': 23000,
+      '0.60': 28500,
+      '0.75': 36000,
+      '1.00': 52000,
+    };
+
+    const SHAPE_GLYPH = {
+      Heart: '♥',
+      Round: '◉',
+      Oval: '⬭',
+      Pear: '💧',
+    };
+
+    const TONE_LABELS = {
+      yellow: 'Yellow Gold',
+      rose: 'Rose Gold',
+      white: 'White Gold',
+    };
+
+    const formatInr = (n) => `₹${Math.round(n / 1000) * 1000}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',').replace(/^₹(\d+),(\d{2})(\d),/, '₹$1,$2,$3,');
+
+    const formatIndianCurrency = (value) => {
+      const rounded = Math.round(value / 1000) * 1000;
+      return `₹${rounded.toLocaleString('en-IN')}`;
+    };
+
+    const update = () => {
+      const fmtKey = formatEl.value;
+      const fmt = FORMATS[fmtKey] || FORMATS.bracelet;
+      const i1 = init1El.value;
+      const i2 = init2El.value;
+      const shape = shapeEl.value;
+      const caratStr = caratEl.value;
+      const carat = Number(caratStr);
+      const karat = karatEl.value;
+      const tone = toneEl.value;
+
+      const isSingle = fmt.initialsCount === 1;
+      const mult = fmt.stoneMultiplier || 1;
+
+      if (init2Wrap) init2Wrap.style.opacity = isSingle ? '0.45' : '1';
+      if (init2El) init2El.disabled = isSingle;
+      if (prevInit2) prevInit2.hidden = isSingle;
+      if (rightSepBead) rightSepBead.hidden = isSingle;
+
+      if (stage) stage.dataset.tone = tone;
+      if (badge) badge.textContent = `${fmt.label} · ${karat} ${TONE_LABELS[tone]}`;
+      if (prevInit1) prevInit1.textContent = i1;
+      if (prevInit2) prevInit2.textContent = i2;
+      if (prevStone) prevStone.textContent = SHAPE_GLYPH[shape] || '♥';
+
+      const meleeCount = (isSingle ? 19 : 38) * mult;
+      const meleeCt = Number(((isSingle ? 0.09 : 0.18) * mult).toFixed(2));
+      const totalCenterCt = Number((carat * mult).toFixed(2));
+      const totalCt = Number((totalCenterCt + meleeCt).toFixed(2));
+
+      // Adjust gold weight slightly for center stone basket size and 14K vs 18K density (~0.85x)
+      const basketDelta = (carat - 0.6) * 0.45 * mult;
+      const raw18kGold = fmt.gold18k + basketDelta;
+      const netGold = Number((karat === '14K' ? raw18kGold * 0.85 : raw18kGold).toFixed(1));
+
+      // Indicative INR calculation (gold + center stone + melee + making)
+      const goldRatePerGram = karat === '18K' ? 7600 : 6000;
+      const goldCost = netGold * goldRatePerGram;
+      const centerCost = (STONE_PRICE_INR[caratStr] || 28500) * mult;
+      const meleeCost = meleeCt * 42000;
+      const midPrice = goldCost + centerCost + meleeCost + fmt.makingBase;
+      const lowPrice = midPrice * 0.95;
+      const highPrice = midPrice * 1.05;
+
+      const initialsDesc = isSingle ? `initial "${i1}"` : `initials "${i1}" & "${i2}"`;
+      if (caption) {
+        caption.textContent = `Micro-pavé script ${initialsDesc} paired with ${mult > 1 ? 'two ' : 'a '}${caratStr} ct ${shape} laboratory-grown diamond (~${MM_BY_CARAT[caratStr]}).`;
+      }
+
+      if (outCenter) outCenter.textContent = `${totalCenterCt.toFixed(2)} ct ${shape}`;
+      if (outCenterMm) outCenterMm.textContent = `~${MM_BY_CARAT[caratStr]} · ${shape === 'Heart' ? '3-prong V-tip' : 'Secure prong/bezel'}`;
+      if (outMelee) outMelee.textContent = `~${meleeCount} stones · ${meleeCt.toFixed(2)} ct`;
+      if (outTotalCt) outTotalCt.textContent = `${totalCt.toFixed(2)} ct TDW`;
+      if (outCert) outCert.textContent = carat >= 1.0 ? 'Full IGI / GIA certificate included' : 'IGI report guidance included';
+      if (outGold) outGold.textContent = `~${netGold.toFixed(1)} g (${karat})`;
+      if (outBeads) outBeads.textContent = `BIS HUID ${karat === '18K' ? '750' : '585'} · ${fmt.beads}`;
+      if (outPrice) outPrice.textContent = `${formatIndianCurrency(lowPrice)} – ${formatIndianCurrency(highPrice)}`;
+
+      if (waBtn) {
+        const summary = `Hi Dazzle, I would like a 3D CAD preview and written quote for a Personalised Mangalsutra (${fmt.label}) with ${initialsDesc}, ${caratStr} ct ${shape} laboratory-grown diamond, in ${karat} ${TONE_LABELS[tone]} (est. ${netGold.toFixed(1)}g gold, ${totalCt.toFixed(2)} ct TDW).`;
+        waBtn.href = waNumber
+          ? `https://wa.me/${waNumber}?text=${encodeURIComponent(summary)}`
+          : `/contact/?topic=${encodeURIComponent(summary)}`;
+      }
+    };
+
+    [formatEl, init1El, init2El, shapeEl, caratEl, karatEl, toneEl].forEach((el) => {
+      el?.addEventListener('change', update);
+    });
+
+    update();
+  });
+</script>
+
+<style>
+  .ms-studio {
+    margin: 1.5rem 0 2.5rem;
+    padding: clamp(1.35rem, 3.5vw, 2.25rem);
+    border-radius: 22px;
+    background: linear-gradient(180deg, #fffaf4, #f7efe4);
+    border: 1px solid rgba(140, 115, 86, 0.28);
+    box-shadow: 0 10px 28px rgba(45, 36, 30, 0.06);
+  }
+  .ms-studio-header {
+    max-width: 780px;
+    margin-bottom: 1.5rem;
+  }
+  .ms-kicker {
+    margin: 0 0 0.35rem;
+    color: #8c7356;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .ms-studio-header h2 {
+    margin: 0 0 0.55rem;
+    color: #2b2624;
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+    line-height: 1.18;
+  }
+  .ms-studio-header p:last-child {
+    margin: 0;
+    color: #5e534a;
+    line-height: 1.68;
+  }
+
+  .ms-studio-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .ms-preview-stage {
+    padding: 1.65rem 1.25rem 1.4rem;
+    border-radius: 18px;
+    background: radial-gradient(circle at 50% 35%, #3d332c, #211c19);
+    color: #fffaf4;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .ms-preview-badge {
+    display: inline-block;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(244, 223, 189, 0.14);
+    border: 1px solid rgba(244, 223, 189, 0.35);
+    color: #f4dfbd;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .ms-strand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.42rem;
+    padding: 1rem 0.5rem;
+    min-height: 82px;
+  }
+  .ms-beads {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+  }
+  .ms-beads span,
+  .ms-single-bead {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #595959, #0c0c0c 72%);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .ms-single-bead[hidden] {
+    display: none;
+  }
+  .ms-link {
+    width: 12px;
+    height: 2px;
+    background: #d8b577;
+    border-radius: 2px;
+  }
+  .ms-initial {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 2.35rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #f4d69c;
+    text-shadow: 0 0 12px rgba(255, 240, 200, 0.45), 0 2px 6px rgba(0, 0, 0, 0.6);
+    padding: 0 0.15rem;
+  }
+  .ms-initial[hidden] {
+    display: none;
+  }
+  .ms-solitaire {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff, #e8eef5 55%, #b9c5d4 100%);
+    color: #ffffff;
+    font-size: 1.55rem;
+    border: 2.5px solid #d8b577;
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.55), inset 0 0 8px rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 4px rgba(120, 140, 170, 0.7);
+  }
+
+  .ms-preview-stage[data-tone="rose"] .ms-initial {
+    color: #f3c4b3;
+  }
+  .ms-preview-stage[data-tone="rose"] .ms-link {
+    background: #dca08d;
+  }
+  .ms-preview-stage[data-tone="rose"] .ms-solitaire {
+    border-color: #dca08d;
+  }
+
+  .ms-preview-stage[data-tone="white"] .ms-initial {
+    color: #eef2f6;
+  }
+  .ms-preview-stage[data-tone="white"] .ms-link {
+    background: #cfd6de;
+  }
+  .ms-preview-stage[data-tone="white"] .ms-solitaire {
+    border-color: #d6dde6;
+  }
+
+  .ms-preview-caption {
+    margin: 0.75rem auto 0;
+    max-width: 520px;
+    color: rgba(255, 250, 244, 0.82);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .ms-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .ms-spec-card {
+    background: #fff;
+    border: 1px solid rgba(176, 160, 140, 0.28);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    display: grid;
+    gap: 0.2rem;
+  }
+  .ms-spec-card small {
+    color: #8c7356;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ms-spec-card strong {
+    color: #2b2624;
+    font-size: 1.04rem;
+  }
+  .ms-spec-card span {
+    color: #665b52;
+    font-size: 0.78rem;
+  }
+
+  .ms-price-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: 16px;
+    background: #2b2624;
+    color: #fffaf4;
+  }
+  .ms-price-bar small {
+    display: block;
+    color: #e4c9a4;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ms-price-bar strong {
+    font-size: 1.35rem;
+    color: #fffaf4;
+  }
+
+  .ms-controls {
+    background: #fff;
+    border: 1px solid rgba(176, 160, 140, 0.28);
+    border-radius: 18px;
+    padding: 1.25rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .ms-field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .ms-field {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .ms-field label {
+    color: #3b332e;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .ms-field select {
+    width: 100%;
+    padding: 0.62rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid rgba(140, 115, 86, 0.38);
+    background: #fffaf4;
+    color: #2b2624;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .ms-note {
+    margin: 0.25rem 0 0;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: #fbf7f1;
+    color: #5e534a;
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 900px) {
+    .ms-studio-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 540px) {
+    .ms-specs-grid,
+    .ms-field-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
